@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>QA Engine — Product Profile</title>
+<style>
+@page { size: 297mm 210mm; margin: 0; }
+:root{
+  --navy:#0B1426; --navy2:#0F1B33; --navy3:#16244A; --blue:#1F5FD6; --blue2:#3B7BF0; --sky:#8FB3FF;
+  --ink:#0F1B33; --text:#33415A; --muted:#5E6E88; --line:#DCE4F0; --mist:#F4F7FC; --paper:#FFFFFF;
+  --v:#127A45; --vbg:#E7F6EE; --i:#1F5FD6; --ibg:#EAF1FF; --d:#A35A00; --dbg:#FFF3E2; --p:#5E6E88; --pbg:#EEF1F6;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#fff}
+body{font-family:"Avenir Next","Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--text);font-size:10pt;line-height:1.45;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:297mm;height:210mm;position:relative;overflow:hidden;page-break-after:always;break-after:page;background:var(--paper);padding:15mm 17mm 16mm}
+.page:last-child{page-break-after:auto;break-after:auto}
+h1,h2,h3,h4{color:var(--ink);font-weight:600;letter-spacing:-.01em}
+h2{font-size:25pt;line-height:1.12;margin-bottom:3mm}
+h3{font-size:12.5pt;line-height:1.25;margin-bottom:1.6mm}
+h4{font-size:10pt;margin-bottom:1mm}
+p{margin-bottom:2.2mm}
+.eyebrow{font-size:8pt;font-weight:700;letter-spacing:.18em;color:var(--blue);text-transform:uppercase;margin-bottom:3mm}
+.lead{font-size:12pt;line-height:1.5;color:var(--text);max-width:205mm}
+.small{font-size:8.5pt;color:var(--muted)}
+.muted{color:var(--muted)}
+/* running header/footer */
+.run{position:absolute;left:17mm;right:17mm;top:7mm;display:flex;justify-content:space-between;font-size:7.5pt;letter-spacing:.12em;text-transform:uppercase;color:#8A9BB5;font-weight:600}
+.foot{position:absolute;left:17mm;right:17mm;bottom:7mm;display:flex;justify-content:space-between;font-size:7.5pt;color:#8A9BB5}
+.foot b{color:var(--ink);font-weight:700}
+.brandmini{display:flex;align-items:center;gap:2mm}
+.badge{display:inline-flex;align-items:center;justify-content:center;width:5.2mm;height:5.2mm;border-radius:50%;background:var(--blue);color:#fff;font-size:6.5pt;font-weight:700;letter-spacing:0}
+/* maturity chips */
+.chip{display:inline-block;font-size:7pt;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:.6mm 2mm;border-radius:10mm;white-space:nowrap;vertical-align:middle}
+.cv{color:var(--v);background:var(--vbg)} .ci{color:var(--i);background:var(--ibg)} .cd{color:var(--d);background:var(--dbg)} .cp{color:var(--p);background:var(--pbg)}
+.legend{display:flex;gap:5mm;align-items:center;font-size:7.8pt;color:var(--muted)}
+.legend span.chip{margin-right:1.2mm}
+/* cards */
+.card{background:#fff;border:1px solid var(--line);border-radius:3.5mm;padding:5mm}
+.card.mist{background:var(--mist);border-color:transparent}
+.grid{display:grid;gap:5mm}
+.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:1fr 1fr 1fr}.g4{grid-template-columns:repeat(4,1fr)}
+ul.clean{list-style:none}
+ul.clean li{position:relative;padding-left:4mm;margin-bottom:1.4mm}
+ul.clean li:before{content:"";position:absolute;left:0;top:2.1mm;width:1.6mm;height:1.6mm;border-radius:50%;background:var(--blue)}
+/* feature rows inside capability cards */
+.feat{display:flex;justify-content:space-between;align-items:flex-start;gap:3mm;padding:2.5mm 0;border-top:1px solid #EDF1F7;font-size:9.3pt;line-height:1.35}
+.feat:first-of-type{border-top:none}
+.feat .chip{margin-top:.3mm}
+/* browser frame */
+.frame{border-radius:2.6mm;overflow:hidden;background:#fff;border:1px solid #CBD5E3}
+.frame .bar{height:6.2mm;background:#EEF1F6;display:flex;align-items:center;gap:1.3mm;padding:0 3mm;border-bottom:1px solid #DFE5EE}
+.frame .bar i{width:2mm;height:2mm;border-radius:50%;background:#C9D2E0;display:block}
+.frame .bar .t{margin-left:3mm;font-size:6.8pt;color:#6B7B94;font-weight:600;background:#fff;border-radius:2mm;padding:.5mm 3mm}
+.frame img{display:block;width:100%}
+.shot{display:block;width:100%;object-fit:cover;object-position:top left}
+.cap{font-size:8.3pt;color:var(--muted);margin-top:2.2mm;line-height:1.4}
+.cap b{color:var(--ink)}
+/* COVER */
+.cover{background:radial-gradient(120% 90% at 85% 10%,#1A2E5C 0%,#0F1B33 45%,#0B1426 100%);color:#fff;padding:0}
+.cover .gridbg{position:absolute;inset:0;background-image:linear-gradient(rgba(143,179,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(143,179,255,.06) 1px,transparent 1px);background-size:12mm 12mm}
+.cover .left{position:absolute;left:18mm;top:18mm;width:112mm;bottom:16mm;display:flex;flex-direction:column}
+.cover .logo{display:flex;align-items:center;gap:3mm;font-size:15pt;font-weight:600;color:#fff;letter-spacing:-.01em}
+.cover .logo .badge{width:9mm;height:9mm;font-size:10pt}
+.cover .eyebrow{color:var(--sky);margin-top:30mm}
+.cover h1{color:#fff;font-size:34pt;line-height:1.06;font-weight:600;letter-spacing:-.02em;margin-bottom:6mm}
+.cover .sub{font-size:11.5pt;line-height:1.55;color:#C7D3EA;max-width:105mm}
+.cover .meta{margin-top:auto;font-size:8pt;letter-spacing:.14em;text-transform:uppercase;color:#8FA3C7;font-weight:600}
+.cover .meta b{color:#fff;font-weight:600}
+.cover .hero{position:absolute;left:140mm;top:30mm;width:182mm}
+.cover .hero .frame{border:1px solid rgba(143,179,255,.28)}
+.cover .hero .frame .bar{background:#1B2A4A;border-bottom-color:#22355C}
+.cover .hero .frame .bar i{background:#3A4D73}
+.cover .hero .frame .bar .t{background:#22355C;color:#AFC0DD}
+.cover .pillars{position:absolute;left:140mm;bottom:16mm;display:flex;gap:7mm;font-size:8pt;color:#AFC0DD}
+.cover .pillars div{border-left:2px solid var(--blue2);padding-left:2.5mm;line-height:1.35}
+.cover .pillars b{color:#fff;display:block;font-weight:600;font-size:8.6pt}
+/* section divider band */
+.band{background:var(--navy2);color:#fff}
+.band h2,.band h3{color:#fff}
+.num{font-size:8pt;font-weight:700;color:var(--blue);letter-spacing:.12em}
+.bignum{font-size:22pt;font-weight:600;color:var(--blue);line-height:1}
+.quote{border-left:3px solid var(--blue);padding:1mm 0 1mm 4mm;font-size:11.5pt;color:var(--ink);font-weight:500;line-height:1.45}
+table.t{width:100%;border-collapse:collapse;font-size:8.6pt}
+table.t th{text-align:left;font-size:7.2pt;letter-spacing:.1em;text-transform:uppercase;color:#8A9BB5;font-weight:700;padding:0 2mm 1.6mm 0;border-bottom:1px solid var(--line)}
+table.t td{padding:1.55mm 2mm 1.55mm 0;border-bottom:1px solid #EDF1F7;vertical-align:top;line-height:1.35}
+table.t td:first-child{color:var(--ink);font-weight:600}
+.k{font-weight:600;color:var(--ink)}
+.pill{display:inline-block;font-size:7.6pt;font-weight:600;padding:.6mm 2.2mm;border-radius:10mm;background:var(--mist);color:var(--ink);margin:0 1mm 1mm 0;border:1px solid var(--line)}
+.step{display:flex;gap:3mm;align-items:flex-start;margin-bottom:2.6mm}
+.step .n{flex:0 0 6mm;height:6mm;border-radius:50%;background:var(--navy2);color:#fff;font-size:7.5pt;font-weight:700;display:flex;align-items:center;justify-content:center}
+.step div{font-size:8.8pt;line-height:1.38}
+.ctrl{display:flex;gap:2.6mm;padding:1.9mm 0;border-top:1px solid #EDF1F7;font-size:8.7pt;line-height:1.36}
+.ctrl:first-of-type{border-top:none}
+.ctrl b{color:var(--ink)}
+.ctrl .ic{flex:0 0 4.2mm;height:4.2mm;border-radius:1.2mm;background:var(--ibg);color:var(--blue);font-size:7pt;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:.3mm}
+.capg .card > p.small{font-size:9.4pt;margin-bottom:3mm}
+.capg .card{padding:6mm}
+.g3.tall > .card{min-height:54mm;padding:6mm}
+.g3.tall .small{font-size:9.4pt}
+.g4.tall > .card{min-height:50mm;padding:6mm}
+.g4.tall .small{font-size:9.6pt}
+.prov{align-items:center}
+.prov .pill{text-align:center}
+.anat .feat{padding:1.7mm 0;font-size:8.8pt}
+</style>
+</head>
+<body>
+
+<!-- ============ 1 COVER ============ -->
+<section class="page cover">
+  <div class="gridbg"></div>
+  <div class="left">
+    <div class="logo"><span class="badge">QA</span>QA Engine</div>
+    <div class="eyebrow">Product profile</div>
+    <h1>The hybrid autonomous quality assurance platform</h1>
+    <p class="sub">QA Engine explores your applications, designs and manages tests, runs them under strict safety controls and backs every result with evidence. Your QA team stays in control of every decision.</p>
+    <div class="meta">Enterprise evaluation edition<br><b>December 2026</b></div>
+  </div>
+  <div class="hero">
+    <div class="frame"><div class="bar"><i></i><i></i><i></i><span class="t">QA Engine · Dashboard</span></div>
+      <img src="../assets/screens/hero-dashboard.png" alt="QA Engine dashboard"></div>
+  </div>
+  <div class="pillars">
+    <div><b>Explore</b>Read-only discovery</div>
+    <div><b>Design</b>Evidence-based cases</div>
+    <div><b>Govern</b>People approve</div>
+    <div><b>Prove</b>Evidence per step</div>
+  </div>
+</section>
+
+<!-- ============ 2 EXECUTIVE OVERVIEW ============ -->
+<section class="page">
+  <div class="run"><span class="brandmini"><span class="badge">QA</span>QA Engine · Product Profile</span><span>Executive overview</span></div>
+  <div style="display:grid;grid-template-columns:118mm 1fr;gap:12mm;height:100%;padding-top:4mm">
+    <div>
+      <div class="eyebrow">Executive overview</div>
+      <h2>One governed lifecycle, from exploration to evidence</h2>
+      <p class="lead" style="margin-bottom:5mm">QA Engine is a quality assurance platform for enterprise web applications and REST APIs. It connects work that is usually spread across separate tools: understanding the system, designing tests, managing and reviewing them, planning and running them, and proving the outcome.</p>
+      <div class="grid g2" style="gap:4mm">
+        <div class="card mist"><h4>Who it serves</h4><p class="small" style="color:var(--text)">QA Directors, Test Automation Managers, Heads of Engineering and CTOs responsible for the quality of complex business applications.</p></div>
+        <div class="card mist"><h4>The problem it addresses</h4><p class="small" style="color:var(--text)">Test design that depends on a few people, weak traceability, automation that cannot be trusted or audited, and quality status that is hard to see.</p></div>
+        <div class="card mist" style="grid-column:span 2"><h4>Core value proposition</h4><p class="small" style="color:var(--text);margin:0">The platform does the systematic work: it explores, inventories, designs, plans, runs and records. People make the decisions that need judgment: they answer questions, approve cases and plans, and accept results. Each conclusion carries its source, each change is versioned, and each result has its evidence.</p></div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:4mm;padding-top:9mm">
+      <div class="frame"><div class="bar"><i></i><i></i><i></i><span class="t">Quality overview</span></div>
+        <img class="shot" src="../assets/screens/hero-dashboard.png" style="height:86mm" alt="Dashboard"></div>
+      <div class="card" style="padding:4mm 5mm">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:2.5mm 6mm;font-size:8.7pt;line-height:1.35">
+          <div><span class="k">Targets today</span><br>Web applications (Chromium) and REST APIs</div>
+          <div><span class="k">Execution modes</span><br>Read-only and validation-only</div>
+          <div><span class="k">Human control</span><br>Case, plan and QC approval by role</div>
+          <div><span class="k">Languages analyzed</span><br>English and Arabic interfaces</div>
+          <div><span class="k">Deployment</span><br>Containerized services you host</div>
+          <div><span class="k">AI</span><br>Optional and advisory; never decides a result</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>December 2026</span><b>02</b></div>
+</section>
+
+<!-- ============ 3 CHALLENGE ============ -->
+<section class="page">
+  <div class="run"><span class="brandmini"><span class="badge">QA</span>QA Engine · Product Profile</span><span>The enterprise QA challenge</span></div>
+  <div style="padding-top:4mm">
+    <div class="eyebrow">The enterprise QA challenge</div>
+    <h2 style="max-width:220mm">Quality work is fragmented, and its results are hard to trust</h2>
+    <p class="lead" style="margin-bottom:7mm">As business platforms grow, QA becomes slower, harder to see and more dependent on a few people. Six problems come up again and again.</p>
+    <div class="grid g3 tall" style="gap:5mm">
+      <div class="card"><div class="num">01</div><h3 style="margin-top:2mm">Fragmented workflows</h3><p class="small" style="color:var(--text)">Discovery, test design, execution and reporting live in different tools and spreadsheets, and the links between them get lost.</p><p class="small" style="margin:0"><b style="color:var(--blue)">QA Engine:</b> one lifecycle, from exploration to reports, on one shared record.</p></div>
+      <div class="card"><div class="num">02</div><h3 style="margin-top:2mm">Manual test design</h3><p class="small" style="color:var(--text)">Cases are written by hand, unevenly and slowly. Coverage depends on who wrote them.</p><p class="small" style="margin:0"><b style="color:var(--blue)">QA Engine:</b> cases designed from what was observed, using named techniques.</p></div>
+      <div class="card"><div class="num">03</div><h3 style="margin-top:2mm">Difficult maintenance</h3><p class="small" style="color:var(--text)">Cases go stale as the application changes, and duplicates build up unnoticed.</p><p class="small" style="margin:0"><b style="color:var(--blue)">QA Engine:</b> versioned cases, rediscovery without duplicates, and duplicate reporting.</p></div>
+      <div class="card"><div class="num">04</div><h3 style="margin-top:2mm">Limited traceability</h3><p class="small" style="color:var(--text)">It is hard to show which requirement or function a test covers, and whether it passed.</p><p class="small" style="margin:0"><b style="color:var(--blue)">QA Engine:</b> links from cases to functions and requirements, with coverage reports.</p></div>
+      <div class="card"><div class="num">05</div><h3 style="margin-top:2mm">Complex regression</h3><p class="small" style="color:var(--text)">Choosing what to run within a time window is guesswork, and runs are hard to reproduce.</p><p class="small" style="margin:0"><b style="color:var(--blue)">QA Engine:</b> risk-weighted plans that can be replayed, run on isolated workers.</p></div>
+      <div class="card"><div class="num">06</div><h3 style="margin-top:2mm">Limited quality visibility</h3><p class="small" style="color:var(--text)">Leaders see pass rates, but not the evidence behind them or how reliable they are.</p><p class="small" style="margin:0"><b style="color:var(--blue)">QA Engine:</b> evidence for every step, independent QC, dashboards and reports.</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>December 2026</span><b>03</b></div>
+</section>
+
+<!-- ============ 4 APPROACH ============ -->
+<section class="page">
+  <div class="run"><span class="brandmini"><span class="badge">QA</span>QA Engine · Product Profile</span><span>The QA Engine approach</span></div>
+  <div style="padding-top:4mm">
+    <div class="eyebrow">The QA Engine approach</div>
+    <h2>A unified QA lifecycle, with people at the decision points</h2>
+    <p class="lead" style="margin-bottom:5mm">QA Engine connects application intelligence, test management, execution and evidence in a single loop. The platform proposes, and your team decides. Each cycle builds on the coverage, results and history of the one before.</p>
+    <img src="../assets/diagrams/lifecycle.svg" style="width:100%;display:block;margin-bottom:6mm" alt="QA lifecycle">
+    <div class="grid g4" style="gap:5mm">
+      <div><div class="num">PRINCIPLE</div><h3 style="margin-top:1.5mm">Evidence before assertion</h3><p class="small" style="color:var(--text)">Each expected result is marked as observed, inferred, unknown or confirmed by a person. Nothing is invented.</p></div>
+      <div><div class="num">PRINCIPLE</div><h3 style="margin-top:1.5mm">The platform proposes, people decide</h3><p class="small" style="color:var(--text)">Cases, plans and QC outcomes need an explicit human approval. Nothing is approved automatically.</p></div>
+      <div><div class="num">PRINCIPLE</div><h3 style="margin-top:1.5mm">Safe by design</h3><p class="small" style="color:var(--text)">A safety gate checks every action. Only approved hosts can be reached, and data-changing actions are refused.</p></div>
+      <div><div class="num">PRINCIPLE</div><h3 style="margin-top:1.5mm">Deterministic core, optional AI</h3><p class="small" style="color:var(--text)">Verdicts and failure classes come from fixed rules. AI can only suggest, and only when you enable it.</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>December 2026</span><b>04</b></div>
+</section>
+
+<!-- ============ 5 CAPABILITIES I ============ -->
+<section class="page">
+  <div class="run"><span class="brandmini"><span class="badge">QA</span>QA Engine · Product Profile</span><span>Core capabilities · 1 of 3</span></div>
+  <div style="padding-top:4mm">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:6mm">
+      <div><div class="eyebrow">Core capabilities · Understand and design</div><h2 style="margin:0">Know the application before testing it</h2></div>
+      <div class="legend"><span><span class="chip cv">Verified</span></span><span><span class="chip ci">Implemented</span></span><span><span class="chip cd">In development</span></span><span><span class="chip cp">Planned</span></span></div>
+    </div>
+    <div class="grid g3 capg">
+      <div class="card">
+        <div class="num">01</div><h3 style="margin-top:1.5mm">System Exploration</h3>
+        <p class="small" style="color:var(--text)">Signs in and explores the application in read-only mode. It records pages, states, links, forms, tables, dialogs and the transitions between them.</p>
+        <div class="feat"><span>Authenticated exploration: password, OTP, TOTP, session</span><span class="chip cv">Verified</span></div>
+        <div class="feat"><span>States tracked by page content, not only by URL</span><span class="chip cv">Verified</span></div>
+        <div class="feat"><span>Tabs, accordions and in-page sections opened safely</span><span class="chip cv">Verified</span></div>
+        <div class="feat"><span>Scoping by module and path</span><span class="chip cv">Verified</span></div>
+        <div class="feat"><span>Modals opened by buttons; dependent fields</span><span class="chip cp">Planned</span></div>
+      </div>
+      <div class="card">
+        <div class="num">02</div><h3 style="margin-top:1.5mm">Functional Analysis</h3>
+        <p class="small" style="color:var(--text)">Turns what was observed into a functional inventory of pages, actions, fields and navigation, then measures which functions approved tests cover.</p>
+        <div class="feat"><span>Functional inventory and functional coverage</span><span class="chip cv">Verified</span></div>
+        <div class="feat"><span>Control identification: name, source, context, locator</span><span class="chip ci">Implemented</span></div>
+        <div class="feat"><span>Purpose classification for English and Arabic interfaces</span><span class="chip ci">Implemented</span></div>
+        <div class="feat"><span>Field constraints read exactly as written in the markup</span><span class="chip ci">Implemented</span></div>
+        <div class="feat"><span>Business workflow and knowledge model</span><span class="chip cp">Planned</span></div>
+      </div>
+      <div class="card">
+        <div class="num">03</div><h3 style="margin-top:1.5mm">Intelligent Test Design</h3>
+        <p class="small" style="color:var(--text)">Designs test cases from discovery evidence using named techniques. Each step records its basis, and where the evidence is silent, it raises a question.</p>
+        <div class="feat"><span>Rule-based design across pages, fields, lists and navigation</span><span class="chip cv">Verified</span></div>
+        <div class="feat"><span>Structured steps, objectives, preconditions, test data</span><span class="chip ci">Implemented</span></div>
+        <div class="feat"><span>Equivalence partitioning from stated constraints</span><span class="chip cd">In development</span></div>
+        <div class="feat"><span>Optional AI-assisted suggestions, grounded in discovery</span><span class="chip ci">Implemented</span></div>
+        <div class="feat"><span>State-transition testing</span><span class="chip cp">Planned</span></div>
+      </div>
+    </div>
+    <p class="small" style="margin-top:5mm"><b style="color:var(--ink)">Maturity labels.</b> <b>Verified</b>: built, covered by automated tests and demonstrated end to end on the running platform. <b>Implemented</b>: built and covered by automated tests; end-to-end validation pending. <b>In development</b>: being completed and verified now. <b>Planned</b>: on the roadmap and not available yet.</p>
+  </div>
+  <div class="foot"><span>December 2026</span><b>05</b></div>
+</section>
+
+<!-- ============ 6 CAPABILITIES II ============ -->
+<section class="page">
+  <div class="run"><span class="brandmini"><span class="badge">QA</span>QA Engine · Product Profile</span><span>Core capabilities · 2 of 3</span></div>
+  <div style="padding-top:4mm">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:6mm">
+      <div><div class="eyebrow">Core capabilities · Manage and govern</div><h2 style="margin:0">A test asset you can trust and audit</h2></div>
+      <div class="legend"><span><span class="chip cv">Verified</span></span><span><span class="chip ci">Implemented</span></span><span><span class="chip cd">In development</span></span><span><span class="chip cp">Planned</span></span></div>
+    </div>
+    <div class="grid g3 capg">
+      <div class="card">
+        <div class="num">04</div><h3 style="margin-top:1.5mm">Test Case Management</h3>
+        <p class="small" style="color:var(--text)">Manual and automated cases in one repository. Versions cannot be changed, each has a content hash, and every case has a clear lifecycle from draft to ready.</p>
+        <div class="feat"><span>Lifecycle: draft, pending review, ready, rejected, deprecated</span><span class="chip cv">Verified</span></div>
+        <div class="feat"><span>Immutable versions; editing returns a case to review</span><span class="chip cv">Verified</span></div>
+        <div class="feat"><span>Requirements, traceability links and coverage report</span><span class="chip cv">Verified</span></div>
+        <div class="feat"><span>Suites, filters by technique, source, priority, status</span><span class="chip cv">Verified</span></div>
+        <div class="feat"><span>Requirements import and derived draft requirements</span><span class="chip cp">Planned</span></div>
+      </div>
+      <div class="card">
+        <div class="num">05</div><h3 style="margin-top:1.5mm">Quality Gate</h3>
+        <p class="small" style="color:var(--text)">Checks each case against a written quality standard before review: vague wording, missing data, traceability, possible duplicates and safety.</p>
+        <div class="feat"><span>Approval blocked while an expected result is unknown</span><span class="chip cv">Verified</span></div>
+        <div class="feat"><span>Readiness checks: open blocking questions, invalid scripts</span><span class="chip ci">Implemented</span></div>
+        <div class="feat"><span>Quality report of 14 checks shown on every case</span><span class="chip ci">Implemented</span></div>
+        <div class="feat"><span>Duplicate and redundancy report with coverage comparison</span><span class="chip ci">Implemented</span></div>
+        <div class="feat"><span>Safety check that stops approval when it fails</span><span class="chip cd">In development</span></div>
+      </div>
+      <div class="card">
+        <div class="num">06</div><h3 style="margin-top:1.5mm">Human Review</h3>
+        <p class="small" style="color:var(--text)">People hold every decision that matters. The platform asks structured questions, records each answer as a new version and waits for approval.</p>
+        <div class="feat"><span>Explicit approval of cases by role: tester and above</span><span class="chip cv">Verified</span></div>
+        <div class="feat"><span>Plan approval and QC decision by a QA Lead</span><span class="chip cv">Verified</span></div>
+        <div class="feat"><span>Clarification questions on results, data, preconditions, roles</span><span class="chip ci">Implemented</span></div>
+        <div class="feat"><span>Answer scope from case up to application; deferral</span><span class="chip ci">Implemented</span></div>
+        <div class="feat"><span>Bulk review, version comparison, guided consolidation</span><span class="chip cp">Planned</span></div>
+      </div>
+    </div>
+    <div class="card mist" style="margin-top:5mm;display:flex;gap:6mm;align-items:center;padding:4mm 6mm">
+      <div class="quote" style="flex:1">The quality gate never approves, rejects or edits a case. Only a person approves.</div>
+      <div class="small" style="flex:0 0 96mm">Roles: Viewer, Tester, QA Lead, Project Admin and Organization Admin. Every decision is recorded in the audit trail, with who made it and when.</div>
+    </div>
+  </div>
+  <div class="foot"><span>December 2026</span><b>06</b></div>
+</section>
+
+<!-- ============ 7 CAPABILITIES III ============ -->
+<section class="page">
+  <div class="run"><span class="brandmini"><span class="badge">QA</span>QA Engine · Product Profile</span><span>Core capabilities · 3 of 3</span></div>
+  <div style="padding-top:4mm">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:6mm">
+      <div><div class="eyebrow">Core capabilities · Execute and prove</div><h2 style="margin:0">Automation with proof attached</h2></div>
+      <div class="legend"><span><span class="chip cv">Verified</span></span><span><span class="chip ci">Implemented</span></span><span><span class="chip cd">In development</span></span><span><span class="chip cp">Planned</span></span></div>
+    </div>
+    <div class="grid g3 capg">
+      <div class="card">
+        <div class="num">07</div><h3 style="margin-top:1.5mm">Execution Planning</h3>
+        <p class="small" style="color:var(--text)">Chooses the approved tests that cover in-scope requirements by risk weight, within your time and worker limits, and explains each test it includes or leaves out.</p>
+        <div class="feat"><span>Risk-weighted optimal selection, with the reason for each choice</span><span class="chip cv">Verified</span></div>
+        <div class="feat"><span>Schedule across workers, with proof when it is the shortest</span><span class="chip cv">Verified</span></div>
+        <div class="feat"><span>Hashed plan snapshot that can be replayed and checked</span><span class="chip cv">Verified</span></div>
+        <div class="feat"><span>Out-of-date plans detected before they run</span><span class="chip cv">Verified</span></div>
+        <div class="feat"><span>Duration estimates learned from measured runs</span><span class="chip ci">Implemented</span></div>
+      </div>
+      <div class="card">
+        <div class="num">08</div><h3 style="margin-top:1.5mm">Autonomous Execution</h3>
+        <p class="small" style="color:var(--text)">Approved cases run as scripts with real assertions on isolated workers. An orchestrated workflow carries each cycle from scope to summary.</p>
+        <div class="feat"><span>Scripted web cases on Playwright with Chromium</span><span class="chip cv">Verified</span></div>
+        <div class="feat"><span>REST API testing from the API contract</span><span class="chip cv">Verified</span></div>
+        <div class="feat"><span>Orchestrated workflow: scope, plan, run, QC, summary</span><span class="chip cv">Verified</span></div>
+        <div class="feat"><span>Parallel workers across environments</span><span class="chip cv">Verified</span></div>
+        <div class="feat"><span>Data-changing runs; mobile applications</span><span class="chip cp">Planned</span></div>
+      </div>
+      <div class="card">
+        <div class="num">09</div><h3 style="margin-top:1.5mm">Evidence and Reporting</h3>
+        <p class="small" style="color:var(--text)">Every scripted step leaves evidence. An independent QC review checks the stored record before anyone relies on the result.</p>
+        <div class="feat"><span>Screenshot per step; DOM for each step that did not pass</span><span class="chip cv">Verified</span></div>
+        <div class="feat"><span>Redaction, hashing, retention; every view audited</span><span class="chip cv">Verified</span></div>
+        <div class="feat"><span>Independent QC with separation from the executor</span><span class="chip cv">Verified</span></div>
+        <div class="feat"><span>Dashboards, defects, HTML and Excel run reports</span><span class="chip cv">Verified</span></div>
+        <div class="feat"><span>Rule-based failure classification (8 classes)</span><span class="chip ci">Implemented</span></div>
+      </div>
+    </div>
+    <p class="small" style="margin-top:5mm">QA Engine currently runs in <b style="color:var(--ink)">read-only</b> mode, which navigates and observes, and <b style="color:var(--ink)">validation-only</b> mode, which fills fields to check client-side validation and never submits. Scenarios that create, update or delete data are designed and reviewed, not executed.</p>
+  </div>
+  <div class="foot"><span>December 2026</span><b>07</b></div>
+</section>
+
+<!-- ============ 8 HOW IT WORKS ============ -->
+<section class="page">
+  <div class="run"><span class="brandmini"><span class="badge">QA</span>QA Engine · Product Profile</span><span>How QA Engine works</span></div>
+  <div style="padding-top:4mm">
+    <div class="eyebrow">How QA Engine works</div>
+    <h2>Ten steps, four human checkpoints</h2>
+    <p class="lead" style="margin-bottom:5mm">The platform does the repeatable work. Your team makes the decisions that need context and accountability. A persisted workflow tracks each cycle, so you can follow every step, retry it and audit it.</p>
+    <img src="../assets/diagrams/how-it-works.svg" style="width:100%;display:block;margin-bottom:5mm" alt="How QA Engine works">
+    <div class="grid g3" style="gap:5mm">
+      <div class="card mist"><h4>Human checkpoints</h4><p class="small" style="color:var(--text);margin:0">Approving the target host, approving cases, approving the plan and deciding the QC outcome. At each one, the workflow waits for a person.</p></div>
+      <div class="card mist"><h4>Repeatable and safe to resume</h4><p class="small" style="color:var(--text);margin:0">Workflow tasks are stored. A repeated task returns the same run rather than starting a new one. Every attempt and its verdict are kept.</p></div>
+      <div class="card mist"><h4>Results kept separate from acceptance</h4><p class="small" style="color:var(--text);margin:0">A finished job only means it is awaiting QC. Execution status and QC outcome are recorded and shown side by side, never one in place of the other.</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>December 2026</span><b>08</b></div>
+</section>
+
+<!-- ============ 9 INTELLIGENT TEST DESIGN ============ -->
+<section class="page">
+  <div class="run"><span class="brandmini"><span class="badge">QA</span>QA Engine · Product Profile</span><span>Intelligent test design</span></div>
+  <div style="padding-top:4mm">
+    <div class="eyebrow">Intelligent test design</div>
+    <h2>Test cases grounded in evidence, not guesses</h2>
+    <div style="display:grid;grid-template-columns:128mm 1fr 1fr;gap:6mm;margin-top:4mm">
+      <div>
+        <table class="t">
+          <tr><th>Technique</th><th>What is designed</th><th>Status</th></tr>
+          <tr><td>Page and navigation</td><td>Pages open; navigation and cross-module journeys</td><td><span class="chip cv">Verified</span></td></tr>
+          <tr><td>Required fields</td><td>Empty-value checks from required markers</td><td><span class="chip cv">Verified</span></td></tr>
+          <tr><td>Format validation</td><td>Email, URL, number, date and time inputs</td><td><span class="chip cv">Verified</span></td></tr>
+          <tr><td>Lists and data views</td><td>Search, filter, reset, sort, paging, tables</td><td><span class="chip cv">Verified</span></td></tr>
+          <tr><td>Access</td><td>Signed-out access; accessible names</td><td><span class="chip cv">Verified</span></td></tr>
+          <tr><td>Risky actions</td><td>Destructive and sensitive actions identified for review</td><td><span class="chip cv">Verified</span></td></tr>
+          <tr><td>Boundary values</td><td>Either side of each stated limit</td><td><span class="chip ci">Implemented</span></td></tr>
+          <tr><td>Equivalence classes</td><td>Classes from stated constraints only</td><td><span class="chip cd">In development</span></td></tr>
+          <tr><td>API scenarios</td><td>Contract, invalid input, limits, credentials, privilege, timing</td><td><span class="chip cv">Verified</span></td></tr>
+          <tr><td>State transitions</td><td>Workflow state models</td><td><span class="chip cp">Planned</span></td></tr>
+        </table>
+      </div>
+      <div>
+        <div class="card anat" style="height:100%">
+          <h3>Anatomy of a structured case</h3>
+          <p class="small" style="margin-bottom:3mm">Each case has the content a reviewer needs to judge it, and that a worker needs to run it. <span class="chip ci">Implemented</span></p>
+          <div style="font-size:8.7pt;line-height:1.5">
+            <div class="feat"><span><b style="color:var(--ink)">Objective</b> · what the case proves</span></div>
+            <div class="feat"><span><b style="color:var(--ink)">Preconditions and test data</b> · stated, or asked for</span></div>
+            <div class="feat"><span><b style="color:var(--ink)">Typed steps</b> · navigation, action, input, assertion, wait</span></div>
+            <div class="feat"><span><b style="color:var(--ink)">Verification method</b> · URL, title, visibility, text, count, field validity</span></div>
+            <div class="feat"><span><b style="color:var(--ink)">Final expected result</b> · measurable</span></div>
+            <div class="feat"><span><b style="color:var(--ink)">Traceability</b> · function, requirement, technique, rule</span></div>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:5mm">
+        <div class="card">
+          <h3>Where each expected result comes from</h3>
+          <div class="prov" style="display:grid;grid-template-columns:auto 1fr;gap:2.4mm 3mm;font-size:8.8pt;line-height:1.35;margin-top:3mm">
+            <span class="pill">Observed</span><span>Seen during exploration, with the state it was seen in</span>
+            <span class="pill">Inferred</span><span>Derived by a named rule, with what it read</span>
+            <span class="pill">Unknown</span><span>Not evident; blocks approval until answered</span>
+            <span class="pill">Confirmed</span><span>Answered by a person: who, when, which version</span>
+          </div>
+        </div>
+        <div class="card mist">
+          <h3>Clarification handling</h3>
+          <p class="small" style="color:var(--text);margin:0">Questions cover expected results, test data, preconditions, roles and requirements. A question can block or only inform. An answer can apply to one case or to a page, function, module or the whole application. Related questions are offered for a person to confirm, never applied automatically.</p>
+        </div>
+      </div>
+    </div>
+    <div class="quote" style="margin-top:4mm;max-width:200mm">QA Engine never invents an expected result or a test value. Where the evidence is silent, it asks.</div>
+  </div>
+  <div class="foot"><span>December 2026</span><b>09</b></div>
+</section>
+
+<!-- ============ 10 AUTONOMOUS EXECUTION ============ -->
+<section class="page">
+  <div class="run"><span class="brandmini"><span class="badge">QA</span>QA Engine · Product Profile</span><span>Autonomous execution</span></div>
+  <div style="padding-top:4mm">
+    <div class="eyebrow">Autonomous execution</div>
+    <h2>Automation that stays inside the lines you draw</h2>
+    <div style="display:grid;grid-template-columns:72mm 82mm 1fr;gap:7mm;margin-top:4mm">
+      <div>
+        <h3 style="margin-bottom:3mm">From approved plan to result</h3>
+        <div class="step"><span class="n">1</span><div><b>Plan approved</b> by a QA Lead; jobs are queued</div></div>
+        <div class="step"><span class="n">2</span><div><b>A worker claims a job</b>, identified by its enrolled certificate and its declared capabilities</div></div>
+        <div class="step"><span class="n">3</span><div><b>Each step passes the safety gate</b> before the browser or API client acts</div></div>
+        <div class="step"><span class="n">4</span><div><b>Assertions decide the verdict:</b> a pass needs every step to pass and at least one expectation to be met</div></div>
+        <div class="step"><span class="n">5</span><div><b>Evidence is stored</b>, redacted and hashed, with a failure class assigned by fixed rules</div></div>
+        <div class="step"><span class="n">6</span><div><b>Independent QC</b> checks the stored record; a QA Lead decides the outcome</div></div>
+      </div>
+      <div class="card">
+        <h3>Safety controls in force</h3>
+        <div class="ctrl"><span class="ic">1</span><span><b>Action gate.</b> Classifies every action and request. Uses risk vocabulary in English and Arabic.</span></div>
+        <div class="ctrl"><span class="ic">2</span><span><b>Approved hosts.</b> Enforced by the platform, the worker and the egress proxy together.</span></div>
+        <div class="ctrl"><span class="ic">3</span><span><b>No submissions.</b> Forms are never submitted, and write methods are refused.</span></div>
+        <div class="ctrl"><span class="ic">4</span><span><b>Worker identity.</b> Mutual TLS, certificate enrollment and revocation.</span></div>
+        <div class="ctrl"><span class="ic">5</span><span><b>Environment exclusivity.</b> One run per environment at a time.</span></div>
+        <div class="ctrl"><span class="ic">6</span><span><b>Credentials.</b> Encrypted at rest and kept out of logs and evidence.</span></div>
+        <div class="ctrl"><span class="ic">7</span><span><b>Bounded retries.</b> Infrastructure retries only, with every attempt kept.</span></div>
+      </div>
+      <div>
+        <div class="frame"><div class="bar"><i></i><i></i><i></i><span class="t">Workers</span></div>
+          <img class="shot" src="../assets/screens/workers.png" alt="Workers screen"></div>
+        <p class="cap"><b>Worker registry.</b> Each worker is identified by its enrolled certificate and listed with its state, last heartbeat, capabilities and identity history.</p>
+      </div>
+    </div>
+    <div class="grid g2" style="margin-top:4mm;gap:5mm">
+      <div class="card" style="padding:3.5mm 5mm;border-left:3px solid var(--v)"><span class="chip cv">Available today</span><span class="small" style="color:var(--text);margin-left:2mm">Read-only and validation-only web runs, REST API testing, scripted assertions, parallel workers, orchestration, independent QC.</span></div>
+      <div class="card" style="padding:3.5mm 5mm;border-left:3px solid var(--p)"><span class="chip cp">Future direction</span><span class="small" style="color:var(--text);margin-left:2mm">Governed data-changing runs, adaptive bounded retries, failure diagnosis, learning from execution, mobile.</span></div>
+    </div>
+  </div>
+  <div class="foot"><span>December 2026</span><b>10</b></div>
+</section>
+
+<!-- ============ 11 ARCHITECTURE ============ -->
+<section class="page">
+  <div class="run"><span class="brandmini"><span class="badge">QA</span>QA Engine · Product Profile</span><span>Platform architecture</span></div>
+  <div style="padding-top:4mm">
+    <div class="eyebrow">Platform architecture</div>
+    <h2 style="margin-bottom:4mm">A control plane, isolated execution and controlled egress</h2>
+    <img src="../assets/diagrams/architecture.svg" style="width:100%;display:block;margin-bottom:5mm" alt="Architecture">
+    <div class="grid g4" style="gap:5mm">
+      <div><h4>Control plane</h4><p class="small" style="color:var(--text);margin:0">A single platform service serves the Dashboard and the REST API. It holds the domain logic for design, planning, orchestration, QC and reporting, and enforces roles.</p></div>
+      <div><h4>Isolated execution</h4><p class="small" style="color:var(--text);margin:0">Workers run in separate containers. They reach the platform only through a mutual-TLS gateway, and never reach the database.</p></div>
+      <div><h4>Controlled egress</h4><p class="small" style="color:var(--text);margin:0">Workers reach targets only through an egress proxy that allows approved hosts and refuses everything else.</p></div>
+      <div><h4>Deployment</h4><p class="small" style="color:var(--text);margin:0">Delivered as containerized services that you host. The current packaging is Docker Compose.</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>December 2026</span><b>11</b></div>
+</section>
+
+<!-- ============ 12 SCREENS I ============ -->
+<section class="page" style="background:var(--mist)">
+  <div class="run"><span class="brandmini"><span class="badge">QA</span>QA Engine · Product Profile</span><span>The product · 1 of 2</span></div>
+  <div style="padding-top:4mm">
+    <div class="eyebrow">The product</div>
+    <h2 style="margin-bottom:5mm">Execution, test management and coverage</h2>
+    <div style="display:grid;grid-template-columns:1.12fr 1fr;gap:7mm">
+      <div>
+        <div class="frame"><div class="bar"><i></i><i></i><i></i><span class="t">Test Execution · Run details</span></div>
+          <img class="shot" src="../assets/screens/run-detail.png" alt="Run detail"></div>
+        <p class="cap"><b>Run details.</b> Passed, failed and blocked results, with blocked actions shown as refused by the safety gate. Includes a step log, defects, console and network findings, evidence, and HTML and Excel reports.</p>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:5mm">
+        <div>
+          <div class="frame"><div class="bar"><i></i><i></i><i></i><span class="t">Test Cases</span></div>
+            <img class="shot" src="../assets/screens/test-cases.png" style="height:46mm" alt="Test cases"></div>
+          <p class="cap"><b>Test case repository.</b> Manual and automated cases with source, suite, priority, lifecycle status, version and last result.</p>
+        </div>
+        <div>
+          <div class="frame"><div class="bar"><i></i><i></i><i></i><span class="t">Requirement Coverage</span></div>
+            <img class="shot" src="../assets/screens/requirement-coverage.png" style="height:44mm" alt="Requirement coverage"></div>
+          <p class="cap"><b>Requirement coverage.</b> Shows which approved requirements have approved tests, and which pass. The counting rule is stated on screen.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Genuine product screens, captured against QA Engine's reference applications with sample data. Some views are cropped to the content area.</span><b>12</b></div>
+</section>
+
+<!-- ============ 13 SCREENS II ============ -->
+<section class="page" style="background:var(--mist)">
+  <div class="run"><span class="brandmini"><span class="badge">QA</span>QA Engine · Product Profile</span><span>The product · 2 of 2</span></div>
+  <div style="padding-top:4mm">
+    <div class="eyebrow">The product</div>
+    <h2 style="margin-bottom:5mm">Planning, orchestration and independent QC</h2>
+    <div style="display:grid;grid-template-columns:1fr 1.05fr;gap:7mm">
+      <div style="display:flex;flex-direction:column;gap:5mm">
+        <div>
+          <div class="frame"><div class="bar"><i></i><i></i><i></i><span class="t">Execution Plans · Details</span></div>
+            <img class="shot" src="../assets/screens/execution-plan.png" alt="Execution plan"></div>
+          <p class="cap"><b>Execution plan.</b> Risk weight covered, schedule length and proof that it is optimal, constraints, and a hashed snapshot. It waits for a QA Lead's approval.</p>
+        </div>
+        <div>
+          <div class="frame"><div class="bar"><i></i><i></i><i></i><span class="t">Quality Reviews · Steps and evidence</span></div>
+            <img class="shot" src="../assets/screens/qc-evidence.png" style="height:56mm" alt="QC steps and evidence"></div>
+          <p class="cap"><b>Independent QC.</b> The worker's execution and the QC outcome side by side, with DOM snapshots and screenshots for each step.</p>
+        </div>
+      </div>
+      <div>
+        <div class="frame"><div class="bar"><i></i><i></i><i></i><span class="t">QA Workflows · Details</span></div>
+          <img class="shot" src="../assets/screens/qa-workflow.png" alt="QA workflow"></div>
+        <p class="cap"><b>Orchestrated QA workflow.</b> One cycle from scope to summary: plan, plan approval, run, execution, independent QC and summary. Each stage shows its role, attempts and result.</p>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Genuine product screens, captured against QA Engine's reference applications with sample data. Some views are cropped to the content area.</span><b>13</b></div>
+</section>
+
+<!-- ============ 14 BUSINESS VALUE ============ -->
+<section class="page">
+  <div class="run"><span class="brandmini"><span class="badge">QA</span>QA Engine · Product Profile</span><span>Enterprise business value</span></div>
+  <div style="padding-top:4mm">
+    <div class="eyebrow">Enterprise business value</div>
+    <h2>What changes for your QA organization</h2>
+    <p class="lead" style="margin-bottom:6mm">QA Engine's value comes from structure, traceability and control. The outcomes below follow from how the platform works. Their effect in your environment is best measured during an evaluation on your own applications.</p>
+    <div class="grid g4 tall" style="gap:5mm">
+      <div class="card"><h3>Better QA visibility</h3><p class="small" style="color:var(--text);margin:0">One view of runs, results, defects and coverage, with the counting rules stated and evidence one click away.</p></div>
+      <div class="card"><h3>Functional traceability</h3><p class="small" style="color:var(--text);margin:0">Cases are linked to functions and requirements, so coverage gaps are visible and can be explained to stakeholders.</p></div>
+      <div class="card"><h3>Reusable testing knowledge</h3><p class="small" style="color:var(--text);margin:0">Discovery, confirmed answers and versioned cases are kept in the platform rather than in individual people's heads.</p></div>
+      <div class="card"><h3>Structured test design</h3><p class="small" style="color:var(--text);margin:0">Named techniques and one quality standard give cases the same structure, whoever reviews them.</p></div>
+      <div class="card"><h3>Controlled automation</h3><p class="small" style="color:var(--text);margin:0">Automation runs only what people approved, on hosts they approved, and is refused anything that would change data.</p></div>
+      <div class="card"><h3>Evidence-based execution</h3><p class="small" style="color:var(--text);margin:0">Results come with screenshots, DOM snapshots and logs that are hashed and retained, ready for audit and dispute.</p></div>
+      <div class="card"><h3>Unified QA workflows</h3><p class="small" style="color:var(--text);margin:0">One orchestrated cycle replaces hand-offs between tools, with roles, approvals and history built in.</p></div>
+      <div class="card" style="background:var(--navy2);border-color:var(--navy2)"><h3 style="color:#fff">Governance by default</h3><p class="small" style="color:#C7D3EA;margin:0">Roles, an audit trail, encrypted credentials and redacted evidence support enterprise oversight from day one.</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>December 2026</span><b>14</b></div>
+</section>
+
+<!-- ============ 15 USE CASES ============ -->
+<section class="page">
+  <div class="run"><span class="brandmini"><span class="badge">QA</span>QA Engine · Product Profile</span><span>Enterprise use cases</span></div>
+  <div style="padding-top:4mm">
+    <div class="eyebrow">Enterprise use cases</div>
+    <h2 style="margin-bottom:6mm">Where QA Engine fits</h2>
+    <div class="grid g3 tall" style="gap:5mm">
+      <div class="card"><div class="num">USE CASE</div><h3 style="margin-top:1.5mm">Enterprise web applications</h3><p class="small" style="color:var(--text)">Authenticated exploration and test design for portals and back-office systems, including Arabic and English interfaces.</p><p class="small" style="margin:0"><b style="color:var(--ink)">Today:</b> read-only and validation-only coverage.</p></div>
+      <div class="card"><div class="num">USE CASE</div><h3 style="margin-top:1.5mm">Multi-module business platforms</h3><p class="small" style="color:var(--text)">Scope by module or path, keep an inventory for each module, and design cross-module journeys.</p><p class="small" style="margin:0"><b style="color:var(--ink)">Today:</b> functional inventory and coverage for each module.</p></div>
+      <div class="card"><div class="num">USE CASE</div><h3 style="margin-top:1.5mm">Regression testing</h3><p class="small" style="color:var(--text)">Run approved suites again, or let the planner select by risk within a time window, on parallel workers.</p><p class="small" style="margin:0"><b style="color:var(--ink)">Today:</b> plans that can be replayed, with checks for out-of-date plans.</p></div>
+      <div class="card"><div class="num">USE CASE</div><h3 style="margin-top:1.5mm">Complex workflows</h3><p class="small" style="color:var(--text)">Navigation across modules and journeys while signed in, with expected results confirmed by your experts.</p><p class="small" style="margin:0"><b style="color:var(--ink)">Note:</b> workflows that submit data are designed for review; modeling them is planned.</p></div>
+      <div class="card"><div class="num">USE CASE</div><h3 style="margin-top:1.5mm">Functional coverage management</h3><p class="small" style="color:var(--text)">Know which functions and requirements have approved tests, which pass, and which still need clarification.</p><p class="small" style="margin:0"><b style="color:var(--ink)">Today:</b> functional and requirement coverage reports.</p></div>
+      <div class="card"><div class="num">USE CASE</div><h3 style="margin-top:1.5mm">Automation governance</h3><p class="small" style="color:var(--text)">Bring automation under policy: approved hosts, role-based approvals, independent QC and an audit trail.</p><p class="small" style="margin:0"><b style="color:var(--ink)">Today:</b> safety gate, mutual-TLS workers and controlled egress.</p></div>
+    </div>
+    <div class="card mist" style="margin-top:5mm;padding:4mm 6mm"><span class="k">API quality.</span> <span class="small" style="color:var(--text)">REST APIs are tested from their contract through the same safety gate, evidence and defect flow: schema and header conformance, invalid input, limits, missing or invalid credentials, privilege boundaries, safe-method handling and response time.</span></div>
+  </div>
+  <div class="foot"><span>December 2026</span><b>15</b></div>
+</section>
+
+<!-- ============ 16 ROADMAP & NEXT STEPS ============ -->
+<section class="page">
+  <div class="run"><span class="brandmini"><span class="badge">QA</span>QA Engine · Product Profile</span><span>Roadmap and next steps</span></div>
+  <div style="padding-top:4mm">
+    <div class="eyebrow">Roadmap and next steps</div>
+    <h2 style="margin-bottom:5mm">Where QA Engine is today, and where it is going</h2>
+    <div class="grid g3" style="gap:5mm">
+      <div class="card" style="border-top:3px solid var(--v)"><span class="chip cv">Available now</span>
+        <ul class="clean small" style="color:var(--text);margin-top:3mm">
+          <li>Authenticated read-only exploration</li><li>Functional inventory and coverage</li><li>Rule-based test design and API scenarios</li><li>Versioned cases, requirements, traceability</li><li>Risk-weighted, reproducible execution plans</li><li>Isolated workers and orchestrated workflows</li><li>Evidence, independent QC, reports</li></ul></div>
+      <div class="card" style="border-top:3px solid var(--i)"><span class="chip ci">Implemented</span> <span class="chip cd">In development</span>
+        <ul class="clean small" style="color:var(--text);margin-top:3mm">
+          <li>Structured steps and full case design</li><li>Quality gate with 14 checks</li><li>Field-constraint analysis</li><li>Duplicate and redundancy reporting</li><li>Clarification lifecycle and answer scope</li><li>Equivalence partitioning (in development)</li><li>Safety check that blocks approval (in development)</li></ul></div>
+      <div class="card" style="border-top:3px solid var(--p)"><span class="chip cp">Planned</span>
+        <ul class="clean small" style="color:var(--text);margin-top:3mm">
+          <li>Requirements import and intake</li><li>Review at scale: bulk review, version diff</li><li>Richer reporting and run history</li><li>Business workflow modeling and knowledge</li><li>Continuous learning and adaptive execution</li><li>Governed data-changing runs; mobile</li><li>Independent security assessment before production pilots</li></ul></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:6mm;margin-top:5mm">
+      <div>
+        <h3>What you can evaluate in a demonstration</h3>
+        <ul class="clean small" style="color:var(--text);margin-top:2mm;columns:2;column-gap:6mm">
+          <li>Read-only exploration of a reference application</li><li>Functional inventory and coverage</li><li>Generated cases, their basis and questions</li><li>Review and approval by role</li><li>A risk-weighted plan and its replay</li><li>A scripted run with step evidence</li><li>Independent QC and the workflow timeline</li><li>Dashboards, defects and reports</li></ul>
+      </div>
+      <div class="card band" style="padding:6mm 7mm;border:none">
+        <h3 style="font-size:14pt;margin-bottom:2mm">Request a product demonstration</h3>
+        <p class="small" style="color:#C7D3EA;margin-bottom:2mm">See QA Engine on a reference application, then plan a scoped, read-only evaluation on a test environment you choose and approve.</p>
+        <p class="small" style="color:#8FB3FF;margin:0">Contact your QA Engine representative to arrange a session.</p>
+      </div>
+    </div>
+    <p class="small" style="margin-top:4mm">Roadmap items show product direction, not commitments. Capability statuses are as of December 2026.</p>
+  </div>
+  <div class="foot"><span>December 2026</span><b>16</b></div>
+</section>
+
+</body>
+</html>

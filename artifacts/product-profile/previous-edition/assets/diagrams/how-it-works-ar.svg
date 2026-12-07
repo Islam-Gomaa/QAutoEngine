@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 382" width="1200" height="382" font-family="QAAr, 'Avenir Next', 'Helvetica Neue', sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7F95BA"/></marker></defs>
+<rect x="0" y="20" width="1200" height="150" rx="12" fill="#F4F7FC"/>
+<text x="1182" y="46" direction="rtl" text-anchor="start" font-size="14" font-weight="700" fill="#1F5FD6" >فريقك</text>
+<text x="1182" y="66" direction="rtl" text-anchor="start" font-size="11.5" font-weight="400" fill="#4A5A74" >القرارات والاعتمادات</text>
+<rect x="0" y="190" width="1200" height="182" rx="12" fill="#0F1B33"/>
+<text x="1182" y="216" text-anchor="end" font-size="13" font-weight="700" fill="#8FB3FF" font-family="'Avenir Next', 'Helvetica Neue', Helvetica, Arial, sans-serif" direction="ltr" >QA Engine</text>
+<text x="1182" y="236" direction="rtl" text-anchor="start" font-size="11.5" font-weight="400" fill="#AFC0DD" >العمل الآلي</text>
+<rect x="972" y="72" width="98" height="88" rx="9" fill="#FFFFFF" stroke="#C9D6EA" stroke-width="1.2"/>
+<text x="1059" y="91" text-anchor="end" font-size="11" font-weight="700" fill="#1F5FD6" font-family="'Avenir Next', 'Helvetica Neue', Helvetica, Arial, sans-serif" direction="ltr" >01</text>
+<text x="1059" y="111" direction="rtl" text-anchor="start" font-size="12" font-weight="600" fill="#0F1B33" >تسجيل التطبيق</text>
+<text x="1059" y="128" direction="rtl" text-anchor="start" font-size="12" font-weight="600" fill="#0F1B33" >واعتماد المضيف</text>
+<text x="1059" y="145" direction="rtl" text-anchor="start" font-size="12" font-weight="600" fill="#0F1B33" >المستهدف</text>
+<rect x="544" y="72" width="98" height="88" rx="9" fill="#FFFFFF" stroke="#C9D6EA" stroke-width="1.2"/>
+<text x="631" y="91" text-anchor="end" font-size="11" font-weight="700" fill="#1F5FD6" font-family="'Avenir Next', 'Helvetica Neue', Helvetica, Arial, sans-serif" direction="ltr" >05</text>
+<text x="631" y="111" direction="rtl" text-anchor="start" font-size="12" font-weight="600" fill="#0F1B33" >الإجابة</text>
+<text x="631" y="128" direction="rtl" text-anchor="start" font-size="12" font-weight="600" fill="#0F1B33" >والمراجعة</text>
+<text x="631" y="145" direction="rtl" text-anchor="start" font-size="12" font-weight="600" fill="#0F1B33" >واعتماد الحالات</text>
+<rect x="330" y="72" width="98" height="88" rx="9" fill="#FFFFFF" stroke="#C9D6EA" stroke-width="1.2"/>
+<text x="417" y="91" text-anchor="end" font-size="11" font-weight="700" fill="#1F5FD6" font-family="'Avenir Next', 'Helvetica Neue', Helvetica, Arial, sans-serif" direction="ltr" >07</text>
+<text x="417" y="111" direction="rtl" text-anchor="start" font-size="12" font-weight="600" fill="#0F1B33" >اعتماد</text>
+<text x="417" y="128" direction="rtl" text-anchor="start" font-size="12" font-weight="600" fill="#0F1B33" >خطة التنفيذ</text>
+<rect x="116" y="72" width="98" height="88" rx="9" fill="#FFFFFF" stroke="#C9D6EA" stroke-width="1.2"/>
+<text x="203" y="91" text-anchor="end" font-size="11" font-weight="700" fill="#1F5FD6" font-family="'Avenir Next', 'Helvetica Neue', Helvetica, Arial, sans-serif" direction="ltr" >09</text>
+<text x="203" y="111" direction="rtl" text-anchor="start" font-size="12" font-weight="600" fill="#0F1B33" >مراجعة QC</text>
+<text x="203" y="128" direction="rtl" text-anchor="start" font-size="12" font-weight="600" fill="#0F1B33" >المستقلة</text>
+<text x="203" y="145" direction="rtl" text-anchor="start" font-size="12" font-weight="600" fill="#0F1B33" >والبتّ فيها</text>
+<rect x="865" y="244" width="98" height="118" rx="9" fill="#16244A" stroke="#2C4677" stroke-width="1.2"/>
+<text x="952" y="263" text-anchor="end" font-size="11" font-weight="700" fill="#8FB3FF" font-family="'Avenir Next', 'Helvetica Neue', Helvetica, Arial, sans-serif" direction="ltr" >02</text>
+<text x="952" y="282" direction="rtl" text-anchor="start" font-size="11.5" font-weight="600" fill="#FFFFFF" >استكشاف بوضع</text>
+<text x="952" y="298" text-anchor="end" font-size="11" font-weight="600" fill="#FFFFFF" font-family="'Avenir Next', 'Helvetica Neue', Helvetica, Arial, sans-serif" direction="ltr" >read-only:</text>
+<text x="952" y="314" direction="rtl" text-anchor="start" font-size="11.5" font-weight="600" fill="#FFFFFF" >الصفحات</text>
+<text x="952" y="330" direction="rtl" text-anchor="start" font-size="11.5" font-weight="600" fill="#FFFFFF" >والحالات</text>
+<text x="952" y="346" direction="rtl" text-anchor="start" font-size="11.5" font-weight="600" fill="#FFFFFF" >والنماذج</text>
+<rect x="758" y="244" width="98" height="118" rx="9" fill="#16244A" stroke="#2C4677" stroke-width="1.2"/>
+<text x="845" y="263" text-anchor="end" font-size="11" font-weight="700" fill="#8FB3FF" font-family="'Avenir Next', 'Helvetica Neue', Helvetica, Arial, sans-serif" direction="ltr" >03</text>
+<text x="845" y="282" direction="rtl" text-anchor="start" font-size="11.5" font-weight="600" fill="#FFFFFF" >بناء</text>
+<text x="845" y="298" text-anchor="end" font-size="11" font-weight="600" fill="#FFFFFF" font-family="'Avenir Next', 'Helvetica Neue', Helvetica, Arial, sans-serif" direction="ltr" >Functional</text>
+<text x="845" y="314" text-anchor="end" font-size="11" font-weight="600" fill="#FFFFFF" font-family="'Avenir Next', 'Helvetica Neue', Helvetica, Arial, sans-serif" direction="ltr" >Inventory</text>
+<rect x="651" y="244" width="98" height="118" rx="9" fill="#16244A" stroke="#2C4677" stroke-width="1.2"/>
+<text x="738" y="263" text-anchor="end" font-size="11" font-weight="700" fill="#8FB3FF" font-family="'Avenir Next', 'Helvetica Neue', Helvetica, Arial, sans-serif" direction="ltr" >04</text>
+<text x="738" y="282" direction="rtl" text-anchor="start" font-size="11.5" font-weight="600" fill="#FFFFFF" >تصميم الحالات</text>
+<text x="738" y="298" direction="rtl" text-anchor="start" font-size="11.5" font-weight="600" fill="#FFFFFF" >وطرح الأسئلة</text>
+<text x="738" y="314" direction="rtl" text-anchor="start" font-size="11.5" font-weight="600" fill="#FFFFFF" >حين يغيب</text>
+<text x="738" y="330" direction="rtl" text-anchor="start" font-size="11.5" font-weight="600" fill="#FFFFFF" >الدليل</text>
+<rect x="437" y="244" width="98" height="118" rx="9" fill="#16244A" stroke="#2C4677" stroke-width="1.2"/>
+<text x="524" y="263" text-anchor="end" font-size="11" font-weight="700" fill="#8FB3FF" font-family="'Avenir Next', 'Helvetica Neue', Helvetica, Arial, sans-serif" direction="ltr" >06</text>
+<text x="524" y="282" direction="rtl" text-anchor="start" font-size="11.5" font-weight="600" fill="#FFFFFF" >احتساب خطة</text>
+<text x="524" y="298" direction="rtl" text-anchor="start" font-size="11.5" font-weight="600" fill="#FFFFFF" >مرجّحة</text>
+<text x="524" y="314" direction="rtl" text-anchor="start" font-size="11.5" font-weight="600" fill="#FFFFFF" >بالمخاطر</text>
+<rect x="223" y="244" width="98" height="118" rx="9" fill="#16244A" stroke="#2C4677" stroke-width="1.2"/>
+<text x="310" y="263" text-anchor="end" font-size="11" font-weight="700" fill="#8FB3FF" font-family="'Avenir Next', 'Helvetica Neue', Helvetica, Arial, sans-serif" direction="ltr" >08</text>
+<text x="310" y="282" direction="rtl" text-anchor="start" font-size="11.5" font-weight="600" fill="#FFFFFF" >التنفيذ على</text>
+<text x="310" y="298" text-anchor="end" font-size="11" font-weight="600" fill="#FFFFFF" font-family="'Avenir Next', 'Helvetica Neue', Helvetica, Arial, sans-serif" direction="ltr" >Workers</text>
+<text x="310" y="314" direction="rtl" text-anchor="start" font-size="11.5" font-weight="600" fill="#FFFFFF" >معزولة مع</text>
+<text x="310" y="330" direction="rtl" text-anchor="start" font-size="11.5" font-weight="600" fill="#FFFFFF" >الأدلة</text>
+<rect x="9" y="244" width="98" height="118" rx="9" fill="#16244A" stroke="#2C4677" stroke-width="1.2"/>
+<text x="96" y="263" text-anchor="end" font-size="11" font-weight="700" fill="#8FB3FF" font-family="'Avenir Next', 'Helvetica Neue', Helvetica, Arial, sans-serif" direction="ltr" >10</text>
+<text x="96" y="282" direction="rtl" text-anchor="start" font-size="11.5" font-weight="600" fill="#FFFFFF" >التغطية</text>
+<text x="96" y="298" direction="rtl" text-anchor="start" font-size="11.5" font-weight="600" fill="#FFFFFF" >والعيوب</text>
+<text x="96" y="314" direction="rtl" text-anchor="start" font-size="11.5" font-weight="600" fill="#FFFFFF" >والتقارير</text>
+<path d="M971,116 L914,116 L914,242" stroke="#7F95BA" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+<path d="M864,296 L858,296" stroke="#7F95BA" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+<path d="M757,296 L751,296" stroke="#7F95BA" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+<path d="M650,296 L593,296 L593,162" stroke="#7F95BA" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+<path d="M543,116 L486,116 L486,242" stroke="#7F95BA" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+<path d="M436,296 L379,296 L379,162" stroke="#7F95BA" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+<path d="M329,116 L272,116 L272,242" stroke="#7F95BA" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+<path d="M222,296 L165,296 L165,162" stroke="#7F95BA" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+<path d="M115,116 L58,116 L58,242" stroke="#7F95BA" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+</svg>

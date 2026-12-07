@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420" font-family="Avenir Next, Helvetica Neue, Helvetica, Arial, sans-serif">
+  <style>
+    .lane{fill:#F4F7FC}
+    .lane2{fill:#0F1B33}
+    .ll{font-size:12px;font-weight:700;letter-spacing:1.4px}
+    .box{fill:#FFFFFF;stroke:#C9D6EA;stroke-width:1.2}
+    .boxd{fill:#16244A;stroke:#2C4677;stroke-width:1.2}
+    .n{font-size:11px;font-weight:700}
+    .t{font-size:12px;font-weight:600}
+    .c{stroke:#7F95BA;stroke-width:1.5;fill:none}
+    .foot{font-size:12px;fill:#4A5A74}
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7F95BA"/></marker>
+  </defs>
+
+  <!-- lanes -->
+  <rect class="lane" x="0" y="20" width="1200" height="150" rx="12"/>
+  <text class="ll" x="18" y="44" fill="#1F5FD6">YOUR TEAM</text>
+  <text x="18" y="62" font-size="11" fill="#4A5A74">Decisions and approvals</text>
+  <rect class="lane2" x="0" y="190" width="1200" height="168" rx="12"/>
+  <text class="ll" x="18" y="214" fill="#8FB3FF">QA ENGINE</text>
+  <text x="18" y="232" font-size="11" fill="#AFC0DD">Automated work</text>
+
+  <!-- team boxes: steps 1,5,7,9 ; y 74 h 84 -->
+  <g>
+    <rect class="box" x="130" y="74" width="98" height="84" rx="9"/>
+    <text class="n" x="142" y="93" fill="#1F5FD6">01</text>
+    <text class="t" x="142" y="112" fill="#0F1B33">Register app</text>
+    <text class="t" x="142" y="128" fill="#0F1B33">and approve</text>
+    <text class="t" x="142" y="144" fill="#0F1B33">target host</text>
+  </g>
+  <g>
+    <rect class="box" x="558" y="74" width="98" height="84" rx="9"/>
+    <text class="n" x="570" y="93" fill="#1F5FD6">05</text>
+    <text class="t" x="570" y="112" fill="#0F1B33">Answer,</text>
+    <text class="t" x="570" y="128" fill="#0F1B33">review and</text>
+    <text class="t" x="570" y="144" fill="#0F1B33">approve cases</text>
+  </g>
+  <g>
+    <rect class="box" x="772" y="74" width="98" height="84" rx="9"/>
+    <text class="n" x="784" y="93" fill="#1F5FD6">07</text>
+    <text class="t" x="784" y="112" fill="#0F1B33">Approve the</text>
+    <text class="t" x="784" y="128" fill="#0F1B33">execution</text>
+    <text class="t" x="784" y="144" fill="#0F1B33">plan</text>
+  </g>
+  <g>
+    <rect class="box" x="986" y="74" width="98" height="84" rx="9"/>
+    <text class="n" x="998" y="93" fill="#1F5FD6">09</text>
+    <text class="t" x="998" y="112" fill="#0F1B33">Independent</text>
+    <text class="t" x="998" y="128" fill="#0F1B33">QC review</text>
+    <text class="t" x="998" y="144" fill="#0F1B33">and decision</text>
+  </g>
+
+  <!-- engine boxes: steps 2,3,4,6,8,10 ; y 246 h 92 -->
+  <g>
+    <rect class="boxd" x="237" y="246" width="98" height="100" rx="9"/>
+    <text class="n" x="249" y="265" fill="#8FB3FF">02</text>
+    <text class="t" x="249" y="284" fill="#FFFFFF">Explore</text>
+    <text class="t" x="249" y="300" fill="#FFFFFF">read-only:</text>
+    <text class="t" x="249" y="316" fill="#FFFFFF">pages, states,</text>
+    <text class="t" x="249" y="332" fill="#FFFFFF">forms</text>
+  </g>
+  <g>
+    <rect class="boxd" x="344" y="246" width="98" height="100" rx="9"/>
+    <text class="n" x="356" y="265" fill="#8FB3FF">03</text>
+    <text class="t" x="356" y="284" fill="#FFFFFF">Build the</text>
+    <text class="t" x="356" y="300" fill="#FFFFFF">functional</text>
+    <text class="t" x="356" y="316" fill="#FFFFFF">inventory</text>
+  </g>
+  <g>
+    <rect class="boxd" x="451" y="246" width="98" height="100" rx="9"/>
+    <text class="n" x="463" y="265" fill="#8FB3FF">04</text>
+    <text class="t" x="463" y="284" fill="#FFFFFF">Design cases;</text>
+    <text class="t" x="463" y="300" fill="#FFFFFF">ask where</text>
+    <text class="t" x="463" y="316" fill="#FFFFFF">evidence is</text>
+    <text class="t" x="463" y="332" fill="#FFFFFF">missing</text>
+  </g>
+  <g>
+    <rect class="boxd" x="665" y="246" width="98" height="100" rx="9"/>
+    <text class="n" x="677" y="265" fill="#8FB3FF">06</text>
+    <text class="t" x="677" y="284" fill="#FFFFFF">Compute a</text>
+    <text class="t" x="677" y="300" fill="#FFFFFF">risk-weighted</text>
+    <text class="t" x="677" y="316" fill="#FFFFFF">plan</text>
+  </g>
+  <g>
+    <rect class="boxd" x="879" y="246" width="98" height="100" rx="9"/>
+    <text class="n" x="891" y="265" fill="#8FB3FF">08</text>
+    <text class="t" x="891" y="284" fill="#FFFFFF">Execute on</text>
+    <text class="t" x="891" y="300" fill="#FFFFFF">isolated</text>
+    <text class="t" x="891" y="316" fill="#FFFFFF">workers, with</text>
+    <text class="t" x="891" y="332" fill="#FFFFFF">evidence</text>
+  </g>
+  <g>
+    <rect class="boxd" x="1093" y="246" width="98" height="100" rx="9"/>
+    <text class="n" x="1105" y="265" fill="#8FB3FF">10</text>
+    <text class="t" x="1105" y="284" fill="#FFFFFF">Coverage,</text>
+    <text class="t" x="1105" y="300" fill="#FFFFFF">defects and</text>
+    <text class="t" x="1105" y="316" fill="#FFFFFF">reports</text>
+  </g>
+
+  <!-- connectors -->
+  <path class="c" d="M229,116 L286,116 L286,244" marker-end="url(#a)"/>
+  <line class="c" x1="336" y1="292" x2="342" y2="292" marker-end="url(#a)"/>
+  <line class="c" x1="443" y1="292" x2="449" y2="292" marker-end="url(#a)"/>
+  <path class="c" d="M550,292 L607,292 L607,160" marker-end="url(#a)"/>
+  <path class="c" d="M657,116 L714,116 L714,244" marker-end="url(#a)"/>
+  <path class="c" d="M764,292 L821,292 L821,160" marker-end="url(#a)"/>
+  <path class="c" d="M871,116 L928,116 L928,244" marker-end="url(#a)"/>
+  <path class="c" d="M978,292 L1035,292 L1035,160" marker-end="url(#a)"/>
+  <path class="c" d="M1085,116 L1142,116 L1142,244" marker-end="url(#a)"/>
+
+  <text class="foot" x="600" y="394" text-anchor="middle">Every browser action and API request passes the safety gate  ·  Every case, plan and decision is versioned and audited</text>
+</svg>

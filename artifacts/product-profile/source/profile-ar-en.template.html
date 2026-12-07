@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>QA Engine — ملف المنتج · Product Profile (AR-EN)</title>
+<style>
+@page { size: 297mm 210mm; margin: 0; }
+@font-face{font-family:"QAAr";src:url("file:///System/Library/Fonts/SFArabic.ttf");font-weight:100 900;
+  unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F}
+:root{
+  --navy:#0B1426; --navy2:#0F1B33; --navy3:#16244A; --blue:#1F5FD6; --blue2:#3B7BF0; --sky:#8FB3FF;
+  --ink:#0F1B33; --text:#33415A; --muted:#5E6E88; --line:#DCE4F0; --mist:#F4F7FC; --paper:#FFFFFF;
+  --v:#127A45; --vbg:#E7F6EE; --i:#1F5FD6; --ibg:#EAF1FF; --d:#A35A00; --dbg:#FFF3E2; --p:#5E6E88; --pbg:#EEF1F6;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#fff}
+body{font-family:"QAAr","Avenir Next","Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--text);font-size:10pt;line-height:1.7;-webkit-print-color-adjust:exact;print-color-adjust:exact;text-align:right}
+bdi{white-space:nowrap;unicode-bidi:isolate}
+.page{width:297mm;height:210mm;position:relative;overflow:hidden;page-break-after:always;break-after:page;background:var(--paper);padding:15mm 17mm 16mm}
+.page:last-child{page-break-after:auto;break-after:auto}
+h1,h2,h3,h4{color:var(--ink);font-weight:700}
+h2{font-size:24pt;line-height:1.3;margin-bottom:0}
+.h2en{font-family:"Avenir Next",sans-serif;font-size:10.5pt;color:#8A9BB5;font-weight:500;margin:1mm 0 3mm;direction:ltr;text-align:right;letter-spacing:.01em}
+h3{font-size:12.5pt;line-height:1.4;margin-bottom:.4mm}
+.h3en{font-family:"Avenir Next",sans-serif;font-size:8.2pt;color:#8A9BB5;font-weight:600;letter-spacing:.04em;margin-bottom:1.6mm}
+h4{font-size:10.5pt;margin-bottom:1mm}
+.h3ar{font-size:9pt;color:#7A8BA6;font-weight:600;margin-bottom:1.6mm}
+p{margin-bottom:2.2mm}
+.eyebrow{font-size:9pt;font-weight:700;color:var(--blue);margin-bottom:2mm;display:flex;gap:3mm;align-items:baseline}
+.eyebrow .en{font-family:"Avenir Next",sans-serif;font-size:7.5pt;letter-spacing:.16em;text-transform:uppercase;color:#8FA9DD;font-weight:700}
+.lead{font-size:11.5pt;line-height:1.75;color:var(--text);max-width:215mm}
+.small{font-size:9pt;color:var(--muted);line-height:1.7}
+.k{font-weight:700;color:var(--ink)}
+.run{position:absolute;left:17mm;right:17mm;top:7mm;display:flex;justify-content:space-between;font-size:8pt;color:#8A9BB5;font-weight:600}
+.run .en{font-family:"Avenir Next",sans-serif;letter-spacing:.12em;text-transform:uppercase;font-size:7.2pt}
+.foot{position:absolute;left:17mm;right:17mm;bottom:7mm;display:flex;justify-content:space-between;font-size:8pt;color:#8A9BB5}
+.foot b{color:var(--ink);font-weight:700;font-family:"Avenir Next",sans-serif}
+.brandmini{display:flex;align-items:center;gap:2mm}
+.badge{display:inline-flex;align-items:center;justify-content:center;width:5.2mm;height:5.2mm;border-radius:50%;background:var(--blue);color:#fff;font-size:6.5pt;font-weight:700;font-family:"Avenir Next",sans-serif;line-height:1}
+.chip{display:inline-block;font-family:"Avenir Next",sans-serif;font-size:7pt;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:.5mm 2mm;border-radius:10mm;white-space:nowrap;vertical-align:middle;line-height:1.5}
+.cv{color:var(--v);background:var(--vbg)} .ci{color:var(--i);background:var(--ibg)} .cd{color:var(--d);background:var(--dbg)} .cp{color:var(--p);background:var(--pbg)}
+.legend{display:flex;gap:4mm;align-items:center}
+.card{background:#fff;border:1px solid var(--line);border-radius:3.5mm;padding:5mm}
+.card.mist{background:var(--mist);border-color:transparent}
+.grid{display:grid;gap:5mm}
+.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:1fr 1fr 1fr}.g4{grid-template-columns:repeat(4,1fr)}
+ul.clean{list-style:none}
+ul.clean li{position:relative;padding-right:4.5mm;margin-bottom:1.2mm}
+ul.clean li:before{content:"";position:absolute;right:0;top:2.6mm;width:1.6mm;height:1.6mm;border-radius:50%;background:var(--blue)}
+.feat{display:flex;justify-content:space-between;align-items:flex-start;gap:3mm;padding:1.9mm 0;border-top:1px solid #EDF1F7;font-size:9.2pt;line-height:1.6}
+.feat:first-of-type{border-top:none}
+.feat .chip{margin-top:.8mm}
+.frame{border-radius:2.6mm;overflow:hidden;background:#fff;border:1px solid #CBD5E3;direction:ltr}
+.frame .bar{height:6.2mm;background:#EEF1F6;display:flex;align-items:center;gap:1.3mm;padding:0 3mm;border-bottom:1px solid #DFE5EE}
+.frame .bar i{width:2mm;height:2mm;border-radius:50%;background:#C9D2E0;display:block}
+.frame .bar .t{margin-left:3mm;font-family:"Avenir Next",sans-serif;font-size:6.8pt;color:#6B7B94;font-weight:600;background:#fff;border-radius:2mm;padding:.5mm 3mm;line-height:1.4}
+.frame img{display:block;width:100%}
+.shot{display:block;width:100%;object-fit:cover;object-position:top left}
+.cap{font-size:8.8pt;color:var(--muted);margin-top:2mm;line-height:1.65}
+.cap b{color:var(--ink)}
+.num{font-family:"Avenir Next",sans-serif;font-size:8pt;font-weight:700;color:var(--blue);letter-spacing:.12em}
+.quote{border-right:3px solid var(--blue);padding:1mm 4mm 1mm 0;font-size:12pt;color:var(--ink);font-weight:600;line-height:1.6}
+table.t{width:100%;border-collapse:collapse;font-size:8.8pt}
+table.t th{text-align:right;font-size:8pt;color:#8A9BB5;font-weight:700;padding:0 0 1.4mm 2mm;border-bottom:1px solid var(--line)}
+table.t td{padding:1.15mm 0 1.15mm 2mm;border-bottom:1px solid #EDF1F7;vertical-align:top;line-height:1.5}
+table.t td:first-child{color:var(--ink);font-weight:600;font-family:"Avenir Next",sans-serif;font-size:8.6pt}
+.pill{display:inline-block;font-family:"Avenir Next",sans-serif;font-size:7.8pt;font-weight:600;padding:.4mm 2.4mm;border-radius:10mm;background:var(--mist);color:var(--ink);border:1px solid var(--line);text-align:center}
+.step{display:flex;gap:3mm;align-items:flex-start;margin-bottom:2.2mm}
+.step .n{flex:0 0 6mm;height:6mm;border-radius:50%;background:var(--navy2);color:#fff;font-size:7.5pt;font-weight:700;display:flex;align-items:center;justify-content:center;font-family:"Avenir Next",sans-serif;margin-top:.6mm}
+.step div{font-size:9pt;line-height:1.6}
+.ctrl{display:flex;gap:2.6mm;padding:1.5mm 0;border-top:1px solid #EDF1F7;font-size:8.9pt;line-height:1.6}
+.ctrl:first-of-type{border-top:none}
+.ctrl b{color:var(--ink)}
+.ctrl .ic{flex:0 0 4.2mm;height:4.2mm;border-radius:1.2mm;background:var(--ibg);color:var(--blue);font-size:7pt;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:1mm;font-family:"Avenir Next",sans-serif}
+svg.diagram{width:100%;height:auto;display:block}
+/* cover */
+.cover{background:radial-gradient(120% 90% at 15% 10%,#1A2E5C 0%,#0F1B33 45%,#0B1426 100%);color:#fff;padding:0}
+.cover .gridbg{position:absolute;inset:0;background-image:linear-gradient(rgba(143,179,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(143,179,255,.06) 1px,transparent 1px);background-size:12mm 12mm}
+.cover .side{position:absolute;right:18mm;top:18mm;width:118mm;bottom:16mm;display:flex;flex-direction:column}
+.cover .logo{display:flex;align-items:center;gap:3mm;font-family:"Avenir Next",sans-serif;font-size:15pt;font-weight:600;color:#fff}
+.cover .logo .badge{width:9mm;height:9mm;font-size:10pt}
+.cover .eyebrow{color:var(--sky);margin-top:24mm}
+.cover h1{color:#fff;font-size:30pt;line-height:1.35;font-weight:700;margin-bottom:1.5mm}
+.cover .h1en{font-family:"Avenir Next",sans-serif;color:#8FA9DD;font-size:12pt;font-weight:500;direction:ltr;text-align:right;margin-bottom:5mm}
+.cover .sub{font-size:11.5pt;line-height:1.8;color:#C7D3EA;max-width:114mm}
+.cover .meta{margin-top:auto;font-size:9pt;color:#8FA3C7;font-weight:600;line-height:1.7}
+.cover .meta b{color:#fff;font-weight:700}
+.cover .hero{position:absolute;left:10mm;top:34mm;width:146mm}
+.cover .hero .frame{border:1px solid rgba(143,179,255,.28)}
+.cover .hero .frame .bar{background:#1B2A4A;border-bottom-color:#22355C}
+.cover .hero .frame .bar i{background:#3A4D73}
+.cover .hero .frame .bar .t{background:#22355C;color:#AFC0DD}
+.cover .pillars{position:absolute;left:18mm;bottom:16mm;display:flex;gap:7mm;font-size:8.6pt;color:#AFC0DD}
+.cover .pillars div{border-right:2px solid var(--blue2);padding-right:2.5mm;line-height:1.5}
+.cover .pillars b{color:#fff;display:block;font-weight:600;font-family:"Avenir Next",sans-serif;font-size:8.8pt}
+.capg .card > p.small{font-size:9.3pt;margin-bottom:2.4mm;color:var(--text)}
+.capg .card{padding:5.5mm}
+.tall > .card{min-height:52mm}
+.band{background:var(--navy2);color:#fff}
+.band h3{color:#fff}
+/* ---- revision 2 additions ---- */
+.chip{font-family:"QAAr","Avenir Next",sans-serif;letter-spacing:0;text-transform:none;font-size:7.6pt;padding:.3mm 2.2mm}
+.found{border-radius:3.5mm;padding:5mm 5.5mm;background:var(--navy2);color:#C7D3EA}
+.found h3{color:#fff;font-size:13pt;margin-bottom:.2mm}
+.found .h3en{color:#8FA9DD}
+.found .num{color:var(--sky)}
+.found p{font-size:9.3pt;line-height:1.7;margin:0;color:#C7D3EA}
+.tile{border:1px solid var(--line);border-radius:3mm;padding:3.5mm 4mm;background:#fff;display:flex;flex-direction:column}
+.tile h3{font-size:11pt;margin:1mm 0 0}
+.tile .h3en{font-size:7.4pt;margin-bottom:1.2mm}
+.tile p{font-size:8.8pt;line-height:1.6;color:var(--text);margin:0 0 2.2mm}
+.tile .st{margin-top:auto;display:flex;gap:1.3mm;flex-wrap:wrap;align-items:center}
+.cmp{width:100%;border-collapse:collapse;font-size:8.9pt}
+.cmp th{text-align:right;font-size:8pt;color:#8A9BB5;font-weight:700;padding:0 0 1.4mm 3mm;border-bottom:1px solid var(--line)}
+.cmp td{padding:1.4mm 0 1.4mm 3mm;border-bottom:1px solid #EDF1F7;vertical-align:top;line-height:1.55}
+.cmp td:first-child{font-weight:700;color:var(--ink);width:52mm}
+.cmp td.us{color:var(--ink)}
+.stat{display:flex;flex-direction:column;gap:1mm;padding:3mm 4mm;border-radius:3mm;background:var(--mist)}
+.stat b{font-size:20pt;line-height:1;font-weight:600;font-family:"Avenir Next",sans-serif}
+.stat span{font-size:8.4pt;color:var(--muted);line-height:1.5}
+.feat .chip{flex:0 0 auto}
+.dense .feat{padding:1.5mm 0;font-size:8.9pt;line-height:1.5}
+.dense.capg .card > p.small{font-size:8.9pt;margin-bottom:1.6mm;line-height:1.6}
+.dense.capg .card{padding:4.6mm}
+.layer{display:flex;gap:4mm;align-items:baseline;border-radius:2.5mm;padding:2.4mm 4.5mm;font-size:9pt;line-height:1.55}
+.layer b{flex:0 0 66mm;color:var(--ink);font-size:9.8pt}
+table.t td:first-child{font-family:"QAAr","Avenir Next",sans-serif;font-size:8.9pt;width:40mm}
+table.t td .en{display:block;font-family:"Avenir Next",sans-serif;font-size:7.4pt;color:#8A9BB5;font-weight:500;direction:ltr;text-align:right}
+.tbc li{margin-bottom:1.2mm}
+.eyebrow .en,.run .en{direction:ltr;unicode-bidi:isolate}
+</style>
+</head>
+<body>
+
+<!-- 1 COVER -->
+<section class="page cover">
+  <div class="gridbg"></div>
+  <div class="side">
+    <div class="logo"><span class="badge">QA</span>QA Engine</div>
+    <div class="eyebrow">ملف المنتج <span class="en">Product profile</span></div>
+    <h1>ضمان جودة قائم على بحوث العمليات، والقرار بيد فريقك</h1>
+    <div class="h1en no-bdi">Quality assurance driven by Operations Research, with your team in control</div>
+    <p class="sub">تتعرّف QA Engine على وظائف تطبيقك، وتصمّم اختباراتك وتنظّمها، وتخطّط كل دورة اختبار باستخدام بحوث العمليات، ثم تنفّذها ضمن ضوابط صارمة وتدعم كل نتيجة بالأدلة. يعتمد جوهر المنصة على قواعد حتمية، والذكاء الاصطناعي فيها اختياري.</p>
+    <div class="meta">الإصدار المخصّص للتقييم المؤسسي · Enterprise evaluation edition<br><b>ديسمبر 2026</b></div>
+  </div>
+  <div class="hero">
+    <div class="frame"><div class="bar"><i></i><i></i><i></i><span class="t">QA Engine · QA Workflows</span></div>
+      <img src="../assets/screens/cover-workflow.png" alt="سير عمل مكتمل في QA Engine"></div>
+  </div>
+  <div class="pillars">
+    <div><b>Operations Research</b>تخطيط اختبارات محسَّن</div>
+    <div><b>Deterministic engine</b>قرارات قابلة للتكرار</div>
+    <div><b>Optional AI</b>تفعيله أو تعطيله بقرارك</div>
+    <div><b>Human governance</b>الاعتماد بيد الفريق</div>
+  </div>
+</section>
+
+<!-- 2 PRODUCT OVERVIEW -->
+<section class="page">
+  <div class="run"><span class="brandmini"><span class="badge">QA</span>QA Engine · ملف المنتج</span><span>نظرة عامة على المنتج <span class="en">Product overview</span></span></div>
+  <div style="display:grid;grid-template-columns:122mm 1fr;gap:10mm;padding-top:4mm">
+    <div>
+      <div class="eyebrow">نظرة عامة على المنتج <span class="en">Product overview</span></div>
+      <h2>منصة واحدة مترابطة لدورة حياة ضمان الجودة كاملةً</h2>
+      <div class="h2en no-bdi">One connected platform for the whole QA lifecycle</div>
+      <p class="lead" style="margin-bottom:4mm">QA Engine منصة لضمان الجودة مخصّصة لتطبيقات الويب المؤسسية وواجهات REST API. تجمع المنصة دورة حياة الاختبار في مكان واحد: التعرّف على وظائف التطبيق، وتصميم حالات الاختبار وإدارتها، وربطها بالمتطلبات، وتخطيط كل دورة اختبار، وتنفيذها تحت السيطرة، وإثبات النتيجة بالأدلة.</p>
+      <div class="grid g2" style="gap:4mm">
+        <div class="card mist"><h4>لمن صُمّمت المنصة</h4><p class="small" style="color:var(--text);margin:0">مديرو ضمان الجودة ومديرو إداراتها، وقادة أتمتة الاختبارات، وقادة الهندسة المسؤولون عن جودة تطبيقات الأعمال المعقّدة.</p></div>
+        <div class="card mist"><h4>ما الذي تغيّره</h4><p class="small" style="color:var(--text);margin:0">لم تعد المعرفة الاختبارية حبيسة جداول البيانات أو أذهان عدد محدود من الأفراد؛ إذ تجتمع التغطية والقرارات والنتائج في سجلّ واحد قابل للتدقيق.</p></div>
+        <div class="card mist" style="grid-column:span 2"><h4>كيف تعمل، في جملة واحدة</h4><p class="small" style="color:var(--text);margin:0">تتولّى المنصة العمل المنهجي وتشرح كل قرار تتخذه، ويتخذ فريق ضمان الجودة القرارات التي تتطلب حكمًا بشريًا، فلا يحدث أي أمر مهم دون اعتماده.</p></div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:4mm;padding-top:9mm">
+      <div class="frame"><div class="bar"><i></i><i></i><i></i><span class="t">QA Engine · Dashboard</span></div>
+        <img class="shot" src="../assets/screens/hero-dashboard.png" style="height:74mm" alt="لوحة معلومات QA Engine"></div>
+      <div class="card" style="padding:3.5mm 5mm">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.6mm 6mm;font-size:8.6pt;line-height:1.5">
+          <div><span class="k">التطبيقات المختبَرة</span><br>تطبيقات الويب وواجهات REST API</div>
+          <div><span class="k">تخطيط الاختبارات</span><br>تحسين قائم على بحوث العمليات</div>
+          <div><span class="k">منطق القرار</span><br>قواعد حتمية صريحة</div>
+          <div><span class="k">الذكاء الاصطناعي</span><br>اختياري؛ معطّل ما لم تفعّله</div>
+          <div><span class="k">التحكم البشري</span><br>اعتماد الحالات والخطط والمراجعة حسب الدور</div>
+          <div><span class="k">لغات الواجهات المحلَّلة</span><br>العربية والإنجليزية</div>
+          <div><span class="k">التنفيذ حاليًا</span><br>القراءة فقط، والتحقق دون إرسال</div>
+          <div><span class="k">النشر</span><br>خدمات في حاويات يستضيفها فريقك</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>ديسمبر 2026</span><b>02</b></div>
+</section>
+
+<!-- 3 CHALLENGE -->
+<section class="page">
+  <div class="run"><span class="brandmini"><span class="badge">QA</span>QA Engine · ملف المنتج</span><span>تحدي ضمان الجودة <span class="en">The QA challenge</span></span></div>
+  <div style="padding-top:4mm">
+    <div class="eyebrow">تحدي ضمان الجودة <span class="en">The QA challenge</span></div>
+    <h2>أعمال الجودة مجزّأة، ونتائجها يصعب الوثوق بها</h2>
+    <div class="h2en no-bdi">Quality work is fragmented, and its results are hard to trust</div>
+    <p class="lead" style="margin-bottom:5mm">مع نمو منصات الأعمال، يصبح ضمان الجودة أبطأ وأقل وضوحًا وأكثر اعتمادًا على عدد محدود من الأفراد. وتتكرر المشكلات الست نفسها في معظم مؤسسات ضمان الجودة.</p>
+    <div class="grid g3 tall" style="gap:5mm">
+      <div class="card"><div class="num">01</div><h3>سير عمل مجزّأ</h3><div class="h3en no-bdi">Fragmented workflows</div><p class="small" style="color:var(--text)">يتوزع الاستكشاف وتصميم الاختبارات والتنفيذ وإعداد التقارير على أدوات وجداول منفصلة، فتضيع الروابط بينها.</p><p class="small" style="margin:0"><b style="color:var(--blue)">مع QA Engine:</b> دورة حياة واحدة، من الاستكشاف إلى التقارير، في سجلّ مشترك واحد.</p></div>
+      <div class="card"><div class="num">02</div><h3>تصميم يدوي متفاوت</h3><div class="h3en no-bdi">Manual, uneven test design</div><p class="small" style="color:var(--text)">تُكتب حالات الاختبار يدويًا، ببطء ودون اتساق، وتتوقف التغطية على من كتبها.</p><p class="small" style="margin:0"><b style="color:var(--blue)">مع QA Engine:</b> حالات مصمَّمة انطلاقًا مما رُصد فعليًا، بتقنيات معتمدة لتصميم الاختبارات.</p></div>
+      <div class="card"><div class="num">03</div><h3>صيانة مكلفة</h3><div class="h3en no-bdi">Costly maintenance</div><p class="small" style="color:var(--text)">تتقادم الحالات مع تغيّر التطبيق، وتتراكم الحالات المكررة دون أن يلاحظها أحد.</p><p class="small" style="margin:0"><b style="color:var(--blue)">مع QA Engine:</b> حالات ذات إصدارات، وإعادة استكشاف دون تكرار، وتقارير بالحالات المكررة.</p></div>
+      <div class="card"><div class="num">04</div><h3>ضعف قابلية التتبع</h3><div class="h3en no-bdi">Weak traceability</div><p class="small" style="color:var(--text)">يصعب إثبات المتطلب أو الوظيفة التي يغطيها كل اختبار، وما إذا كان قد نجح.</p><p class="small" style="margin:0"><b style="color:var(--blue)">مع QA Engine:</b> ربط الحالات بالوظائف والمتطلبات، مع تقارير للتغطية.</p></div>
+      <div class="card"><div class="num">05</div><h3>اختبار انحدار قائم على التخمين</h3><div class="h3en no-bdi">Regression by guesswork</div><p class="small" style="color:var(--text)">يخضع اختيار ما يُنفَّذ ضمن الوقت المتاح للتقدير الشخصي، ويصعب تكرار دورات الاختبار.</p><p class="small" style="margin:0"><b style="color:var(--blue)">مع QA Engine:</b> خطط اختبار محسَّنة وفق المخاطر ضمن حدودك، وقابلة للتكرار عند الطلب.</p></div>
+      <div class="card"><div class="num">06</div><h3>محدودية الرؤية</h3><div class="h3en no-bdi">Limited quality visibility</div><p class="small" style="color:var(--text)">يرى القادة نسب النجاح، لكنهم لا يرون الأدلة التي تستند إليها ولا مدى موثوقيتها.</p><p class="small" style="margin:0"><b style="color:var(--blue)">مع QA Engine:</b> أدلة لكل خطوة، ومراجعة جودة مستقلة، ولوحات معلومات وتقارير.</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>ديسمبر 2026</span><b>03</b></div>
+</section>
+
+<!-- 4 APPROACH -->
+<section class="page">
+  <div class="run"><span class="brandmini"><span class="badge">QA</span>QA Engine · ملف المنتج</span><span>نهجنا <span class="en">Our approach</span></span></div>
+  <div style="padding-top:4mm">
+    <div class="eyebrow">نهجنا <span class="en">Our approach</span></div>
+    <h2>دورة حياة واحدة مترابطة، تقوم على أربع ركائز</h2>
+    <div class="h2en no-bdi">One connected lifecycle, built on four foundations</div>
+    <p class="lead" style="margin-bottom:4mm">تستبدل QA Engine عمليات التسليم بين الأدوات بدورة واحدة محكومة، وتحدّد أربع ركائز سلوك كل جزء من المنصة.</p>
+    <div class="grid g4" style="gap:4.5mm">
+      <div class="found"><div class="num">01</div><h3>بحوث العمليات</h3><div class="h3en no-bdi">Operations Research</div><p>يُعامَل تخطيط الاختبارات بوصفه مسألة تحسين: تغطية أكبر قدر من المخاطر ضمن الوقت والطاقة المتاحين، مع تفسير كل اختيار.</p></div>
+      <div class="found"><div class="num">02</div><h3>المحرك الحتمي</h3><div class="h3en no-bdi">Deterministic engine</div><p>تصدر القرارات عن قواعد صريحة، فالمدخلات نفسها تعطي دائمًا الخطة والحكم والتصنيف أنفسها.</p></div>
+      <div class="found"><div class="num">03</div><h3>الذكاء الاصطناعي الاختياري</h3><div class="h3en no-bdi">Optional AI</div><p>تعمل QA Engine بالكامل دون ذكاء اصطناعي. ويمكن تفعيل التصميم بمساعدته حيث يضيف قيمة، أو تركه معطّلًا تمامًا.</p></div>
+      <div class="found"><div class="num">04</div><h3>الحوكمة البشرية</h3><div class="h3en no-bdi">Human governance</div><p>تقترح المنصة ويقرّر فريقك؛ إذ تتطلب الحالات والخطط ونتائج مراجعة الجودة اعتمادًا بشريًا صريحًا.</p></div>
+    </div>
+    <div class="grid g3" style="gap:5mm;margin-top:4mm">
+      <div><div class="num" style="font-family:QAAr;letter-spacing:0">مبدأ</div><h3 style="margin-top:.6mm">الدليل قبل الحكم</h3><div class="h3en no-bdi">Evidence before assertion</div><p class="small" style="color:var(--text);margin:0">تُبيّن كل نتيجة متوقعة مصدرها: رُصدت، أو استُنتجت بقاعدة، أو أكّدها شخص، أو ما زالت غير معروفة. لا شيء يُختلق.</p></div>
+      <div><div class="num" style="font-family:QAAr;letter-spacing:0">مبدأ</div><h3 style="margin-top:.6mm">آمنة بالتصميم</h3><div class="h3en no-bdi">Safe by design</div><p class="small" style="color:var(--text);margin:0">يُفحَص كل إجراء قبل تنفيذه، ولا يمكن الوصول إلا إلى المضيفين المعتمدين، وتُرفض الإجراءات التي تغيّر البيانات.</p></div>
+      <div><div class="num" style="font-family:QAAr;letter-spacing:0">مبدأ</div><h3 style="margin-top:.6mm">كل دورة تبني على سابقتها</h3><div class="h3en no-bdi">Each cycle builds on the last</div><p class="small" style="color:var(--text);margin:0">تُغذّي التغطية والنتائج والسجل التاريخي لكل دورة الدورةَ التالية، فيتحسن رصيد الاختبارات بدل أن يتقادم.</p></div>
+    </div>
+    <div style="display:grid;grid-template-columns:64mm 1fr;gap:6mm;margin-top:4mm;align-items:center">
+      <div><h3>مَن يقرّر ماذا</h3><div class="h3en no-bdi">Who decides what</div><p class="small" style="color:var(--text);margin:0">يعتمد جوهر المنصة على بحوث العمليات والقواعد الحتمية، والذكاء الاصطناعي طبقة اختيارية تقتصر على الاقتراح، والقرار النهائي للأشخاص. تشرح الصفحة 11 كل ركيزة بالتفصيل.</p></div>
+      <div style="display:flex;flex-direction:column;gap:1.8mm">
+        <div class="layer" style="background:var(--ibg);border:1px solid #BFD3FA"><b>فريق ضمان الجودة لديك</b><span>يعتمد الحالات والخطط ونتائج مراجعة الجودة، ويجيب عن الأسئلة التي تطرحها المنصة.</span></div>
+        <div class="layer" style="background:#fff;border:1.5px dashed #8A9BB5"><b>الذكاء الاصطناعي الاختياري</b><span>يقترح حالات اختبار إضافية عند تفعيله، ولا يقرّر أي حكم ولا يعتمد أي شيء.</span></div>
+        <div class="layer" style="background:var(--navy2);color:#C7D3EA"><b style="color:#fff">الجوهر: بحوث العمليات وقواعد حتمية</b><span>يختار الاختبارات ويجدولها، ويقرّر الأحكام، ويصنّف الإخفاقات، ويفحص كل إجراء.</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>ديسمبر 2026</span><b>04</b></div>
+</section>
+
+<!-- 5 CORE CAPABILITIES -->
+<section class="page">
+  <div class="run"><span class="brandmini"><span class="badge">QA</span>QA Engine · ملف المنتج</span><span>القدرات الأساسية <span class="en">Core capabilities</span></span></div>
+  <div style="padding-top:4mm">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:3mm">
+      <div><div class="eyebrow">القدرات الأساسية <span class="en">Core capabilities</span></div><h2>ما يستطيع فريقك إنجازه</h2><div class="h2en no-bdi" style="margin-bottom:0">What your team can do</div></div>
+      <div class="legend"><span class="chip cv">متاح</span><span class="chip ci">بانتظار التحقق</span><span class="chip cd">قيد التطوير</span><span class="chip cp">مخطط له</span></div>
+    </div>
+    <div class="grid" style="grid-template-columns:repeat(5,1fr);gap:3.5mm">
+      <div class="tile"><div class="num">01</div><h3>استكشاف التطبيق</h3><div class="h3en no-bdi">Discover the application</div><p>تسجّل الدخول وتستكشف التطبيق بوضع القراءة فقط، فترصد الصفحات والحالات والتنقل والنماذج.</p><div class="st"><span class="chip cv">متاح</span><span class="chip cp">مخطط له</span></div></div>
+      <div class="tile"><div class="num">02</div><h3>تحديد التغطية الوظيفية</h3><div class="h3en no-bdi">Map functional coverage</div><p>تبني حصرًا لوظائف التطبيق، وتُظهر الوظائف التي تغطيها الاختبارات المعتمدة.</p><div class="st"><span class="chip cv">متاح</span><span class="chip ci">بانتظار التحقق</span><span class="chip cp">مخطط له</span></div></div>
+      <div class="tile"><div class="num">03</div><h3>تصميم حالات الاختبار</h3><div class="h3en no-bdi">Design test cases</div><p>تصمّم الحالات بتقنيات معتمدة لتصميم الاختبارات، وتسجّل أساس كل خطوة.</p><div class="st"><span class="chip cv">متاح</span><span class="chip ci">بانتظار التحقق</span><span class="chip cd">قيد التطوير</span><span class="chip cp">مخطط له</span></div></div>
+      <div class="tile"><div class="num">04</div><h3>إدارة حالات الاختبار</h3><div class="h3en no-bdi">Manage test cases</div><p>مستودع واحد ذو إصدارات للحالات اليدوية والآلية، لكل حالة فيه دورة حياة واضحة.</p><div class="st"><span class="chip cv">متاح</span><span class="chip ci">بانتظار التحقق</span></div></div>
+      <div class="tile"><div class="num">05</div><h3>الربط بالمتطلبات</h3><div class="h3en no-bdi">Connect requirements</div><p>تربط الحالات بالمتطلبات، وتبيّن المتطلبات المغطاة والناجحة.</p><div class="st"><span class="chip cv">متاح</span><span class="chip cp">مخطط له</span></div></div>
+      <div class="tile"><div class="num">06</div><h3>التخطيط وتحديد الأولويات</h3><div class="h3en no-bdi">Plan and prioritize</div><p>تختار الاختبارات وتجدولها باستخدام بحوث العمليات، ضمن حدود الوقت والطاقة لديك.</p><div class="st"><span class="chip cv">متاح</span><span class="chip ci">بانتظار التحقق</span></div></div>
+      <div class="tile"><div class="num">07</div><h3>تنفيذ تحت السيطرة</h3><div class="h3en no-bdi">Execute under control</div><p>تنفّذ الحالات المعتمدة عبر سير عمل محكوم، ويُفحص كل إجراء قبل تنفيذه.</p><div class="st"><span class="chip cv">متاح</span><span class="chip cp">مخطط له</span></div></div>
+      <div class="tile"><div class="num">08</div><h3>مراجعة النتائج</h3><div class="h3en no-bdi">Review results</div><p>تعرض ما حدث في كل تشغيل ونتيجة مراجعة الجودة جنبًا إلى جنب، دون أن تحل إحداهما محل الأخرى.</p><div class="st"><span class="chip cv">متاح</span><span class="chip ci">بانتظار التحقق</span></div></div>
+      <div class="tile"><div class="num">09</div><h3>جمع الأدلة</h3><div class="h3en no-bdi">Collect evidence</div><p>تلتقط لقطات شاشة ولقطات للصفحة لكل خطوة، مع تنقيحها وبصمتها وحفظها.</p><div class="st"><span class="chip cv">متاح</span></div></div>
+      <div class="tile"><div class="num">10</div><h3>مراجعة الجودة</h3><div class="h3en no-bdi">Review quality</div><p>تفحص الحالات وفق معيار للجودة، وتجري مراجعة جودة مستقلة، وتسجّل العيوب.</p><div class="st"><span class="chip cv">متاح</span><span class="chip ci">بانتظار التحقق</span><span class="chip cd">قيد التطوير</span><span class="chip cp">مخطط له</span></div></div>
+    </div>
+    <div class="card mist" style="margin-top:3.5mm;padding:2.8mm 5mm">
+      <p class="small" style="color:var(--text);margin:0;font-size:8.2pt;line-height:1.6"><b style="color:var(--ink)">كيف تُقرأ تسميات الحالة.</b> يعرض كل مربع حالات الميزات التي يضمها، وتسرد الصفحات من 7 إلى 10 كل ميزة بتسميتها. <b>متاح</b> (Available): مبنيّة ومغطّاة باختبارات آلية، وجرى عرضها من البداية إلى النهاية على المنصة العاملة. <b>بانتظار التحقق</b> (Validation pending): مبنيّة ومغطّاة باختبارات آلية، ولم يكتمل التحقق الشامل منها بعد. <b>قيد التطوير</b> (In development): يجري استكمالها والتحقق منها حاليًا. <b>مخطط له</b> (Planned): ضمن خارطة الطريق وغير متاح بعد.</p>
+    </div>
+  </div>
+  <div class="foot"><span>ديسمبر 2026</span><b>05</b></div>
+</section>
+
+<!-- 6 LIFECYCLE -->
+<section class="page">
+  <div class="run"><span class="brandmini"><span class="badge">QA</span>QA Engine · ملف المنتج</span><span>دورة حياة ضمان الجودة <span class="en">The QA lifecycle</span></span></div>
+  <div style="padding-top:4mm">
+    <div class="eyebrow">دورة حياة ضمان الجودة <span class="en">The QA lifecycle</span></div>
+    <h2>تسع مراحل، والقرار للأشخاص عند كل نقطة حاسمة</h2>
+    <div class="h2en no-bdi">Nine stages, with people at every decision point</div>
+    <p class="lead" style="margin-bottom:4mm">تنقل المنصة كل دورة اختبار من الاستكشاف إلى الإثبات. وعند كل نقطة قرار، يتوقف سير العمل بانتظار شخص مخوَّل، ويمكن متابعة كل خطوة وإعادتها وتدقيقها.</p>
+    <div style="margin-bottom:5mm"><!--DIAGRAM:lifecycle--></div>
+    <div class="grid g3" style="gap:5mm">
+      <div class="card mist"><h4>نقاط الاعتماد البشري</h4><p class="small" style="color:var(--text);margin:0">اعتماد مضيف التطبيق قبل أي تنفيذ، واعتماد حالات الاختبار، واعتماد خطة التنفيذ، والبتّ في نتيجة مراجعة الجودة.</p></div>
+      <div class="card mist"><h4>قابلية التكرار والاستئناف</h4><p class="small" style="color:var(--text);margin:0">تُسجَّل كل مرحلة من مراحل سير العمل، وتكرار مرحلةٍ ما يعيد التشغيل نفسه بدل بدء تشغيل جديد، وتُحفظ كل محاولة ونتيجتها.</p></div>
+      <div class="card mist"><h4>فصل النتائج عن القبول</h4><p class="small" style="color:var(--text);margin:0">التشغيل المكتمل يبقى بانتظار المراجعة؛ فما أبلغ عنه التشغيل وما قرّره المراجع يُسجَّلان ويُعرضان كلٌّ على حدة.</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>ديسمبر 2026</span><b>06</b></div>
+</section>
+
+<!-- 7 UNDERSTAND THE APPLICATION -->
+<section class="page">
+  <div class="run"><span class="brandmini"><span class="badge">QA</span>QA Engine · ملف المنتج</span><span>فهم التطبيق <span class="en">Understand the application</span></span></div>
+  <div style="padding-top:4mm">
+    <div class="eyebrow">فهم التطبيق <span class="en">Understand the application</span></div>
+    <h2>اعرف ما يفعله التطبيق قبل أن تختبره</h2>
+    <div class="h2en no-bdi">Know what the application does before you test it</div>
+    <div class="grid g3 capg dense">
+      <div class="card">
+        <h3>استكشاف التطبيق</h3><div class="h3en no-bdi">Application discovery</div>
+        <p class="small">تسجّل QA Engine الدخول وتستكشف التطبيق بوضع القراءة فقط، فترصد الصفحات وحالات الشاشة والروابط والنماذج والجداول ونوافذ الحوار، وكيفية ارتباطها ببعضها.</p>
+        <div class="feat"><span>تسجيل الدخول بكلمة المرور أو رمز لمرة واحدة أو تطبيق مصادقة أو جلسة قائمة</span><span class="chip cv">متاح</span></div>
+        <div class="feat"><span>التعرّف على حالات الشاشة من محتواها، لا من عنوانها فقط</span><span class="chip cv">متاح</span></div>
+        <div class="feat"><span>فتح علامات التبويب والأقسام القابلة للطي والأقسام الداخلية بأمان</span><span class="chip cv">متاح</span></div>
+        <div class="feat"><span>حصر الاستكشاف في وحدات ومسارات محددة</span><span class="chip cv">متاح</span></div>
+        <div class="feat"><span>نوافذ الحوار التي تُفتح بالأزرار، والحقول المعتمدة على غيرها</span><span class="chip cp">مخطط له</span></div>
+      </div>
+      <div class="card">
+        <h3>حصر الوظائف</h3><div class="h3en no-bdi">Functional inventory</div>
+        <p class="small">يتحوّل ما رُصد إلى حصر منظَّم للصفحات والإجراءات والحقول والتنقل، ثم تُظهر التغطية الوظائف التي تصل إليها الاختبارات المعتمدة.</p>
+        <div class="feat"><span>حصر الوظائف والتغطية الوظيفية</span><span class="chip cv">متاح</span></div>
+        <div class="feat"><span>تحديد عناصر التحكم بالاسم والمصدر والسياق</span><span class="chip ci">بانتظار التحقق</span></div>
+        <div class="feat"><span>تصنيف الغرض من كل عنصر تحكم في الواجهات العربية والإنجليزية</span><span class="chip ci">بانتظار التحقق</span></div>
+        <div class="feat"><span>قراءة قواعد الحقول كما يعلنها التطبيق تمامًا</span><span class="chip ci">بانتظار التحقق</span></div>
+        <div class="feat"><span>نموذج لسير عمل الأعمال والمعرفة</span><span class="chip cp">مخطط له</span></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:4mm">
+        <div class="card mist"><h3>القراءة فقط بالتصميم</h3><div class="h3en no-bdi">Read-only by design</div><p class="small" style="color:var(--text);margin:0">يقتصر الاستكشاف على التنقل والرصد، فلا يُرسل أي نموذج ولا يغيّر أي بيانات. وتُسجَّل الإجراءات التي قد تغيّر البيانات على أنها محظورة، وتُدرج ليراجعها فريقك.</p></div>
+        <div class="card mist"><h3>مصمّمة للعربية والإنجليزية</h3><div class="h3en no-bdi">Built for English and Arabic</div><p class="small" style="color:var(--text);margin:0">تتعرّف المنصة على الإجراءات الخطرة وعلى الغرض من عناصر التحكم باللغتين، فتُحلَّل التطبيقات المؤسسية ثنائية اللغة كما تُستخدم فعلًا.</p></div>
+        <div class="quote">اعرف ما يفعله التطبيق قبل أن تقرّر ما تختبره.</div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>ديسمبر 2026</span><b>07</b></div>
+</section>
+
+<!-- 8 INTELLIGENT TEST DESIGN -->
+<section class="page">
+  <div class="run"><span class="brandmini"><span class="badge">QA</span>QA Engine · ملف المنتج</span><span>تصميم الاختبارات الذكي <span class="en">Intelligent test design</span></span></div>
+  <div style="padding-top:4mm">
+    <div class="eyebrow">تصميم الاختبارات الذكي <span class="en">Intelligent test design</span></div>
+    <h2>حالات اختبار مبنية على الأدلة لا على التخمين</h2>
+    <div class="h2en no-bdi">Test cases grounded in evidence, not guesses</div>
+    <div style="display:grid;grid-template-columns:128mm 1fr;gap:7mm">
+      <div>
+        <table class="t">
+          <tr><th>التقنية</th><th>ما الذي يُصمَّم</th><th>الحالة</th></tr>
+          <tr><td>الصفحات والتنقل<span class="en no-bdi">Pages and navigation</span></td><td>فتح الصفحات، والتنقل، والمسارات بين الوحدات</td><td><span class="chip cv">متاح</span></td></tr>
+          <tr><td>الحقول الإلزامية<span class="en no-bdi">Required fields</span></td><td>فحص القيم الفارغة استنادًا إلى مؤشرات الإلزام</td><td><span class="chip cv">متاح</span></td></tr>
+          <tr><td>التحقق من الصيغة<span class="en no-bdi">Format validation</span></td><td>حقول البريد الإلكتروني والروابط والأرقام والتواريخ والأوقات</td><td><span class="chip cv">متاح</span></td></tr>
+          <tr><td>القوائم وعروض البيانات<span class="en no-bdi">Lists and data views</span></td><td>البحث والتصفية وإعادة الضبط والفرز والتصفح والجداول</td><td><span class="chip cv">متاح</span></td></tr>
+          <tr><td>الوصول<span class="en no-bdi">Access</span></td><td>الوصول دون تسجيل الدخول، وأسماء العناصر لأغراض إمكانية الوصول</td><td><span class="chip cv">متاح</span></td></tr>
+          <tr><td>الإجراءات الخطرة<span class="en no-bdi">Risky actions</span></td><td>تمييز الإجراءات الإتلافية والحساسة لمراجعتها</td><td><span class="chip cv">متاح</span></td></tr>
+          <tr><td>سيناريوهات API<span class="en no-bdi">API scenarios</span></td><td>العقد، والمدخلات غير الصالحة، والحدود، وبيانات الاعتماد، والصلاحيات، وزمن الاستجابة</td><td><span class="chip cv">متاح</span></td></tr>
+          <tr><td>القيم الحدّية<span class="en no-bdi">Boundary values</span></td><td>قيم على جانبي كل حدّ معلن</td><td><span class="chip ci">بانتظار التحقق</span></td></tr>
+          <tr><td>تقسيم فئات التكافؤ<span class="en no-bdi">Equivalence partitioning</span></td><td>فئات تكافؤ مستمدة من القيود المحددة صراحةً</td><td><span class="chip cd">قيد التطوير</span></td></tr>
+          <tr><td>انتقالات الحالة<span class="en no-bdi">State transitions</span></td><td>نماذج لحالات سير العمل</td><td><span class="chip cp">مخطط له</span></td></tr>
+        </table>
+        <div class="quote" style="margin-top:3.5mm;font-size:11pt">لا تختلق QA Engine أي نتيجة متوقعة أو قيمة اختبار؛ فحين يغيب الدليل، تسأل.</div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:4mm">
+        <div class="card" style="padding:4.5mm 5mm">
+          <h3>لكل نتيجة متوقعة مصدر واضح</h3><div class="h3en no-bdi">Every expected result shows its source</div>
+          <div style="display:grid;grid-template-columns:auto 1fr;gap:1.6mm 3mm;font-size:8.9pt;line-height:1.5;align-items:center">
+            <span class="pill">Observed</span><span>رُصدت أثناء الاستكشاف، في حالة شاشة مسجّلة</span>
+            <span class="pill">Inferred</span><span>استُنتجت بقاعدة مسمّاة مما قُرئ</span>
+            <span class="pill">Confirmed</span><span>أجاب عنها شخص: من، ومتى، وفي أي إصدار</span>
+            <span class="pill">Unknown</span><span>غير واضحة بعد؛ تمنع الاعتماد حتى يجيب شخص</span>
+          </div>
+        </div>
+        <div class="card dense" style="padding:4.5mm 5mm">
+          <h3>بناء رصيد الاختبارات وإدارته</h3><div class="h3en no-bdi">Building and managing the test asset</div>
+          <div class="feat"><span>حالات منظَّمة: الهدف والشروط المسبقة وبيانات الاختبار وخطوات محددة النوع ونتيجة نهائية قابلة للقياس</span><span class="chip ci">بانتظار التحقق</span></div>
+          <div class="feat"><span>دورة حياة الحالة: مسودة، بانتظار المراجعة، جاهزة، مرفوضة، متقادمة</span><span class="chip cv">متاح</span></div>
+          <div class="feat"><span>الإصدارات غير قابلة للتعديل، وتعديل الحالة يعيدها إلى المراجعة</span><span class="chip cv">متاح</span></div>
+          <div class="feat"><span>مجموعات اختبار، وتصفية حسب التقنية والمصدر والأولوية والحالة</span><span class="chip cv">متاح</span></div>
+          <div class="feat"><span>اقتراحات اختيارية لحالات اختبار بمساعدة الذكاء الاصطناعي، تُطابَق مع نتائج الاستكشاف</span><span class="chip ci">بانتظار التحقق</span></div>
+          <div class="feat"><span>استيراد المتطلبات واشتقاق مسودات متطلبات</span><span class="chip cp">مخطط له</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>ديسمبر 2026</span><b>08</b></div>
+</section>
+
+<!-- 9 PLANNING & EXECUTION -->
+<section class="page">
+  <div class="run"><span class="brandmini"><span class="badge">QA</span>QA Engine · ملف المنتج</span><span>تخطيط الاختبارات وتنفيذها <span class="en">Test planning and execution</span></span></div>
+  <div style="padding-top:4mm">
+    <div class="eyebrow">تخطيط الاختبارات وتنفيذها <span class="en">Test planning and execution</span></div>
+    <h2>تخطيط ببحوث العمليات، وتنفيذ تحت السيطرة</h2>
+    <div class="h2en no-bdi">Plan with Operations Research, run under control</div>
+    <div class="grid g2 capg dense" style="gap:5mm">
+      <div class="card">
+        <div class="num">OPERATIONS RESEARCH</div><h3 style="margin-top:.6mm">تخطيط اختبارات محسَّن</h3><div class="h3en no-bdi">Optimized test planning</div>
+        <p class="small">تختار QA Engine الاختبارات المعتمدة التي تغطي أكبر قدر من مخاطر المتطلبات ضمن ميزانية الوقت وطاقة التنفيذ المتاحة، ثم ترتّبها، وتشرح سبب إدراج كل اختبار أو استبعاده.</p>
+        <div class="feat"><span>اختيار الاختبارات وفق أوزان المخاطر بحلّ دقيق، مع سبب كل اختيار</span><span class="chip cv">متاح</span></div>
+        <div class="feat"><span>جدولة على طاقة التنفيذ المتاحة، مع حدّ أدنى معلن لمدة الجدول</span><span class="chip cv">متاح</span></div>
+        <div class="feat"><span>لقطة للخطة يمكن إعادة تشغيلها للتأكد من القرارات نفسها</span><span class="chip cv">متاح</span></div>
+        <div class="feat"><span>اكتشاف الخطط المتقادمة قبل تنفيذها</span><span class="chip cv">متاح</span></div>
+        <div class="feat"><span>تقدير المدد بالتعلّم من عمليات التشغيل المقيسة</span><span class="chip ci">بانتظار التحقق</span></div>
+      </div>
+      <div class="card">
+        <div class="num">CONTROLLED EXECUTION</div><h3 style="margin-top:.6mm">تشغيل اختبارات محكوم</h3><div class="h3en no-bdi">Governed test runs</div>
+        <p class="small">تُنفَّذ الحالات المعتمدة نصوصَ اختبار بتحققات فعلية، ولا يُعدّ الاختبار ناجحًا إلا إذا نجحت جميع خطواته وتحقّق توقّع واحد على الأقل. ويتولى سير العمل نقل كل دورة من تحديد النطاق إلى الملخص.</p>
+        <div class="feat"><span>حالات اختبار ويب مؤتمتة بتحققات فعلية</span><span class="chip cv">متاح</span></div>
+        <div class="feat"><span>اختبار واجهات REST API انطلاقًا من عقد الواجهة</span><span class="chip cv">متاح</span></div>
+        <div class="feat"><span>دورة منسَّقة: النطاق، والخطة، والاعتماد، والتشغيل، ومراجعة الجودة، والملخص</span><span class="chip cv">متاح</span></div>
+        <div class="feat"><span>تنفيذ متوازٍ عبر البيئات</span><span class="chip cv">متاح</span></div>
+        <div class="feat"><span>عمليات تشغيل تغيّر البيانات، وتطبيقات الهاتف المحمول</span><span class="chip cp">مخطط له</span></div>
+      </div>
+    </div>
+    <div class="grid g2" style="gap:5mm;margin-top:4mm">
+      <div class="card mist" style="padding:3.6mm 5mm"><h4>"الأمثل" يعني مُثبَتًا</h4><p class="small" style="color:var(--text);margin:0">لا تُوصَف الخطة بأنها مثلى (Optimal) إلا عند اكتمال البحث. وإذا توقف البحث عند حدّه، تذكر الخطة ذلك وتبيّن مدى قربها من أفضل نتيجة ممكنة. وتعرض الجداول الزمنية دائمًا حدّها الأدنى، فيكون البعد عن أقصر جدول ممكن معلنًا لا مفترضًا.</p></div>
+      <div class="card mist" style="padding:3.6mm 5mm"><h4>ضوابط سارية على كل تشغيل</h4><p class="small" style="color:var(--text);margin:0">يُفحص كل إجراء قبل تنفيذه، ولا يمكن الوصول إلا إلى المضيفين المعتمدين، ويُحظر إرسال النماذج أو تنفيذ عمليات الكتابة، ولا يُسمح إلا بتشغيل واحد لكل بيئة في الوقت نفسه، وتُشفَّر بيانات الاعتماد وتُستبعد من السجلات والأدلة.</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>ديسمبر 2026</span><b>09</b></div>
+</section>
+
+<!-- 10 QUALITY & EVIDENCE -->
+<section class="page">
+  <div class="run"><span class="brandmini"><span class="badge">QA</span>QA Engine · ملف المنتج</span><span>ضمان الجودة والأدلة <span class="en">Quality assurance and evidence</span></span></div>
+  <div style="padding-top:4mm">
+    <div class="eyebrow">ضمان الجودة والأدلة <span class="en">Quality assurance and evidence</span></div>
+    <h2>نتائج يمكن الوثوق بها ومراجعتها وتتبّعها</h2>
+    <div class="h2en no-bdi">Results you can trust, review and trace</div>
+    <div class="grid g3 capg dense">
+      <div class="card">
+        <h3>بوابة الجودة</h3><div class="h3en no-bdi">Quality Gate</div>
+        <p class="small">قبل المراجعة، تُفحص كل حالة وفق معيار جودة مكتوب: الصياغة الغامضة، والبيانات الناقصة، وقابلية التتبع، والتكرار المحتمل، والأمان.</p>
+        <div class="feat"><span>منع الاعتماد ما دامت أي نتيجة متوقعة غير معروفة</span><span class="chip cv">متاح</span></div>
+        <div class="feat"><span>فحوص الجاهزية: الأسئلة المانعة المفتوحة، ونصوص الاختبار غير الصالحة</span><span class="chip ci">بانتظار التحقق</span></div>
+        <div class="feat"><span>تقرير جودة من 14 فحصًا لكل حالة</span><span class="chip ci">بانتظار التحقق</span></div>
+        <div class="feat"><span>تقرير بالحالات المكررة والزائدة</span><span class="chip ci">بانتظار التحقق</span></div>
+        <div class="feat"><span>فحص أمان يوقف الاعتماد عند إخفاقه</span><span class="chip cd">قيد التطوير</span></div>
+      </div>
+      <div class="card">
+        <h3>المراجعة البشرية</h3><div class="h3en no-bdi">Human review</div>
+        <p class="small">تطرح المنصة أسئلة منظَّمة، وتسجّل كل إجابة إصدارًا جديدًا، وتنتظر الاعتماد. ويمكن أن تنطبق الإجابة على حالة واحدة أو على التطبيق بأكمله.</p>
+        <div class="feat"><span>اعتماد صريح للحالات حسب الدور</span><span class="chip cv">متاح</span></div>
+        <div class="feat"><span>اعتماد الخطة وقرار مراجعة الجودة من قائد ضمان الجودة (QA Lead)</span><span class="chip cv">متاح</span></div>
+        <div class="feat"><span>أسئلة استيضاح حول النتائج والبيانات والشروط المسبقة والأدوار</span><span class="chip ci">بانتظار التحقق</span></div>
+        <div class="feat"><span>تطبيق الإجابات من حالة واحدة حتى التطبيق بأكمله</span><span class="chip ci">بانتظار التحقق</span></div>
+        <div class="feat"><span>المراجعة الجماعية والمقارنة بين الإصدارات</span><span class="chip cp">مخطط له</span></div>
+      </div>
+      <div class="card">
+        <h3>الأدلة ومراجعة الجودة المستقلة</h3><div class="h3en no-bdi">Evidence and Independent QC</div>
+        <p class="small">تترك كل خطوة مؤتمتة دليلًا، وتتحقق مراجعة جودة مستقلة من السجل المحفوظ قبل أن يعتمد أي شخص على النتيجة.</p>
+        <div class="feat"><span>لقطة شاشة لكل خطوة، ولقطة للصفحة لكل خطوة لم تنجح</span><span class="chip cv">متاح</span></div>
+        <div class="feat"><span>تنقيح الأدلة وبصمتها وحفظها، مع تدقيق كل اطّلاع عليها</span><span class="chip cv">متاح</span></div>
+        <div class="feat"><span>مراجعة جودة مستقلة، منفصلة عن التشغيل الذي أنتج النتيجة</span><span class="chip cv">متاح</span></div>
+        <div class="feat"><span>قابلية تتبع المتطلبات وتقارير التغطية</span><span class="chip cv">متاح</span></div>
+        <div class="feat"><span>لوحات المعلومات والعيوب، وتقارير التشغيل بصيغتي HTML و Excel</span><span class="chip cv">متاح</span></div>
+        <div class="feat"><span>تصنيف الإخفاقات بالقواعد في 8 فئات</span><span class="chip ci">بانتظار التحقق</span></div>
+      </div>
+    </div>
+    <div class="card mist" style="margin-top:3mm;display:flex;gap:6mm;align-items:center;padding:2.6mm 6mm">
+      <div class="quote" style="flex:1;font-size:10.5pt">لا تعتمد بوابة الجودة أي حالة ولا ترفضها ولا تعدّلها؛ فالاعتماد للأشخاص وحدهم.</div>
+      <div class="small" style="flex:0 0 112mm">خمسة أدوار: Viewer و Tester و QA Lead و Project Admin و Organization Admin. ويُسجَّل كل قرار في سجل التدقيق مع صاحبه ووقته.</div>
+    </div>
+  </div>
+  <div class="foot"><span>ديسمبر 2026</span><b>10</b></div>
+</section>
+
+<!-- 11 WHAT MAKES IT DIFFERENT -->
+<section class="page">
+  <div class="run"><span class="brandmini"><span class="badge">QA</span>QA Engine · ملف المنتج</span><span>ما الذي يميّز QA Engine <span class="en">What makes QA Engine different</span></span></div>
+  <div style="padding-top:4mm">
+    <div class="eyebrow">ما الذي يميّز QA Engine <span class="en">What makes QA Engine different</span></div>
+    <h2>قرارات يمكن توقّعها وتفسيرها والتحكم فيها</h2>
+    <div class="h2en no-bdi">Decisions you can predict, explain and control</div>
+    <div class="grid g4" style="gap:4.5mm">
+      <div class="card" style="border-top:3px solid var(--blue);padding:4.5mm"><div class="num">01</div><h3>بحوث العمليات</h3><div class="h3en no-bdi">Operations Research</div>
+        <ul class="clean small" style="color:var(--text)"><li>يُحَلّ اختيار الاختبارات بوصفه مسألة تحسين، لا بالترتيب المعتاد</li><li>تغطية أكبر قدر من مخاطر المتطلبات ضمن الوقت والطاقة المتاحين</li><li>لا تُوصَف الخطة بالمثلى إلا بعد إثبات ذلك، وإلا تبيّن مدى قربها منه</li><li>شرح سبب إدراج كل اختبار أو استبعاده</li></ul></div>
+      <div class="card" style="border-top:3px solid var(--blue);padding:4.5mm"><div class="num">02</div><h3>المحرك الحتمي</h3><div class="h3en no-bdi">Deterministic engine</div>
+        <ul class="clean small" style="color:var(--text)"><li>تصدر الأحكام وفئات الإخفاق والخطط عن قواعد صريحة</li><li>المدخلات نفسها تعطي النتيجة نفسها دائمًا</li><li>يمكن إعادة تشغيل الخطط للتأكد من قراراتها</li><li>يمكن ردّ كل نتيجة إلى القاعدة التي أنتجتها</li></ul></div>
+      <div class="card" style="border-top:3px solid var(--blue);padding:4.5mm"><div class="num">03</div><h3>تكامل اختياري مع الذكاء الاصطناعي</h3><div class="h3en no-bdi">Optional AI integration</div>
+        <ul class="clean small" style="color:var(--text)"><li>معطّل ما لم تفعّله، ولا يلزم أي مزوّد للذكاء الاصطناعي</li><li>عند تعطيله، تعمل كل ميزة بقواعدها الحتمية</li><li>عند تفعيله، يقتصر دوره على اقتراح حالات إضافية تُطابَق مع نتائج الاستكشاف</li><li>لا يقرّر أي حكم ولا يعتمد أي شيء</li></ul></div>
+      <div class="card" style="border-top:3px solid var(--blue);padding:4.5mm"><div class="num">04</div><h3>الحوكمة البشرية</h3><div class="h3en no-bdi">Human governance</div>
+        <ul class="clean small" style="color:var(--text)"><li>تتطلب الحالات والخطط ونتائج المراجعة اعتمادًا صريحًا</li><li>ترتبط الاعتمادات بالأدوار</li><li>يُسجَّل كل قرار مع صاحبه ووقته</li><li>لا يُعتمد أي شيء تلقائيًا</li></ul></div>
+    </div>
+    <div class="card mist" style="margin-top:3.5mm;padding:3.5mm 6mm">
+      <table class="cmp">
+        <tr><th>السؤال</th><th>النهج الشائع</th><th>QA Engine</th></tr>
+        <tr><td>ما الذي ننفّذه في هذه الدورة؟</td><td>تنفيذ كل شيء، أو الاختيار بالخبرة</td><td class="us">خطة محسَّنة ومفسَّرة ضمن حدودك، يعتمدها قائد ضمان الجودة</td></tr>
+        <tr><td>لماذا نجح الاختبار أو أخفق؟</td><td>سجلات تحتاج إلى تفسير</td><td class="us">تحققات تحسمها قواعد ثابتة، مع دليل لكل خطوة</td></tr>
+        <tr><td>ما دور الذكاء الاصطناعي؟</td><td>محوري غالبًا، ويصعب تكرار نتائجه</td><td class="us">اختياري واستشاري؛ والجوهر قائم على بحوث العمليات والقواعد</td></tr>
+        <tr><td>من يعتمد النتيجة؟</td><td>ضمنيًا، أو خارج الأداة</td><td class="us">أشخاص محددون حسب الدور، مع تسجيل ذلك في سجل التدقيق</td></tr>
+      </table>
+    </div>
+    <p class="small" style="margin-top:2.5mm;color:var(--text)"><b style="color:var(--ink)">تكامل اختياري مع الذكاء الاصطناعي.</b> يمكن أن تعمل QA Engine باستقلال تام عن الذكاء الاصطناعي. ويمكن تفعيل تصميم الاختبارات بمساعدة الذكاء الاصطناعي حيث يضيف قيمة، أو تعطيله كليًا، بينما تظل العمليات الأساسية للمنصة قائمة على بحوث العمليات والمنطق الحتمي.</p>
+  </div>
+  <div class="foot"><span>ديسمبر 2026</span><b>11</b></div>
+</section>
+
+<!-- 12 BUSINESS VALUE -->
+<section class="page">
+  <div class="run"><span class="brandmini"><span class="badge">QA</span>QA Engine · ملف المنتج</span><span>قيمة الأعمال <span class="en">Business value</span></span></div>
+  <div style="padding-top:4mm">
+    <div class="eyebrow">قيمة الأعمال <span class="en">Business value</span></div>
+    <h2>ما الذي يتغيّر في مؤسسة ضمان الجودة لديك</h2>
+    <div class="h2en no-bdi">What changes for your QA organization</div>
+    <p class="lead" style="margin-bottom:5mm">تنبع قيمة QA Engine من التنظيم والتحسين وقابلية التتبع والتحكم. وتنتج الثمار التالية عن طريقة عمل المنصة، أما حجمها في بيئتك فأفضل طريقة لقياسه هي التقييم على تطبيقاتك.</p>
+    <div class="grid g4 tall" style="gap:5mm">
+      <div class="card"><h3>استثمار أفضل لوقت الاختبار</h3><p class="small" style="color:var(--text);margin:0">تختار بحوث العمليات الاختبارات التي تغطي أكبر قدر من المخاطر ضمن الوقت والطاقة المتاحين، وتبيّن ما استُبعد.</p></div>
+      <div class="card"><h3>رؤية واضحة للجودة</h3><p class="small" style="color:var(--text);margin:0">عرض واحد لعمليات التشغيل والنتائج والعيوب والتغطية، مع إعلان قواعد الاحتساب، والأدلة على بُعد نقرة.</p></div>
+      <div class="card"><h3>تغطية قابلة للتتبع</h3><p class="small" style="color:var(--text);margin:0">ترتبط الحالات بالوظائف والمتطلبات، فتظهر فجوات التغطية ويمكن شرحها لأصحاب المصلحة.</p></div>
+      <div class="card"><h3>معرفة اختبارية قابلة لإعادة الاستخدام</h3><p class="small" style="color:var(--text);margin:0">تبقى نتائج الاستكشاف والإجابات المؤكدة والحالات ذات الإصدارات داخل المنصة، لا في أذهان الأفراد.</p></div>
+      <div class="card"><h3>تصميم اختبارات متّسق</h3><p class="small" style="color:var(--text);margin:0">تمنح التقنيات المعتمدة ومعيار الجودة الموحّد كل حالة البنية نفسها، أيًا كان من صمّمها أو راجعها.</p></div>
+      <div class="card"><h3>نتائج يمكن توقّعها</h3><p class="small" style="color:var(--text);margin:0">تجعل القواعد الحتمية الخطط والأحكام والتصنيفات قابلة للتكرار والتفسير، مع الذكاء الاصطناعي أو بدونه.</p></div>
+      <div class="card"><h3>أدلة جاهزة للتدقيق</h3><p class="small" style="color:var(--text);margin:0">تأتي النتائج مع لقطات شاشة ولقطات للصفحات وسجلات ذات بصمة ومحفوظة، جاهزة للتدقيق أو الاعتراض.</p></div>
+      <div class="card" style="background:var(--navy2);border-color:var(--navy2)"><h3 style="color:#fff">حوكمة مدمجة منذ البداية</h3><p class="small" style="color:#C7D3EA;margin:0">الأدوار والاعتمادات وسجل التدقيق وبيانات الاعتماد المشفّرة والأدلة المنقّحة تدعم الرقابة المؤسسية منذ اليوم الأول.</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>ديسمبر 2026</span><b>12</b></div>
+</section>
+
+<!-- 13 USE CASES -->
+<section class="page">
+  <div class="run"><span class="brandmini"><span class="badge">QA</span>QA Engine · ملف المنتج</span><span>حالات الاستخدام <span class="en">Use cases</span></span></div>
+  <div style="padding-top:4mm">
+    <div class="eyebrow">حالات الاستخدام <span class="en">Use cases</span></div>
+    <h2>أين تناسب QA Engine</h2>
+    <div class="h2en no-bdi">Where QA Engine fits</div>
+    <div class="grid g3 tall" style="gap:5mm">
+      <div class="card"><h3>تطبيقات الويب المؤسسية</h3><div class="h3en no-bdi">Enterprise web applications</div><p class="small" style="color:var(--text)">استكشاف بعد تسجيل الدخول وتصميم اختبارات للبوابات والأنظمة الإدارية الخلفية، بما فيها الواجهات العربية والإنجليزية.</p><p class="small" style="margin:0"><b style="color:var(--ink)">اليوم:</b> تغطية بوضعي القراءة فقط والتحقق دون إرسال.</p></div>
+      <div class="card"><h3>منصات الأعمال متعددة الوحدات</h3><div class="h3en no-bdi">Multi-module business platforms</div><p class="small" style="color:var(--text)">حصر الاستكشاف حسب الوحدة أو المسار، والاحتفاظ بحصر لكل وحدة، وتصميم مسارات تمتد عبر الوحدات.</p><p class="small" style="margin:0"><b style="color:var(--ink)">اليوم:</b> حصر للوظائف وتغطية لكل وحدة.</p></div>
+      <div class="card"><h3>اختبار الانحدار ضمن نافذة زمنية</h3><div class="h3en no-bdi">Regression within a time window</div><p class="small" style="color:var(--text)">إعادة تنفيذ مجموعات الاختبار المعتمدة، أو ترك المخطِّط يختار الاختبارات الأعلى مخاطرةً التي يتسع لها الوقت المتاح.</p><p class="small" style="margin:0"><b style="color:var(--ink)">اليوم:</b> خطط محسَّنة قابلة للتكرار، مع اكتشاف الخطط المتقادمة.</p></div>
+      <div class="card"><h3>سير العمل المعقّد</h3><div class="h3en no-bdi">Complex workflows</div><p class="small" style="color:var(--text)">تنقّل بعد تسجيل الدخول عبر الوحدات والمسارات، مع نتائج متوقعة يؤكدها خبراء المجال لديك.</p><p class="small" style="margin:0"><b style="color:var(--ink)">ملاحظة:</b> تُصمَّم مسارات العمل التي ترسل البيانات للمراجعة، أما تنفيذها ونمذجتها فمخطط لهما.</p></div>
+      <div class="card"><h3>إدارة التغطية الوظيفية</h3><div class="h3en no-bdi">Functional coverage management</div><p class="small" style="color:var(--text)">معرفة الوظائف والمتطلبات التي لها اختبارات معتمدة، وما ينجح منها، وما يزال بحاجة إلى استيضاح.</p><p class="small" style="margin:0"><b style="color:var(--ink)">اليوم:</b> تقارير التغطية الوظيفية وتغطية المتطلبات.</p></div>
+      <div class="card"><h3>حوكمة الأتمتة</h3><div class="h3en no-bdi">Automation governance</div><p class="small" style="color:var(--text)">إخضاع أتمتة الاختبارات للسياسات: المضيفون المعتمدون، والاعتماد حسب الدور، ومراجعة الجودة المستقلة، وسجل التدقيق.</p><p class="small" style="margin:0"><b style="color:var(--ink)">اليوم:</b> فحص الإجراءات، واتصال خارجي مضبوط (Controlled Egress)، ووكلاء تنفيذ ذوو هويات مسجّلة.</p></div>
+    </div>
+    <div class="card mist" style="margin-top:4mm;padding:3.5mm 6mm"><span class="k">جودة واجهات API.</span> <span class="small" style="color:var(--text)">تُختبر واجهات REST API انطلاقًا من عقدها، بضوابط الأمان والأدلة ومسار العيوب نفسها: مطابقة المخطط والترويسات، والمدخلات غير الصالحة، والحدود، وبيانات الاعتماد المفقودة أو غير الصالحة، وحدود الصلاحيات، والتعامل مع الطرق الآمنة، وزمن الاستجابة.</span></div>
+  </div>
+  <div class="foot"><span>ديسمبر 2026</span><b>13</b></div>
+</section>
+
+<!-- 14 SCREENS I -->
+<section class="page" style="background:var(--mist)">
+  <div class="run"><span class="brandmini"><span class="badge">QA</span>QA Engine · ملف المنتج</span><span>شاشات المنتج · 1 من 2 <span class="en">Product screens</span></span></div>
+  <div style="padding-top:4mm">
+    <div class="eyebrow">شاشات المنتج <span class="en">Product screens</span></div>
+    <h2>إدارة الاختبارات والتغطية والتخطيط</h2>
+    <div class="h2en no-bdi">Test management, coverage and planning</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:7mm">
+      <div style="display:flex;flex-direction:column;gap:3mm">
+        <div>
+          <div class="frame"><div class="bar"><i></i><i></i><i></i><span class="t">Test Cases</span></div>
+            <img class="shot" src="../assets/screens/test-cases.png" style="height:56mm" alt="مستودع حالات الاختبار"></div>
+          <p class="cap"><b>مستودع حالات الاختبار.</b> حالات يدوية وآلية مع مصدرها ومجموعتها وأولويتها وحالة دورة حياتها وإصدارها وآخر نتيجة لها.</p>
+        </div>
+        <div>
+          <div class="frame"><div class="bar"><i></i><i></i><i></i><span class="t">Execution Plans · Details</span></div>
+            <img class="shot" src="../assets/screens/execution-plan.png" alt="خطة تنفيذ"></div>
+          <p class="cap"><b>خطة تنفيذ بانتظار الاعتماد.</b> المخاطر المغطاة مقارنةً بأفضل ما يمكن، ومدة الجدول مقارنةً بحدّها الأدنى، والقيود المستخدمة، ولقطة ذات بصمة.</p>
+        </div>
+      </div>
+      <div>
+        <div class="frame"><div class="bar"><i></i><i></i><i></i><span class="t">Requirement Coverage</span></div>
+          <img class="shot" src="../assets/screens/requirement-coverage.png" alt="تغطية المتطلبات"></div>
+        <p class="cap"><b>تغطية المتطلبات.</b> المتطلبات المعتمدة التي لها اختبارات معتمدة، وما ينجح منها، مع عرض قاعدة الاحتساب على الشاشة.</p>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>شاشات حقيقية من المنتج، التُقطت على التطبيقات المرجعية لـ QA Engine ببيانات تجريبية، وبعضها مقصوص على منطقة المحتوى.</span><b>14</b></div>
+</section>
+
+<!-- 15 SCREENS II -->
+<section class="page" style="background:var(--mist)">
+  <div class="run"><span class="brandmini"><span class="badge">QA</span>QA Engine · ملف المنتج</span><span>شاشات المنتج · 2 من 2 <span class="en">Product screens</span></span></div>
+  <div style="padding-top:4mm">
+    <div class="eyebrow">شاشات المنتج <span class="en">Product screens</span></div>
+    <h2>التنفيذ ومراجعة الجودة ووكلاء التنفيذ</h2>
+    <div class="h2en no-bdi">Execution, quality review and execution agents</div>
+    <div style="display:grid;grid-template-columns:1.05fr 1fr;gap:7mm">
+      <div>
+        <div class="frame"><div class="bar"><i></i><i></i><i></i><span class="t">Test Execution · Run details</span></div>
+          <img class="shot" src="../assets/screens/run-detail.png" alt="تفاصيل التشغيل"></div>
+        <p class="cap"><b>تفاصيل التشغيل.</b> النتائج الناجحة والمخفقة والمحظورة، مع عرض الإجراءات المحظورة على أنها رفضتها ضوابط الأمان، إضافةً إلى سجل الخطوات والعيوب وتقارير HTML و Excel.</p>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:3mm">
+        <div>
+          <div class="frame"><div class="bar"><i></i><i></i><i></i><span class="t">Quality Reviews · Steps and evidence</span></div>
+            <img class="shot" src="../assets/screens/qc-evidence.png" style="height:55mm" alt="خطوات مراجعة الجودة وأدلتها"></div>
+          <p class="cap"><b>مراجعة الجودة المستقلة.</b> ما أبلغ عنه التشغيل ونتيجة مراجعة الجودة جنبًا إلى جنب، مع لقطات الصفحة ولقطات الشاشة لكل خطوة.</p>
+        </div>
+        <div>
+          <div class="frame"><div class="bar"><i></i><i></i><i></i><span class="t">Workers</span></div>
+            <img class="shot" src="../assets/screens/workers.png" style="height:31mm" alt="وكلاء التنفيذ"></div>
+          <p class="cap"><b>وكلاء التنفيذ.</b> لكل وكيل هوية مسجّلة قابلة للإلغاء، ويُعرض مع حالته وآخر إشارة نشاط منه وقدراته.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>شاشات حقيقية من المنتج، التُقطت على التطبيقات المرجعية لـ QA Engine ببيانات تجريبية، وبعضها مقصوص على منطقة المحتوى.</span><b>15</b></div>
+</section>
+
+<!-- 16 ENTERPRISE CONSIDERATIONS -->
+<section class="page">
+  <div class="run"><span class="brandmini"><span class="badge">QA</span>QA Engine · ملف المنتج</span><span>اعتبارات مؤسسية <span class="en">Enterprise considerations</span></span></div>
+  <div style="padding-top:4mm">
+    <div class="eyebrow">اعتبارات مؤسسية <span class="en">Enterprise considerations</span></div>
+    <h2>ما هو قائم اليوم، وما لم يُتفق عليه بعد</h2>
+    <div class="h2en no-bdi">What is in place today, and what is still to be agreed</div>
+    <div style="display:grid;grid-template-columns:1.25fr 1fr;gap:6mm">
+      <div class="card" style="padding:4.5mm 5mm">
+        <h3 style="margin-bottom:1.5mm">القائم اليوم</h3>
+        <div class="ctrl"><span class="ic">1</span><span><b>النشر.</b> تُقدَّم المنصة خدماتٍ في حاويات يستضيفها فريقك ويشغّلها، بمؤسسة واحدة لكل عملية نشر.</span></div>
+        <div class="ctrl"><span class="ic">2</span><span><b>التحكم في الوصول.</b> خمسة أدوار، من Viewer إلى Organization Admin، مع اعتمادات مرتبطة بالأدوار وسجل تدقيق لكل قرار.</span></div>
+        <div class="ctrl"><span class="ic">3</span><span><b>اتصال خارجي مضبوط (Controlled Egress).</b> لا يمكن الوصول إلا إلى المضيفين الذين يعتمدهم Organization Admin، ويُطبَّق ذلك في ثلاثة مواضع.</span></div>
+        <div class="ctrl"><span class="ic">4</span><span><b>بيانات الاعتماد.</b> مشفّرة عند التخزين، ومستبعدة من السجلات والأدلة.</span></div>
+        <div class="ctrl"><span class="ic">5</span><span><b>الأدلة.</b> منقّحة وذات بصمة ومحفوظة، ويُدقَّق كل اطّلاع عليها.</span></div>
+        <div class="ctrl"><span class="ic">6</span><span><b>وكلاء التنفيذ.</b> لكل وكيل هوية مسجّلة يمكن إلغاؤها.</span></div>
+        <div class="ctrl"><span class="ic">7</span><span><b>الذكاء الاصطناعي.</b> معطّل افتراضيًا. وعند تفعيله، يتلقى النموذج بنية الصفحات لا بياناتك، وتُسجَّل كل عملية استدعاء وتكلفتها، ولا تُخزَّن المطالبات.</span></div>
+        <div class="ctrl"><span class="ic">8</span><span><b>تغطية المتصفحات.</b> جرى التحقق من اختبار الويب على Chromium، ولم تُقَس المتصفحات الأخرى بعد.</span></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:4mm">
+        <div class="card" style="border-right:3px solid var(--d);padding:4.5mm 5mm">
+          <h3 style="margin-bottom:1mm">قبل التجارب الإنتاجية</h3>
+          <p class="small" style="color:var(--text);margin:0">يلزم إجراء اختبار اختراق مستقل ومراجعة مستقلة لضوابط الأمان قبل أول تجربة إنتاجية، ولم يُنجز أيٌّ منهما بعد. وقد أُجريت الاختبارات حتى الآن على التطبيقات المرجعية لـ QA Engine، وستعمل التجربة الأولى بوضع القراءة فقط وبحساب اختبار مخصّص.</p>
+        </div>
+        <div class="card mist" style="padding:4.5mm 5mm">
+          <h3 style="margin-bottom:1mm">للتأكيد معكم</h3>
+          <p class="small" style="margin-bottom:1.2mm">هذه قرارات أعمال لم تُتخذ بعد، وليست ميزات حالية في المنتج.</p>
+          <ul class="clean small tbc" style="color:var(--text)"><li>الدخول الموحّد (SSO) والتكامل مع مزوّدي الهوية</li><li>نماذج استضافة غير الحاويات المستضافة ذاتيًا</li><li>مستويات الخدمة والتزامات الدعم</li><li>الشهادات وإقرارات الامتثال</li><li>التزامات النسخ الاحتياطي والتعافي من الكوارث</li><li>الترخيص والتسعير</li></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>ديسمبر 2026</span><b>16</b></div>
+</section>
+
+<!-- 17 STATUS, ROADMAP & NEXT STEPS -->
+<section class="page">
+  <div class="run"><span class="brandmini"><span class="badge">QA</span>QA Engine · ملف المنتج</span><span>خارطة الطريق والخطوات التالية <span class="en">Roadmap and next steps</span></span></div>
+  <div style="padding-top:4mm">
+    <div class="eyebrow">حالة المنتج وخارطة الطريق والخطوات التالية <span class="en">Product status, roadmap and next steps</span></div>
+    <h2>أين تقف QA Engine اليوم، وإلى أين تتجه</h2>
+    <div class="h2en no-bdi">Where QA Engine is today, and where it is going</div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:4mm;margin-bottom:3.5mm">
+      <div class="stat"><b style="color:var(--v)">31</b><span><span class="chip cv">متاح</span> جرى التحقق منه من البداية إلى النهاية</span></div>
+      <div class="stat"><b style="color:var(--i)">13</b><span><span class="chip ci">بانتظار التحقق</span> مبنيّ ومختبَر</span></div>
+      <div class="stat"><b style="color:var(--d)">2</b><span><span class="chip cd">قيد التطوير</span> يجري استكماله</span></div>
+      <div class="stat"><b style="color:var(--p)">6</b><span><span class="chip cp">مخطط له</span> ضمن خارطة الطريق</span></div>
+    </div>
+    <div class="grid g3" style="gap:5mm">
+      <div class="card" style="border-top:3px solid var(--v);padding:4mm 5mm"><span class="chip cv">متاح الآن</span>
+        <ul class="clean small" style="color:var(--text);margin-top:1.5mm">
+          <li>الاستكشاف بوضع القراءة فقط بعد تسجيل الدخول</li><li>حصر الوظائف والتغطية</li><li>تصميم الاختبارات بالقواعد وسيناريوهات API</li><li>حالات ذات إصدارات، ومتطلبات، وقابلية تتبع</li><li>خطط تنفيذ محسَّنة وقابلة للتكرار</li><li>تشغيل محكوم وسير عمل منسَّق</li><li>الأدلة ومراجعة الجودة المستقلة والتقارير</li></ul></div>
+      <div class="card" style="border-top:3px solid var(--i);padding:4mm 5mm"><span class="chip ci">بانتظار التحقق</span> <span class="chip cd">قيد التطوير</span>
+        <ul class="clean small" style="color:var(--text);margin-top:1.5mm">
+          <li>تصميم الحالات المنظَّمة والقيم الحدّية</li><li>بوابة الجودة بـ 14 فحصًا</li><li>تحليل قواعد الحقول</li><li>تقارير الحالات المكررة والزائدة</li><li>أسئلة الاستيضاح ونطاق الإجابات</li><li>اقتراحات اختيارية بمساعدة الذكاء الاصطناعي</li><li>تقسيم فئات التكافؤ، وفحص الأمان المانع للاعتماد (قيد التطوير)</li></ul></div>
+      <div class="card" style="border-top:3px solid var(--p);padding:4mm 5mm"><span class="chip cp">مخطط له</span>
+        <ul class="clean small" style="color:var(--text);margin-top:1.5mm">
+          <li>استيراد المتطلبات</li><li>المراجعة الجماعية والمقارنة بين الإصدارات</li><li>نمذجة سير عمل الأعمال، وانتقالات الحالة</li><li>نوافذ الحوار التي تُفتح بالأزرار، والحقول المعتمدة على غيرها</li><li>عمليات تشغيل محكومة تغيّر البيانات</li><li>تطبيقات الهاتف المحمول</li></ul></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:6mm;margin-top:3.5mm">
+      <div>
+        <h3>ما يمكنك تقييمه في العرض التوضيحي</h3>
+        <ul class="clean small" style="color:var(--text);margin-top:1mm;columns:2;column-gap:6mm">
+          <li>استكشاف تطبيق مرجعي بوضع القراءة فقط</li><li>حصر الوظائف والتغطية</li><li>الحالات المصمَّمة وأساسها وأسئلتها</li><li>المراجعة والاعتماد حسب الدور</li><li>خطة محسَّنة وإعادة تشغيلها</li><li>تشغيل مؤتمت مع أدلة لكل خطوة</li><li>مراجعة الجودة المستقلة وسير العمل</li><li>لوحات المعلومات والعيوب والتقارير</li></ul>
+      </div>
+      <div class="card band" style="padding:4.5mm 7mm;border:none">
+        <h3 style="font-size:14pt;margin-bottom:1mm">اطلب عرضًا توضيحيًا للمنتج</h3>
+        <p class="small" style="color:#C7D3EA;margin-bottom:1mm">شاهد QA Engine على تطبيق مرجعي، ثم اتفق معنا على نطاق تقييم بوضع القراءة فقط على بيئة اختبار تختارها وتعتمدها.</p>
+        <p class="small" style="color:#8FB3FF;margin:0">تواصل مع ممثل QA Engine لترتيب جلسة.</p>
+      </div>
+    </div>
+    <p class="small" style="margin-top:2mm">تشمل الأعداد الميزات المصنّفة كلٌّ على حدة في هذا الملف (الصفحات من 7 إلى 10). وتعبّر بنود خارطة الطريق عن توجّه المنتج، وليست التزامات. الحالات محدّثة حتى ديسمبر 2026.</p>
+  </div>
+  <div class="foot"><span>ديسمبر 2026</span><b>17</b></div>
+</section>
+
+</body>
+</html>

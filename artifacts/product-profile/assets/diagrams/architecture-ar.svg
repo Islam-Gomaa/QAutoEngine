@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 600" width="1320" height="600" font-family="QAAr, 'Avenir Next', 'Helvetica Neue', sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7F95BA"/></marker><marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1F5FD6"/></marker><marker id="as" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#1F5FD6"/></marker></defs>
+<rect x="1150" y="200" width="150" height="120" rx="12" fill="#FFFFFF" stroke="#C9D6EA" stroke-width="1.2" />
+<text x="1284" y="230" direction="rtl" text-anchor="start" font-size="14" font-weight="700" fill="#0F1B33" >فرق ضمان الجودة</text>
+<text x="1284" y="251" direction="rtl" text-anchor="start" font-size="11.5" font-weight="400" fill="#4A5A74" >قادة ومختبِرون</text>
+<text x="1284" y="272" direction="rtl" text-anchor="start" font-size="11.5" font-weight="400" fill="#4A5A74" >ومراجعون ومسؤولون</text>
+<text x="1284" y="293" direction="rtl" text-anchor="start" font-size="11.5" font-weight="400" fill="#4A5A74" >عبر متصفح الويب</text>
+<rect x="1003" y="225" width="122" height="70" rx="12" fill="#FFFFFF" stroke="#C9D6EA" stroke-width="1.2" />
+<text x="1109" y="254" text-anchor="end" font-size="14" font-weight="700" fill="#0F1B33" font-family="'Avenir Next', 'Helvetica Neue', Helvetica, Arial, sans-serif" direction="ltr" >Edge proxy</text>
+<text x="1109" y="275" direction="rtl" text-anchor="start" font-size="11.5" font-weight="400" fill="#4A5A74" >مدخل HTTPS</text>
+<line x1="1149" y1="260" x2="1127" y2="260" stroke="#7F95BA" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="500" y="20" width="480" height="560" rx="12" fill="#F4F7FC" stroke="#C9D6EA" stroke-width="1.2" />
+<text x="960" y="47" text-anchor="end" font-size="12" font-weight="700" fill="#1F5FD6" font-family="'Avenir Next', 'Helvetica Neue', Helvetica, Arial, sans-serif" direction="ltr" letter-spacing="1.4">CONTROL PLANE</text>
+<line x1="1002" y1="260" x2="962" y2="260" stroke="#7F95BA" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="520" y="62" width="440" height="356" rx="12" fill="#FFFFFF" stroke="#C9D6EA" stroke-width="1.2" />
+<text x="942" y="88" text-anchor="end" font-size="14" font-weight="700" fill="#0F1B33" font-family="'Avenir Next', 'Helvetica Neue', Helvetica, Arial, sans-serif" direction="ltr" >Platform service</text>
+<text x="942" y="107" direction="rtl" text-anchor="start" font-size="11.5" font-weight="400" fill="#4A5A74" >Dashboard و REST API والأدوار والصلاحيات</text>
+<rect x="740" y="120" width="204" height="40" rx="8" fill="#FFFFFF" stroke="#DCE4F0"/>
+<text x="932" y="145" text-anchor="end" font-size="11.5" font-weight="600" fill="#0F1B33" font-family="'Avenir Next', 'Helvetica Neue', Helvetica, Arial, sans-serif" direction="ltr" >Applications and environments</text>
+<rect x="536" y="120" width="196" height="40" rx="8" fill="#FFFFFF" stroke="#DCE4F0"/>
+<text x="720" y="145" text-anchor="end" font-size="11.5" font-weight="600" fill="#0F1B33" font-family="'Avenir Next', 'Helvetica Neue', Helvetica, Arial, sans-serif" direction="ltr" >Discovery and inventory</text>
+<rect x="740" y="168" width="204" height="40" rx="8" fill="#FFFFFF" stroke="#DCE4F0"/>
+<text x="932" y="193" text-anchor="end" font-size="11.5" font-weight="600" fill="#0F1B33" font-family="'Avenir Next', 'Helvetica Neue', Helvetica, Arial, sans-serif" direction="ltr" >Test design and Quality Gate</text>
+<rect x="536" y="168" width="196" height="40" rx="8" fill="#FFFFFF" stroke="#DCE4F0"/>
+<text x="720" y="193" text-anchor="end" font-size="11.5" font-weight="600" fill="#0F1B33" font-family="'Avenir Next', 'Helvetica Neue', Helvetica, Arial, sans-serif" direction="ltr" >Test cases and requirements</text>
+<rect x="740" y="216" width="204" height="40" rx="8" fill="#FFFFFF" stroke="#DCE4F0"/>
+<text x="932" y="241" text-anchor="end" font-size="11.5" font-weight="600" fill="#0F1B33" font-family="'Avenir Next', 'Helvetica Neue', Helvetica, Arial, sans-serif" direction="ltr" >Planning and optimization</text>
+<rect x="536" y="216" width="196" height="40" rx="8" fill="#FFFFFF" stroke="#DCE4F0"/>
+<text x="720" y="241" text-anchor="end" font-size="11.5" font-weight="600" fill="#0F1B33" font-family="'Avenir Next', 'Helvetica Neue', Helvetica, Arial, sans-serif" direction="ltr" >Orchestrated workflows</text>
+<rect x="740" y="264" width="204" height="40" rx="8" fill="#FFFFFF" stroke="#DCE4F0"/>
+<text x="932" y="289" text-anchor="end" font-size="11.5" font-weight="600" fill="#0F1B33" font-family="'Avenir Next', 'Helvetica Neue', Helvetica, Arial, sans-serif" direction="ltr" >Job queue and worker registry</text>
+<rect x="536" y="264" width="196" height="40" rx="8" fill="#FFFFFF" stroke="#DCE4F0"/>
+<text x="720" y="289" text-anchor="end" font-size="11.5" font-weight="600" fill="#0F1B33" font-family="'Avenir Next', 'Helvetica Neue', Helvetica, Arial, sans-serif" direction="ltr" >Independent QC</text>
+<rect x="740" y="312" width="204" height="40" rx="8" fill="#FFFFFF" stroke="#DCE4F0"/>
+<text x="932" y="337" text-anchor="end" font-size="11.5" font-weight="600" fill="#0F1B33" font-family="'Avenir Next', 'Helvetica Neue', Helvetica, Arial, sans-serif" direction="ltr" >Evidence and defects</text>
+<rect x="536" y="312" width="196" height="40" rx="8" fill="#FFFFFF" stroke="#DCE4F0"/>
+<text x="720" y="337" text-anchor="end" font-size="11.5" font-weight="600" fill="#0F1B33" font-family="'Avenir Next', 'Helvetica Neue', Helvetica, Arial, sans-serif" direction="ltr" >Reports and analytics</text>
+<rect x="536" y="364" width="408" height="40" rx="8" fill="#EAF1FF" stroke="#BFD3FA"/>
+<text x="930" y="389" direction="rtl" text-anchor="start" font-size="11.5" font-weight="600" fill="#1F5FD6" >سياسة الأمان · Approved Hosts · سجل التدقيق · بيانات اعتماد مشفّرة</text>
+<rect x="746" y="438" width="214" height="78" rx="12" fill="#FFFFFF" stroke="#C9D6EA" stroke-width="1.2" />
+<text x="942" y="466" text-anchor="end" font-size="14" font-weight="700" fill="#0F1B33" font-family="'Avenir Next', 'Helvetica Neue', Helvetica, Arial, sans-serif" direction="ltr" >PostgreSQL</text>
+<text x="942" y="485" direction="rtl" text-anchor="start" font-size="11.5" font-weight="400" fill="#4A5A74" >حالات ذات إصدارات، وعمليات</text>
+<text x="942" y="504" direction="rtl" text-anchor="start" font-size="11.5" font-weight="400" fill="#4A5A74" >تشغيل، وخطط، وسجل تدقيق</text>
+<rect x="520" y="438" width="214" height="78" rx="12" fill="#FFFFFF" stroke="#C9D6EA" stroke-width="1.2" />
+<text x="716" y="466" text-anchor="end" font-size="14" font-weight="700" fill="#0F1B33" font-family="'Avenir Next', 'Helvetica Neue', Helvetica, Arial, sans-serif" direction="ltr" >Evidence store</text>
+<text x="716" y="485" direction="rtl" text-anchor="start" font-size="11.5" font-weight="400" fill="#4A5A74" >لقطات و DOM وسجلات منقّحة</text>
+<text x="716" y="504" direction="rtl" text-anchor="start" font-size="11.5" font-weight="400" fill="#4A5A74" >ذات بصمة ومحفوظة</text>
+<line x1="853" y1="419" x2="853" y2="436" stroke="#7F95BA" stroke-width="1.5" marker-end="url(#a)"/>
+<line x1="627" y1="419" x2="627" y2="436" stroke="#7F95BA" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="960" y="552" direction="rtl" text-anchor="start" font-size="11.5" font-weight="400" fill="#4A5A74" >لا تصل Workers إلى قاعدة البيانات أو إلى الأنظمة</text>
+<text x="960" y="570" direction="rtl" text-anchor="start" font-size="11.5" font-weight="400" fill="#4A5A74" >المستهدفة إلا عبر الضوابط الموضّحة.</text>
+<rect x="357" y="140" width="118" height="110" rx="12" fill="#FFFFFF" stroke="#C9D6EA" stroke-width="1.2" />
+<text x="459" y="168" text-anchor="end" font-size="14" font-weight="700" fill="#0F1B33" font-family="'Avenir Next', 'Helvetica Neue', Helvetica, Arial, sans-serif" direction="ltr" >Worker</text>
+<text x="459" y="187" text-anchor="end" font-size="14" font-weight="700" fill="#0F1B33" font-family="'Avenir Next', 'Helvetica Neue', Helvetica, Arial, sans-serif" direction="ltr" >gateway</text>
+<text x="459" y="206" text-anchor="end" font-size="11.5" font-weight="400" fill="#4A5A74" font-family="'Avenir Next', 'Helvetica Neue', Helvetica, Arial, sans-serif" direction="ltr" >Mutual TLS</text>
+<text x="459" y="225" direction="rtl" text-anchor="start" font-size="11.5" font-weight="400" fill="#4A5A74" >من طرف إلى طرف</text>
+<path d="M499,195 L477,195" stroke="#1F5FD6" stroke-width="1.8" fill="none" marker-start="url(#as)" marker-end="url(#ab)"/>
+<rect x="20" y="20" width="315" height="300" rx="12" fill="#0F1B33" stroke="#0F1B33" stroke-width="1.2" />
+<text x="315" y="47" direction="rtl" text-anchor="start" font-size="13" font-weight="700" fill="#8FB3FF" >تنفيذ معزول</text>
+<rect x="40" y="62" width="275" height="80" rx="12" fill="#16244A" stroke="#2C4677" stroke-width="1.2" />
+<text x="299" y="90" text-anchor="end" font-size="14" font-weight="700" fill="#FFFFFF" font-family="'Avenir Next', 'Helvetica Neue', Helvetica, Arial, sans-serif" direction="ltr" >Web workers</text>
+<text x="299" y="109" direction="rtl" text-anchor="start" font-size="11.5" font-weight="400" fill="#AFC0DD" >Playwright مع Chromium</text>
+<text x="299" y="128" direction="rtl" text-anchor="start" font-size="11.5" font-weight="400" fill="#AFC0DD" >الاستكشاف والحالات الآلية</text>
+<rect x="40" y="152" width="275" height="70" rx="12" fill="#16244A" stroke="#2C4677" stroke-width="1.2" />
+<text x="299" y="180" text-anchor="end" font-size="14" font-weight="700" fill="#FFFFFF" font-family="'Avenir Next', 'Helvetica Neue', Helvetica, Arial, sans-serif" direction="ltr" >API workers</text>
+<text x="299" y="200" direction="rtl" text-anchor="start" font-size="11.5" font-weight="400" fill="#AFC0DD" >سيناريوهات REST مبنية على العقد</text>
+<rect x="40" y="232" width="275" height="72" rx="12" fill="none" stroke="#2C4677" stroke-width="1.2" stroke-dasharray="4 4"/>
+<text x="299" y="256" direction="rtl" text-anchor="start" font-size="11.5" font-weight="400" fill="#AFC0DD" >لكل Worker شهادة مسجّلة وقدرات معلنة</text>
+<text x="299" y="274" direction="rtl" text-anchor="start" font-size="11.5" font-weight="400" fill="#AFC0DD" >وعقد مهمة واحد في كل مرة، ويفحص</text>
+<text x="299" y="292" direction="rtl" text-anchor="start" font-size="11.5" font-weight="400" fill="#AFC0DD" >Safety Gate كل إجراء</text>
+<path d="M356,195 L337,195" stroke="#1F5FD6" stroke-width="1.8" fill="none" marker-start="url(#as)" marker-end="url(#ab)"/>
+<rect x="20" y="350" width="315" height="70" rx="12" fill="#FFFFFF" stroke="#C9D6EA" stroke-width="1.2" />
+<text x="317" y="378" text-anchor="end" font-size="14" font-weight="700" fill="#0F1B33" font-family="'Avenir Next', 'Helvetica Neue', Helvetica, Arial, sans-serif" direction="ltr" >Egress proxy</text>
+<text x="317" y="400" direction="rtl" text-anchor="start" font-size="11.5" font-weight="400" fill="#4A5A74" >لا يمكن الوصول إلا إلى Approved Hosts</text>
+<line x1="178" y1="321" x2="178" y2="348" stroke="#7F95BA" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="20" y="450" width="315" height="96" rx="12" fill="#FFFFFF" stroke="#0F1B33" stroke-width="1.2" />
+<text x="317" y="478" direction="rtl" text-anchor="start" font-size="14" font-weight="700" fill="#0F1B33" >تطبيقاتك قيد الاختبار</text>
+<text x="317" y="498" direction="rtl" text-anchor="start" font-size="11.5" font-weight="400" fill="#4A5A74" >تطبيقات ويب وواجهات REST API</text>
+<text x="317" y="518" direction="rtl" text-anchor="start" font-size="11.5" font-weight="400" fill="#4A5A74" >في بيئات اختبار معتمدة</text>
+<line x1="178" y1="421" x2="178" y2="448" stroke="#7F95BA" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="1005" y="420" width="295" height="110" rx="12" fill="#FFFFFF" stroke="#8A9BB5" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="1284" y="448" direction="rtl" text-anchor="start" font-size="14" font-weight="700" fill="#0F1B33" >مزوّد ذكاء اصطناعي اختياري</text>
+<text x="1284" y="467" direction="rtl" text-anchor="start" font-size="11.5" font-weight="400" fill="#4A5A74" >اقتراحات استشارية لتصميم الاختبارات فقط.</text>
+<text x="1284" y="486" direction="rtl" text-anchor="start" font-size="11.5" font-weight="400" fill="#4A5A74" >معطّل ما لم يُهيَّأ، ولا يقرّر أي حكم</text>
+<text x="1284" y="505" direction="rtl" text-anchor="start" font-size="11.5" font-weight="400" fill="#4A5A74" >ولا يعتمد أي حالة.</text>
+<path d="M1004,476 L962,476" stroke="#8A9BB5" stroke-width="1.4" fill="none" stroke-dasharray="5 4"/>
+</svg>
