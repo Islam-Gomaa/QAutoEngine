@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 600" width="1320" height="600" font-family="Avenir Next, Helvetica Neue, Helvetica, Arial, sans-serif">
+  <style>
+    .zone{fill:#F4F7FC;stroke:#C9D6EA;stroke-width:1.2}
+    .zoned{fill:#0F1B33}
+    .zt{font-size:12px;font-weight:700;letter-spacing:1.4px}
+    .b{fill:#FFFFFF;stroke:#C9D6EA;stroke-width:1.2}
+    .bd{fill:#16244A;stroke:#2C4677;stroke-width:1.2}
+    .m{fill:#FFFFFF;stroke:#DCE4F0;stroke-width:1}
+    .h{font-size:14px;font-weight:700;fill:#0F1B33}
+    .hw{font-size:14px;font-weight:700;fill:#FFFFFF}
+    .s{font-size:11.5px;fill:#4A5A74}
+    .sw{font-size:11.5px;fill:#AFC0DD}
+    .mt{font-size:12px;font-weight:600;fill:#0F1B33}
+    .ln{stroke:#7F95BA;stroke-width:1.5;fill:none}
+    .lnb{stroke:#1F5FD6;stroke-width:1.8;fill:none}
+    .dash{stroke:#8A9BB5;stroke-width:1.4;fill:none;stroke-dasharray:5 4}
+    .tag{font-size:10.5px;font-weight:600;fill:#1F5FD6}
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7F95BA"/></marker>
+    <marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1F5FD6"/></marker>
+    <marker id="as" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#1F5FD6"/></marker>
+  </defs>
+
+  <!-- Users -->
+  <rect class="b" x="20" y="200" width="150" height="120" rx="12"/>
+  <text class="h" x="36" y="230">QA teams</text>
+  <text class="s" x="36" y="252">Leads, testers,</text>
+  <text class="s" x="36" y="268">reviewers, admins</text>
+  <text class="s" x="36" y="294">Web browser</text>
+
+  <!-- Edge -->
+  <rect class="b" x="195" y="225" width="122" height="70" rx="12"/>
+  <text class="h" x="211" y="254">Edge proxy</text>
+  <text class="s" x="211" y="275">HTTPS entry</text>
+  <line class="ln" x1="171" y1="260" x2="193" y2="260" marker-end="url(#a)"/>
+
+  <!-- Control plane -->
+  <rect class="zone" x="340" y="20" width="480" height="560" rx="16"/>
+  <text class="zt" x="360" y="46" fill="#1F5FD6">CONTROL PLANE</text>
+  <line class="ln" x1="318" y1="260" x2="358" y2="260" marker-end="url(#a)"/>
+
+  <rect class="b" x="360" y="62" width="440" height="356" rx="12"/>
+  <text class="h" x="378" y="88">Platform service</text>
+  <text class="s" x="378" y="106">Dashboard, REST API, roles and permissions</text>
+  <!-- module grid: 2 cols x 5 rows ; col x 376 / 590 ; w 198 ; rows y 120.. step 50 h 40 -->
+  <rect class="m" x="376" y="120" width="204" height="40" rx="8"/><text class="mt" x="390" y="145">Applications &amp; environments</text>
+  <rect class="m" x="588" y="120" width="196" height="40" rx="8"/><text class="mt" x="602" y="145">Discovery &amp; inventory</text>
+  <rect class="m" x="376" y="168" width="204" height="40" rx="8"/><text class="mt" x="390" y="193">Test design &amp; quality gate</text>
+  <rect class="m" x="588" y="168" width="196" height="40" rx="8"/><text class="mt" x="602" y="193">Cases &amp; requirements</text>
+  <rect class="m" x="376" y="216" width="204" height="40" rx="8"/><text class="mt" x="390" y="241">Planning &amp; optimization</text>
+  <rect class="m" x="588" y="216" width="196" height="40" rx="8"/><text class="mt" x="602" y="241">Orchestrated workflows</text>
+  <rect class="m" x="376" y="264" width="204" height="40" rx="8"/><text class="mt" x="390" y="289">Job queue &amp; worker registry</text>
+  <rect class="m" x="588" y="264" width="196" height="40" rx="8"/><text class="mt" x="602" y="289">Independent QC</text>
+  <rect class="m" x="376" y="312" width="204" height="40" rx="8"/><text class="mt" x="390" y="337">Evidence &amp; defects</text>
+  <rect class="m" x="588" y="312" width="196" height="40" rx="8"/><text class="mt" x="602" y="337">Reports &amp; analytics</text>
+  <rect x="376" y="364" width="408" height="40" rx="8" fill="#EAF1FF" stroke="#BFD3FA"/>
+  <text class="mt" x="390" y="389" fill="#1F5FD6" style="fill:#1F5FD6">Safety policy · approved hosts · audit log · encrypted credentials</text>
+
+  <rect class="b" x="360" y="438" width="214" height="78" rx="12"/>
+  <text class="h" x="378" y="466">PostgreSQL</text>
+  <text class="s" x="378" y="486">Versioned cases, runs,</text>
+  <text class="s" x="378" y="502">plans, audit trail</text>
+  <rect class="b" x="586" y="438" width="214" height="78" rx="12"/>
+  <text class="h" x="604" y="466">Evidence store</text>
+  <text class="s" x="604" y="486">Redacted screenshots, DOM,</text>
+  <text class="s" x="604" y="502">logs; hashed and retained</text>
+  <line class="ln" x1="467" y1="419" x2="467" y2="436" marker-end="url(#a)"/>
+  <line class="ln" x1="693" y1="419" x2="693" y2="436" marker-end="url(#a)"/>
+  <text class="s" x="360" y="552">Workers never reach the database or the target</text>
+  <text class="s" x="360" y="568">except through the controls shown.</text>
+
+  <!-- Gateway -->
+  <rect class="b" x="845" y="140" width="118" height="110" rx="12"/>
+  <text class="h" x="861" y="168">Worker</text>
+  <text class="h" x="861" y="186">gateway</text>
+  <text class="s" x="861" y="208">Mutual TLS,</text>
+  <text class="s" x="861" y="224">end to end</text>
+  <path class="lnb" d="M821,195 L843,195" marker-start="url(#as)" marker-end="url(#ab)"/>
+
+  <!-- Execution zone -->
+  <rect class="zoned" x="985" y="20" width="315" height="300" rx="16"/>
+  <text class="zt" x="1005" y="46" fill="#8FB3FF">ISOLATED EXECUTION</text>
+  <rect class="bd" x="1005" y="62" width="275" height="80" rx="12"/>
+  <text class="hw" x="1021" y="90">Web workers</text>
+  <text class="sw" x="1021" y="110">Playwright with Chromium</text>
+  <text class="sw" x="1021" y="128">Exploration and scripted cases</text>
+  <rect class="bd" x="1005" y="152" width="275" height="70" rx="12"/>
+  <text class="hw" x="1021" y="180">API workers</text>
+  <text class="sw" x="1021" y="200">REST, contract-driven scenarios</text>
+  <rect x="1005" y="232" width="275" height="72" rx="12" fill="none" stroke="#2C4677" stroke-dasharray="4 4"/>
+  <text class="sw" x="1021" y="256">Each worker: enrolled certificate,</text>
+  <text class="sw" x="1021" y="274">declared capabilities, one job lease;</text>
+  <text class="sw" x="1021" y="292">safety gate checks every action</text>
+  <path class="lnb" d="M964,195 L983,195" marker-start="url(#as)" marker-end="url(#ab)"/>
+
+  <!-- Egress -->
+  <rect class="b" x="985" y="350" width="315" height="70" rx="12"/>
+  <text class="h" x="1003" y="378">Egress proxy</text>
+  <text class="s" x="1003" y="400">Only approved hosts are reachable</text>
+  <line class="ln" x1="1142" y1="321" x2="1142" y2="348" marker-end="url(#a)"/>
+
+  <!-- Targets -->
+  <rect x="985" y="450" width="315" height="96" rx="12" fill="#FFFFFF" stroke="#0F1B33" stroke-width="1.4"/>
+  <text class="h" x="1003" y="478">Your applications under test</text>
+  <text class="s" x="1003" y="500">Web applications and REST APIs in</text>
+  <text class="s" x="1003" y="516">approved test environments</text>
+  <line class="ln" x1="1142" y1="421" x2="1142" y2="448" marker-end="url(#a)"/>
+
+  <!-- Optional AI -->
+  <rect x="20" y="420" width="295" height="110" rx="12" fill="#FFFFFF" stroke="#8A9BB5" stroke-dasharray="5 4"/>
+  <text class="h" x="36" y="448">Optional AI provider</text>
+  <text class="s" x="36" y="470">Advisory test-design suggestions only.</text>
+  <text class="s" x="36" y="486">Off unless configured; never decides</text>
+  <text class="s" x="36" y="502">a verdict or approves a case.</text>
+  <path class="dash" d="M316,476 L358,476"/>
+</svg>

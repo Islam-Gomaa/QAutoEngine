@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>QA Engine — ملف المنتج · Product Profile (AR-EN)</title>
+<style>
+@page { size: 297mm 210mm; margin: 0; }
+@font-face{font-family:"QAAr";src:url("file:///System/Library/Fonts/SFArabic.ttf");font-weight:100 900;
+  unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F}
+:root{
+  --navy:#0B1426; --navy2:#0F1B33; --navy3:#16244A; --blue:#1F5FD6; --blue2:#3B7BF0; --sky:#8FB3FF;
+  --ink:#0F1B33; --text:#33415A; --muted:#5E6E88; --line:#DCE4F0; --mist:#F4F7FC; --paper:#FFFFFF;
+  --v:#127A45; --vbg:#E7F6EE; --i:#1F5FD6; --ibg:#EAF1FF; --d:#A35A00; --dbg:#FFF3E2; --p:#5E6E88; --pbg:#EEF1F6;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#fff}
+body{font-family:"QAAr","Avenir Next","Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--text);font-size:10pt;line-height:1.7;-webkit-print-color-adjust:exact;print-color-adjust:exact;text-align:right}
+bdi{white-space:nowrap;unicode-bidi:isolate}
+.page{width:297mm;height:210mm;position:relative;overflow:hidden;page-break-after:always;break-after:page;background:var(--paper);padding:15mm 17mm 16mm}
+.page:last-child{page-break-after:auto;break-after:auto}
+h1,h2,h3,h4{color:var(--ink);font-weight:700}
+h2{font-size:24pt;line-height:1.3;margin-bottom:0}
+.h2en{font-family:"Avenir Next",sans-serif;font-size:10.5pt;color:#8A9BB5;font-weight:500;margin:1mm 0 3mm;direction:ltr;text-align:right;letter-spacing:.01em}
+h3{font-size:12.5pt;line-height:1.4;margin-bottom:.4mm}
+.h3en{font-family:"Avenir Next",sans-serif;font-size:8.2pt;color:#8A9BB5;font-weight:600;letter-spacing:.04em;margin-bottom:1.6mm}
+h4{font-size:10.5pt;margin-bottom:1mm}
+.h3ar{font-size:9pt;color:#7A8BA6;font-weight:600;margin-bottom:1.6mm}
+p{margin-bottom:2.2mm}
+.eyebrow{font-size:9pt;font-weight:700;color:var(--blue);margin-bottom:2mm;display:flex;gap:3mm;align-items:baseline}
+.eyebrow .en{font-family:"Avenir Next",sans-serif;font-size:7.5pt;letter-spacing:.16em;text-transform:uppercase;color:#8FA9DD;font-weight:700}
+.lead{font-size:11.5pt;line-height:1.75;color:var(--text);max-width:215mm}
+.small{font-size:9pt;color:var(--muted);line-height:1.7}
+.k{font-weight:700;color:var(--ink)}
+.run{position:absolute;left:17mm;right:17mm;top:7mm;display:flex;justify-content:space-between;font-size:8pt;color:#8A9BB5;font-weight:600}
+.run .en{font-family:"Avenir Next",sans-serif;letter-spacing:.12em;text-transform:uppercase;font-size:7.2pt}
+.foot{position:absolute;left:17mm;right:17mm;bottom:7mm;display:flex;justify-content:space-between;font-size:8pt;color:#8A9BB5}
+.foot b{color:var(--ink);font-weight:700;font-family:"Avenir Next",sans-serif}
+.brandmini{display:flex;align-items:center;gap:2mm}
+.badge{display:inline-flex;align-items:center;justify-content:center;width:5.2mm;height:5.2mm;border-radius:50%;background:var(--blue);color:#fff;font-size:6.5pt;font-weight:700;font-family:"Avenir Next",sans-serif;line-height:1}
+.chip{display:inline-block;font-family:"Avenir Next",sans-serif;font-size:7pt;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:.5mm 2mm;border-radius:10mm;white-space:nowrap;vertical-align:middle;line-height:1.5}
+.cv{color:var(--v);background:var(--vbg)} .ci{color:var(--i);background:var(--ibg)} .cd{color:var(--d);background:var(--dbg)} .cp{color:var(--p);background:var(--pbg)}
+.legend{display:flex;gap:4mm;align-items:center}
+.card{background:#fff;border:1px solid var(--line);border-radius:3.5mm;padding:5mm}
+.card.mist{background:var(--mist);border-color:transparent}
+.grid{display:grid;gap:5mm}
+.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:1fr 1fr 1fr}.g4{grid-template-columns:repeat(4,1fr)}
+ul.clean{list-style:none}
+ul.clean li{position:relative;padding-right:4.5mm;margin-bottom:1.2mm}
+ul.clean li:before{content:"";position:absolute;right:0;top:2.6mm;width:1.6mm;height:1.6mm;border-radius:50%;background:var(--blue)}
+.feat{display:flex;justify-content:space-between;align-items:flex-start;gap:3mm;padding:1.9mm 0;border-top:1px solid #EDF1F7;font-size:9.2pt;line-height:1.6}
+.feat:first-of-type{border-top:none}
+.feat .chip{margin-top:.8mm}
+.frame{border-radius:2.6mm;overflow:hidden;background:#fff;border:1px solid #CBD5E3;direction:ltr}
+.frame .bar{height:6.2mm;background:#EEF1F6;display:flex;align-items:center;gap:1.3mm;padding:0 3mm;border-bottom:1px solid #DFE5EE}
+.frame .bar i{width:2mm;height:2mm;border-radius:50%;background:#C9D2E0;display:block}
+.frame .bar .t{margin-left:3mm;font-family:"Avenir Next",sans-serif;font-size:6.8pt;color:#6B7B94;font-weight:600;background:#fff;border-radius:2mm;padding:.5mm 3mm;line-height:1.4}
+.frame img{display:block;width:100%}
+.shot{display:block;width:100%;object-fit:cover;object-position:top left}
+.cap{font-size:8.8pt;color:var(--muted);margin-top:2mm;line-height:1.65}
+.cap b{color:var(--ink)}
+.num{font-family:"Avenir Next",sans-serif;font-size:8pt;font-weight:700;color:var(--blue);letter-spacing:.12em}
+.quote{border-right:3px solid var(--blue);padding:1mm 4mm 1mm 0;font-size:12pt;color:var(--ink);font-weight:600;line-height:1.6}
+table.t{width:100%;border-collapse:collapse;font-size:8.8pt}
+table.t th{text-align:right;font-size:8pt;color:#8A9BB5;font-weight:700;padding:0 0 1.4mm 2mm;border-bottom:1px solid var(--line)}
+table.t td{padding:1.15mm 0 1.15mm 2mm;border-bottom:1px solid #EDF1F7;vertical-align:top;line-height:1.5}
+table.t td:first-child{color:var(--ink);font-weight:600;font-family:"Avenir Next",sans-serif;font-size:8.6pt}
+.pill{display:inline-block;font-family:"Avenir Next",sans-serif;font-size:7.8pt;font-weight:600;padding:.4mm 2.4mm;border-radius:10mm;background:var(--mist);color:var(--ink);border:1px solid var(--line);text-align:center}
+.step{display:flex;gap:3mm;align-items:flex-start;margin-bottom:2.2mm}
+.step .n{flex:0 0 6mm;height:6mm;border-radius:50%;background:var(--navy2);color:#fff;font-size:7.5pt;font-weight:700;display:flex;align-items:center;justify-content:center;font-family:"Avenir Next",sans-serif;margin-top:.6mm}
+.step div{font-size:9pt;line-height:1.6}
+.ctrl{display:flex;gap:2.6mm;padding:1.5mm 0;border-top:1px solid #EDF1F7;font-size:8.9pt;line-height:1.6}
+.ctrl:first-of-type{border-top:none}
+.ctrl b{color:var(--ink)}
+.ctrl .ic{flex:0 0 4.2mm;height:4.2mm;border-radius:1.2mm;background:var(--ibg);color:var(--blue);font-size:7pt;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:1mm;font-family:"Avenir Next",sans-serif}
+svg.diagram{width:100%;height:auto;display:block}
+/* cover */
+.cover{background:radial-gradient(120% 90% at 15% 10%,#1A2E5C 0%,#0F1B33 45%,#0B1426 100%);color:#fff;padding:0}
+.cover .gridbg{position:absolute;inset:0;background-image:linear-gradient(rgba(143,179,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(143,179,255,.06) 1px,transparent 1px);background-size:12mm 12mm}
+.cover .side{position:absolute;right:18mm;top:18mm;width:118mm;bottom:16mm;display:flex;flex-direction:column}
+.cover .logo{display:flex;align-items:center;gap:3mm;font-family:"Avenir Next",sans-serif;font-size:15pt;font-weight:600;color:#fff}
+.cover .logo .badge{width:9mm;height:9mm;font-size:10pt}
+.cover .eyebrow{color:var(--sky);margin-top:24mm}
+.cover h1{color:#fff;font-size:30pt;line-height:1.35;font-weight:700;margin-bottom:1.5mm}
+.cover .h1en{font-family:"Avenir Next",sans-serif;color:#8FA9DD;font-size:12pt;font-weight:500;direction:ltr;text-align:right;margin-bottom:5mm}
+.cover .sub{font-size:11.5pt;line-height:1.8;color:#C7D3EA;max-width:114mm}
+.cover .meta{margin-top:auto;font-size:9pt;color:#8FA3C7;font-weight:600;line-height:1.7}
+.cover .meta b{color:#fff;font-weight:700}
+.cover .hero{position:absolute;left:10mm;top:34mm;width:146mm}
+.cover .hero .frame{border:1px solid rgba(143,179,255,.28)}
+.cover .hero .frame .bar{background:#1B2A4A;border-bottom-color:#22355C}
+.cover .hero .frame .bar i{background:#3A4D73}
+.cover .hero .frame .bar .t{background:#22355C;color:#AFC0DD}
+.cover .pillars{position:absolute;left:18mm;bottom:16mm;display:flex;gap:7mm;font-size:8.6pt;color:#AFC0DD}
+.cover .pillars div{border-right:2px solid var(--blue2);padding-right:2.5mm;line-height:1.5}
+.cover .pillars b{color:#fff;display:block;font-weight:600;font-family:"Avenir Next",sans-serif;font-size:8.8pt}
+.capg .card > p.small{font-size:9.3pt;margin-bottom:2.4mm;color:var(--text)}
+.capg .card{padding:5.5mm}
+.tall > .card{min-height:52mm}
+.band{background:var(--navy2);color:#fff}
+.band h3{color:#fff}
+</style>
+</head>
+<body>
+
+<!-- 1 COVER -->
+<section class="page cover">
+  <div class="gridbg"></div>
+  <div class="side">
+    <div class="logo"><span class="badge"><bdi>QA</bdi></span><bdi>QA Engine</bdi></div>
+    <div class="eyebrow">ملف المنتج <span class="en"><bdi>Product profile</bdi></span></div>
+    <h1>منصة ضمان الجودة الهجينة ذاتية التشغيل</h1>
+    <div class="h1en no-bdi">The hybrid autonomous quality assurance platform</div>
+    <p class="sub">تستكشف <bdi>QA Engine</bdi> تطبيقاتك، وتصمّم الاختبارات وتديرها، وتنفّذها ضمن ضوابط أمان صارمة، وتدعم كل نتيجة بالأدلة، بينما يبقى فريق ضمان الجودة لديك صاحب القرار في كل خطوة.</p>
+    <div class="meta">الإصدار المخصّص للتقييم المؤسسي · <bdi>Enterprise evaluation edition</bdi><br><b>ديسمبر 2026</b></div>
+  </div>
+  <div class="hero">
+    <div class="frame"><div class="bar"><i></i><i></i><i></i><span class="t"><bdi>QA Engine</bdi> · <bdi>Dashboard</bdi></span></div>
+      <img src="../assets/screens/hero-dashboard.png" alt="QA Engine Dashboard"></div>
+  </div>
+  <div class="pillars">
+    <div><b><bdi>Explore</bdi></b>استكشاف للقراءة فقط</div>
+    <div><b><bdi>Design</bdi></b>حالات مبنية على الأدلة</div>
+    <div><b><bdi>Govern</bdi></b>الاعتماد بيد الفريق</div>
+    <div><b><bdi>Prove</bdi></b>دليل لكل خطوة</div>
+  </div>
+</section>
+
+<!-- 2 EXECUTIVE OVERVIEW -->
+<section class="page">
+  <div class="run"><span class="brandmini"><span class="badge"><bdi>QA</bdi></span><bdi>QA Engine</bdi> · ملف المنتج</span><span>نظرة تنفيذية <span class="en"><bdi>Executive overview</bdi></span></span></div>
+  <div style="display:grid;grid-template-columns:120mm 1fr;gap:11mm;padding-top:4mm">
+    <div>
+      <div class="eyebrow">نظرة تنفيذية <span class="en"><bdi>Executive overview</bdi></span></div>
+      <h2>دورة حياة واحدة محكومة، من الاستكشاف إلى الدليل</h2>
+      <div class="h2en no-bdi">One governed lifecycle, from exploration to evidence</div>
+      <p class="lead" style="margin-bottom:4mm"><bdi>QA Engine</bdi> منصة لضمان الجودة مخصّصة لتطبيقات الويب المؤسسية وواجهات <bdi>REST API</bdi>. وهي تربط أعمالًا تتوزع عادةً على أدوات منفصلة: فهم النظام، وتصميم الاختبارات، وإدارتها ومراجعتها، وتخطيطها وتنفيذها، ثم إثبات النتيجة.</p>
+      <div class="grid g2" style="gap:4mm">
+        <div class="card mist"><h4>لمن صُمّمت المنصة</h4><p class="small" style="color:var(--text);margin:0">مديرو ضمان الجودة، ومديرو أتمتة الاختبارات، ورؤساء الهندسة، والمديرون التقنيون المسؤولون عن جودة تطبيقات الأعمال المعقدة.</p></div>
+        <div class="card mist"><h4>المشكلة التي تعالجها</h4><p class="small" style="color:var(--text);margin:0">تصميم اختبارات يعتمد على عدد محدود من الأفراد، وضعف في <bdi>Traceability</bdi>، وأتمتة يصعب الوثوق بها أو تدقيقها، وحالة جودة يصعب رؤيتها.</p></div>
+        <div class="card mist" style="grid-column:span 2"><h4>القيمة الأساسية</h4><p class="small" style="color:var(--text);margin:0">تتولى المنصة العمل المنهجي: الاستكشاف والحصر والتصميم والتخطيط والتنفيذ والتسجيل. ويتخذ الفريق القرارات التي تتطلب حكمًا بشريًا: يجيب عن الأسئلة، ويعتمد حالات الاختبار والخطط، ويقبل النتائج. لكل استنتاج مصدره، ولكل تغيير إصداره، ولكل نتيجة دليلها.</p></div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:4mm;padding-top:8mm">
+      <div class="frame"><div class="bar"><i></i><i></i><i></i><span class="t"><bdi>Quality overview</bdi></span></div>
+        <img class="shot" src="../assets/screens/hero-dashboard.png" style="height:80mm" alt="Dashboard"></div>
+      <div class="card" style="padding:4mm 5mm">
+        <h4 style="margin-bottom:2mm">لمحة سريعة <span class="h3en" style="margin-right:2mm"><bdi>At a glance</bdi></span></h4>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:2mm 6mm;font-size:8.8pt;line-height:1.55">
+          <div><span class="k">الأهداف المدعومة حاليًا</span><br>تطبيقات الويب (<bdi>Chromium</bdi>) وواجهات <bdi>REST API</bdi></div>
+          <div><span class="k">أوضاع التنفيذ</span><br><bdi>read-only</bdi> و <bdi>validation-only</bdi></div>
+          <div><span class="k">التحكم البشري</span><br>اعتماد الحالات والخطط وقرار <bdi>QC</bdi> حسب الدور</div>
+          <div><span class="k">لغات الواجهات في التحليل</span><br>واجهات عربية وإنجليزية</div>
+          <div><span class="k">النشر</span><br>خدمات حاويات تستضيفها مؤسستك</div>
+          <div><span class="k">الذكاء الاصطناعي</span><br>اختياري واستشاري؛ لا يقرّر أي نتيجة</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>ديسمبر 2026</span><b>02</b></div>
+</section>
+
+<!-- 3 CHALLENGE -->
+<section class="page">
+  <div class="run"><span class="brandmini"><span class="badge"><bdi>QA</bdi></span><bdi>QA Engine</bdi> · ملف المنتج</span><span>تحدّي ضمان الجودة <span class="en"><bdi>The enterprise QA challenge</bdi></span></span></div>
+  <div style="padding-top:4mm">
+    <div class="eyebrow">تحدّي ضمان الجودة في المؤسسات <span class="en"><bdi>The enterprise QA challenge</bdi></span></div>
+    <h2>أعمال الجودة مجزّأة، ونتائجها يصعب الوثوق بها</h2>
+    <div class="h2en no-bdi">Quality work is fragmented, and its results are hard to trust</div>
+    <p class="lead" style="margin-bottom:5mm">مع نمو منصات الأعمال، يصبح ضمان الجودة أبطأ وأقل وضوحًا وأكثر اعتمادًا على عدد قليل من الأشخاص. وتتكرر ست مشكلات مرة بعد أخرى.</p>
+    <div class="grid g3 tall" style="gap:5mm">
+      <div class="card"><div class="num">01</div><h3 style="margin-top:1mm">سير عمل مجزّأ</h3><div class="h3en no-bdi">Fragmented workflows</div><p class="small" style="color:var(--text)">يتوزع الاستكشاف وتصميم الاختبارات والتنفيذ والتقارير على أدوات وجداول بيانات مختلفة، وتضيع الروابط بينها.</p><p class="small" style="margin:0"><b style="color:var(--blue)">مع <bdi>QA Engine</bdi>:</b> دورة حياة واحدة من الاستكشاف حتى التقارير، على سجل مشترك واحد.</p></div>
+      <div class="card"><div class="num">02</div><h3 style="margin-top:1mm">تصميم يدوي للاختبارات</h3><div class="h3en no-bdi">Manual test design</div><p class="small" style="color:var(--text)">تُكتب الحالات يدويًا، بجودة متفاوتة وببطء، وتتوقف التغطية على من كتبها.</p><p class="small" style="margin:0"><b style="color:var(--blue)">مع <bdi>QA Engine</bdi>:</b> حالات مصمَّمة مما تمت ملاحظته فعليًا، وفق تقنيات تصميم مسمّاة.</p></div>
+      <div class="card"><div class="num">03</div><h3 style="margin-top:1mm">صعوبة الصيانة</h3><div class="h3en no-bdi">Difficult maintenance</div><p class="small" style="color:var(--text)">تتقادم الحالات مع تغيّر التطبيق، وتتراكم الحالات المكررة دون أن يلاحظها أحد.</p><p class="small" style="margin:0"><b style="color:var(--blue)">مع <bdi>QA Engine</bdi>:</b> حالات ذات إصدارات، وإعادة استكشاف دون تكرار، وتقارير عن الحالات المكررة.</p></div>
+      <div class="card"><div class="num">04</div><h3 style="margin-top:1mm">تتبّع محدود</h3><div class="h3en no-bdi">Limited traceability</div><p class="small" style="color:var(--text)">يصعب إثبات أي متطلب أو وظيفة يغطيها الاختبار، وهل نجح أم لا.</p><p class="small" style="margin:0"><b style="color:var(--blue)">مع <bdi>QA Engine</bdi>:</b> روابط من الحالات إلى الوظائف والمتطلبات، مع تقارير تغطية.</p></div>
+      <div class="card"><div class="num">05</div><h3 style="margin-top:1mm">اختبارات انحدار معقدة</h3><div class="h3en no-bdi">Complex regression</div><p class="small" style="color:var(--text)">اختيار ما يجب تشغيله ضمن نافذة زمنية أقرب إلى التخمين، ويصعب إعادة إنتاج عمليات التشغيل.</p><p class="small" style="margin:0"><b style="color:var(--blue)">مع <bdi>QA Engine</bdi>:</b> خطط مرجّحة بالمخاطر قابلة لإعادة التشغيل، تُنفَّذ على <bdi>Workers</bdi> معزولة.</p></div>
+      <div class="card"><div class="num">06</div><h3 style="margin-top:1mm">رؤية محدودة للجودة</h3><div class="h3en no-bdi">Limited quality visibility</div><p class="small" style="color:var(--text)">يرى القادة نسب النجاح، لكنهم لا يرون الأدلة التي تقف خلفها ولا مدى موثوقيتها.</p><p class="small" style="margin:0"><b style="color:var(--blue)">مع <bdi>QA Engine</bdi>:</b> دليل لكل خطوة، و <bdi>Independent QC</bdi>، ولوحات متابعة وتقارير.</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>ديسمبر 2026</span><b>03</b></div>
+</section>
+
+<!-- 4 APPROACH -->
+<section class="page">
+  <div class="run"><span class="brandmini"><span class="badge"><bdi>QA</bdi></span><bdi>QA Engine</bdi> · ملف المنتج</span><span>نهج المنصة <span class="en"><bdi>The QA Engine approach</bdi></span></span></div>
+  <div style="padding-top:4mm">
+    <div class="eyebrow">نهج <bdi>QA Engine</bdi> <span class="en"><bdi>The QA Engine approach</bdi></span></div>
+    <h2>دورة حياة موحّدة لضمان الجودة، والقرار فيها للفريق</h2>
+    <div class="h2en no-bdi">A unified QA lifecycle, with people at the decision points</div>
+    <p class="lead" style="margin-bottom:4mm">تربط <bdi>QA Engine</bdi> فهم التطبيق وإدارة الاختبارات والتنفيذ والأدلة في حلقة واحدة. المنصة تقترح، وفريقك يقرّر. وتبني كل دورة على التغطية والنتائج والسجل التاريخي للدورة التي سبقتها.</p>
+    <div style="margin-bottom:4mm"><svg class="diagram" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 330" width="1140" height="330" font-family="QAAr, 'Avenir Next', 'Helvetica Neue', sans-serif">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9DB1D1"/></marker><marker id="ahb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1F5FD6"/></marker></defs>
+<rect x="868" y="20" width="252" height="210" rx="14" fill="#F4F7FC" stroke="#DCE4F0"/>
+<text x="1100" y="50" direction="rtl" text-anchor="start" font-size="14" font-weight="700" fill="#1F5FD6" >الفهم</text>
+<rect x="380" y="20" width="476" height="210" rx="14" fill="#F4F7FC" stroke="#DCE4F0"/>
+<text x="836" y="50" direction="rtl" text-anchor="start" font-size="14" font-weight="700" fill="#1F5FD6" >التصميم والحوكمة</text>
+<rect x="12" y="20" width="356" height="210" rx="14" fill="#F4F7FC" stroke="#DCE4F0"/>
+<text x="348" y="50" direction="rtl" text-anchor="start" font-size="14" font-weight="700" fill="#1F5FD6" >التنفيذ والإثبات</text>
+<rect x="1000" y="96" width="100" height="112" rx="10" fill="#FFFFFF" stroke="#C9D6EA" stroke-width="1.2"/>
+<text x="1087" y="118" text-anchor="end" font-size="11" font-weight="700" fill="#8A9BB5" font-family="'Avenir Next', 'Helvetica Neue', Helvetica, Arial, sans-serif" direction="ltr" >01</text>
+<text x="1087" y="145" text-anchor="end" font-size="15" font-weight="700" fill="#0F1B33" font-family="'Avenir Next', 'Helvetica Neue', Helvetica, Arial, sans-serif" direction="ltr" >Explore</text>
+<text x="1087" y="169" direction="rtl" text-anchor="start" font-size="12" font-weight="400" fill="#4A5A74" >استكشاف</text>
+<text x="1087" y="187" direction="rtl" text-anchor="start" font-size="12" font-weight="400" fill="#4A5A74" >للقراءة فقط</text>
+<rect x="888" y="96" width="100" height="112" rx="10" fill="#FFFFFF" stroke="#C9D6EA" stroke-width="1.2"/>
+<text x="975" y="118" text-anchor="end" font-size="11" font-weight="700" fill="#8A9BB5" font-family="'Avenir Next', 'Helvetica Neue', Helvetica, Arial, sans-serif" direction="ltr" >02</text>
+<text x="975" y="145" text-anchor="end" font-size="15" font-weight="700" fill="#0F1B33" font-family="'Avenir Next', 'Helvetica Neue', Helvetica, Arial, sans-serif" direction="ltr" >Analyze</text>
+<text x="975" y="169" direction="rtl" text-anchor="start" font-size="12" font-weight="400" fill="#4A5A74" >حصر</text>
+<text x="975" y="187" direction="rtl" text-anchor="start" font-size="12" font-weight="400" fill="#4A5A74" >الوظائف</text>
+<rect x="736" y="96" width="100" height="112" rx="10" fill="#FFFFFF" stroke="#C9D6EA" stroke-width="1.2"/>
+<text x="823" y="118" text-anchor="end" font-size="11" font-weight="700" fill="#8A9BB5" font-family="'Avenir Next', 'Helvetica Neue', Helvetica, Arial, sans-serif" direction="ltr" >03</text>
+<text x="823" y="145" text-anchor="end" font-size="15" font-weight="700" fill="#0F1B33" font-family="'Avenir Next', 'Helvetica Neue', Helvetica, Arial, sans-serif" direction="ltr" >Design</text>
+<text x="823" y="169" direction="rtl" text-anchor="start" font-size="12" font-weight="400" fill="#4A5A74" >حالات مبنية</text>
+<text x="823" y="187" direction="rtl" text-anchor="start" font-size="12" font-weight="400" fill="#4A5A74" >على التقنيات</text>
+<rect x="624" y="96" width="100" height="112" rx="10" fill="#FFFFFF" stroke="#C9D6EA" stroke-width="1.2"/>
+<text x="711" y="118" text-anchor="end" font-size="11" font-weight="700" fill="#8A9BB5" font-family="'Avenir Next', 'Helvetica Neue', Helvetica, Arial, sans-serif" direction="ltr" >04</text>
+<text x="711" y="145" text-anchor="end" font-size="15" font-weight="700" fill="#0F1B33" font-family="'Avenir Next', 'Helvetica Neue', Helvetica, Arial, sans-serif" direction="ltr" >Manage</text>
+<text x="711" y="169" direction="rtl" text-anchor="start" font-size="12" font-weight="400" fill="#4A5A74" >إصدارات</text>
+<text x="711" y="187" direction="rtl" text-anchor="start" font-size="12" font-weight="400" fill="#4A5A74" >وتتبّع</text>
+<rect x="512" y="96" width="100" height="112" rx="10" fill="#FFFFFF" stroke="#C9D6EA" stroke-width="1.2"/>
+<text x="599" y="118" text-anchor="end" font-size="11" font-weight="700" fill="#8A9BB5" font-family="'Avenir Next', 'Helvetica Neue', Helvetica, Arial, sans-serif" direction="ltr" >05</text>
+<text x="599" y="145" text-anchor="end" font-size="13.5" font-weight="700" fill="#0F1B33" font-family="'Avenir Next', 'Helvetica Neue', Helvetica, Arial, sans-serif" direction="ltr" >Quality Gate</text>
+<text x="599" y="169" direction="rtl" text-anchor="start" font-size="12" font-weight="400" fill="#4A5A74" >فحوص</text>
+<text x="599" y="187" direction="rtl" text-anchor="start" font-size="12" font-weight="400" fill="#4A5A74" >وأسئلة</text>
+<rect x="400" y="96" width="100" height="112" rx="10" fill="#FFFFFF" stroke="#0F1B33" stroke-width="1.6"/>
+<text x="487" y="118" text-anchor="end" font-size="11" font-weight="700" fill="#8A9BB5" font-family="'Avenir Next', 'Helvetica Neue', Helvetica, Arial, sans-serif" direction="ltr" >06</text>
+<text x="487" y="145" text-anchor="end" font-size="15" font-weight="700" fill="#0F1B33" font-family="'Avenir Next', 'Helvetica Neue', Helvetica, Arial, sans-serif" direction="ltr" >Review</text>
+<text x="487" y="169" direction="rtl" text-anchor="start" font-size="12" font-weight="400" fill="#4A5A74" >الاعتماد</text>
+<text x="487" y="187" direction="rtl" text-anchor="start" font-size="12" font-weight="400" fill="#4A5A74" >بيد الفريق</text>
+<rect x="248" y="96" width="100" height="112" rx="10" fill="#FFFFFF" stroke="#C9D6EA" stroke-width="1.2"/>
+<text x="335" y="118" text-anchor="end" font-size="11" font-weight="700" fill="#8A9BB5" font-family="'Avenir Next', 'Helvetica Neue', Helvetica, Arial, sans-serif" direction="ltr" >07</text>
+<text x="335" y="145" text-anchor="end" font-size="15" font-weight="700" fill="#0F1B33" font-family="'Avenir Next', 'Helvetica Neue', Helvetica, Arial, sans-serif" direction="ltr" >Plan</text>
+<text x="335" y="169" direction="rtl" text-anchor="start" font-size="12" font-weight="400" fill="#4A5A74" >مرجّحة</text>
+<text x="335" y="187" direction="rtl" text-anchor="start" font-size="12" font-weight="400" fill="#4A5A74" >بالمخاطر</text>
+<rect x="136" y="96" width="100" height="112" rx="10" fill="#FFFFFF" stroke="#C9D6EA" stroke-width="1.2"/>
+<text x="223" y="118" text-anchor="end" font-size="11" font-weight="700" fill="#8A9BB5" font-family="'Avenir Next', 'Helvetica Neue', Helvetica, Arial, sans-serif" direction="ltr" >08</text>
+<text x="223" y="145" text-anchor="end" font-size="15" font-weight="700" fill="#0F1B33" font-family="'Avenir Next', 'Helvetica Neue', Helvetica, Arial, sans-serif" direction="ltr" >Execute</text>
+<text x="223" y="169" direction="rtl" text-anchor="start" font-size="12" font-weight="400" fill="#4A5A74" >تنفيذ</text>
+<text x="223" y="187" direction="rtl" text-anchor="start" font-size="12" font-weight="400" fill="#4A5A74" >معزول</text>
+<rect x="24" y="96" width="100" height="112" rx="10" fill="#FFFFFF" stroke="#C9D6EA" stroke-width="1.2"/>
+<text x="111" y="118" text-anchor="end" font-size="11" font-weight="700" fill="#8A9BB5" font-family="'Avenir Next', 'Helvetica Neue', Helvetica, Arial, sans-serif" direction="ltr" >09</text>
+<text x="111" y="145" text-anchor="end" font-size="15" font-weight="700" fill="#0F1B33" font-family="'Avenir Next', 'Helvetica Neue', Helvetica, Arial, sans-serif" direction="ltr" >Prove</text>
+<text x="111" y="169" direction="rtl" text-anchor="start" font-size="12" font-weight="400" fill="#4A5A74" >أدلة ومراجعة</text>
+<text x="111" y="187" direction="rtl" text-anchor="start" font-size="12" font-weight="400" fill="#4A5A74" >وتقارير</text>
+<rect x="394" y="62" width="112" height="22" rx="11" fill="#0F1B33"/>
+<text x="450.0" y="77" direction="rtl" text-anchor="middle" font-size="11" font-weight="600" fill="#FFFFFF" >اعتماد بشري</text>
+<rect x="240" y="62" width="116" height="22" rx="11" fill="#0F1B33"/>
+<text x="298.0" y="77" direction="rtl" text-anchor="middle" font-size="11" font-weight="600" fill="#FFFFFF" >اعتماد الخطة</text>
+<rect x="16" y="62" width="116" height="22" rx="11" fill="#0F1B33"/>
+<text x="74.0" y="77" direction="rtl" text-anchor="middle" font-size="11" font-weight="600" fill="#FFFFFF" >قرار QC</text>
+<line x1="999" y1="152" x2="990" y2="152" stroke="#9DB1D1" stroke-width="1.6" marker-end="url(#ah)"/>
+<line x1="887" y1="152" x2="838" y2="152" stroke="#9DB1D1" stroke-width="1.6" marker-end="url(#ah)"/>
+<line x1="735" y1="152" x2="726" y2="152" stroke="#9DB1D1" stroke-width="1.6" marker-end="url(#ah)"/>
+<line x1="623" y1="152" x2="614" y2="152" stroke="#9DB1D1" stroke-width="1.6" marker-end="url(#ah)"/>
+<line x1="511" y1="152" x2="502" y2="152" stroke="#9DB1D1" stroke-width="1.6" marker-end="url(#ah)"/>
+<line x1="399" y1="152" x2="350" y2="152" stroke="#9DB1D1" stroke-width="1.6" marker-end="url(#ah)"/>
+<line x1="247" y1="152" x2="238" y2="152" stroke="#9DB1D1" stroke-width="1.6" marker-end="url(#ah)"/>
+<line x1="135" y1="152" x2="126" y2="152" stroke="#9DB1D1" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M74,232 L74,276 Q74,290 88,290 L1036,290 Q1050,290 1050,276 L1050,236" stroke="#1F5FD6" stroke-width="1.6" fill="none" stroke-dasharray="5 5" marker-end="url(#ahb)"/>
+<text x="570.0" y="316" direction="rtl" text-anchor="middle" font-size="13" font-weight="600" fill="#1F5FD6" >التغطية والنتائج والسجل التاريخي تُغذّي الدورة التالية</text>
+</svg>
+</div>
+    <div class="grid g4" style="gap:5mm">
+      <div><div class="num"><bdi>PRINCIPLE</bdi></div><h3 style="margin-top:1mm">الدليل قبل الحكم</h3><div class="h3en no-bdi">Evidence before assertion</div><p class="small" style="color:var(--text)">تُصنَّف كل نتيجة متوقعة: <bdi>Observed</bdi> أو <bdi>Inferred</bdi> أو <bdi>Unknown</bdi> أو <bdi>Confirmed</bdi> من شخص. لا شيء يُختلَق.</p></div>
+      <div><div class="num"><bdi>PRINCIPLE</bdi></div><h3 style="margin-top:1mm">المنصة تقترح والفريق يقرّر</h3><div class="h3en no-bdi">The platform proposes, people decide</div><p class="small" style="color:var(--text)">تتطلب حالات الاختبار والخطط ونتائج <bdi>QC</bdi> اعتمادًا بشريًا صريحًا. لا يُعتمد أي شيء تلقائيًا.</p></div>
+      <div><div class="num"><bdi>PRINCIPLE</bdi></div><h3 style="margin-top:1mm">الأمان بالتصميم</h3><div class="h3en no-bdi">Safe by design</div><p class="small" style="color:var(--text)">يفحص <bdi>Safety Gate</bdi> كل إجراء. لا يمكن الوصول إلا إلى <bdi>Approved Hosts</bdi>، وتُرفض الإجراءات التي تغيّر البيانات.</p></div>
+      <div><div class="num"><bdi>PRINCIPLE</bdi></div><h3 style="margin-top:1mm">نواة حتمية وذكاء اصطناعي اختياري</h3><div class="h3en no-bdi">Deterministic core, optional AI</div><p class="small" style="color:var(--text)">تصدر الأحكام وتصنيفات الإخفاق من قواعد ثابتة. يقتصر دور الذكاء الاصطناعي على الاقتراح، وفقط عندما تفعّله.</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>ديسمبر 2026</span><b>04</b></div>
+</section>
+
+<!-- 5 CAPABILITIES I -->
+<section class="page">
+  <div class="run"><span class="brandmini"><span class="badge"><bdi>QA</bdi></span><bdi>QA Engine</bdi> · ملف المنتج</span><span>القدرات الأساسية · 1 من 3 <span class="en"><bdi>Core capabilities</bdi></span></span></div>
+  <div style="padding-top:4mm">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:4mm">
+      <div><div class="eyebrow">القدرات الأساسية · الفهم والتصميم <span class="en"><bdi>Understand and design</bdi></span></div><h2>افهم التطبيق قبل أن تختبره</h2><div class="h2en no-bdi" style="margin-bottom:0">Know the application before testing it</div></div>
+      <div class="legend"><span class="chip cv"><bdi>Verified</bdi></span><span class="chip ci"><bdi>Implemented</bdi></span><span class="chip cd"><bdi>In development</bdi></span><span class="chip cp"><bdi>Planned</bdi></span></div>
+    </div>
+    <div class="grid g3 capg">
+      <div class="card">
+        <div class="num">01</div><h3 class="no-bdi" style="margin-top:1mm;font-family:'Avenir Next'">System Exploration</h3><div class="h3ar">استكشاف النظام</div>
+        <p class="small">تسجّل الدخول وتستكشف التطبيق في وضع <bdi>read-only</bdi>، وترصد الصفحات والحالات والروابط والنماذج والجداول ونوافذ الحوار والانتقالات بينها.</p>
+        <div class="feat"><span>استكشاف بعد تسجيل الدخول: كلمة مرور، <bdi>OTP</bdi>، <bdi>TOTP</bdi>، جلسة</span><span class="chip cv"><bdi>Verified</bdi></span></div>
+        <div class="feat"><span>تتبّع الحالات بحسب محتوى الصفحة، لا بعنوان <bdi>URL</bdi> فقط</span><span class="chip cv"><bdi>Verified</bdi></span></div>
+        <div class="feat"><span>فتح التبويبات والأقسام القابلة للطي داخل الصفحة بأمان</span><span class="chip cv"><bdi>Verified</bdi></span></div>
+        <div class="feat"><span>تحديد النطاق حسب الوحدة (<bdi>module</bdi>) والمسار</span><span class="chip cv"><bdi>Verified</bdi></span></div>
+        <div class="feat"><span>النوافذ التي تفتحها الأزرار (<bdi>modals</bdi>)؛ والحقول المعتمدة على غيرها</span><span class="chip cp"><bdi>Planned</bdi></span></div>
+      </div>
+      <div class="card">
+        <div class="num">02</div><h3 class="no-bdi" style="margin-top:1mm;font-family:'Avenir Next'">Functional Analysis</h3><div class="h3ar">التحليل الوظيفي</div>
+        <p class="small">تحوّل ما تمت ملاحظته إلى <bdi>Functional Inventory</bdi> للصفحات والإجراءات والحقول والتنقل، ثم تقيس الوظائف التي تغطيها الاختبارات المعتمدة.</p>
+        <div class="feat"><span><bdi>Functional Inventory</bdi> و <bdi>Functional Coverage</bdi></span><span class="chip cv"><bdi>Verified</bdi></span></div>
+        <div class="feat"><span>تعريف عناصر التحكم: الاسم ومصدره والسياق والمحدِّد (<bdi>locator</bdi>)</span><span class="chip ci"><bdi>Implemented</bdi></span></div>
+        <div class="feat"><span>تصنيف الغرض لواجهات عربية وإنجليزية</span><span class="chip ci"><bdi>Implemented</bdi></span></div>
+        <div class="feat"><span>قراءة قيود الحقول كما هي مكتوبة في الشيفرة (<bdi>markup</bdi>) حرفيًا</span><span class="chip ci"><bdi>Implemented</bdi></span></div>
+        <div class="feat"><span>نموذج سير عمل الأعمال والمعرفة</span><span class="chip cp"><bdi>Planned</bdi></span></div>
+      </div>
+      <div class="card">
+        <div class="num">03</div><h3 class="no-bdi" style="margin-top:1mm;font-family:'Avenir Next'">Intelligent Test Design</h3><div class="h3ar">التصميم الذكي للاختبارات</div>
+        <p class="small">تصمّم حالات الاختبار من أدلة الاستكشاف باستخدام تقنيات مسمّاة. تسجّل كل خطوة أساسها، وحيث يغيب الدليل تطرح سؤالًا.</p>
+        <div class="feat"><span>تصميم قائم على القواعد للصفحات والحقول والقوائم والتنقل</span><span class="chip cv"><bdi>Verified</bdi></span></div>
+        <div class="feat"><span>خطوات منظَّمة، وأهداف، وشروط مسبقة، وبيانات اختبار</span><span class="chip ci"><bdi>Implemented</bdi></span></div>
+        <div class="feat"><span><bdi>Equivalence partitioning</bdi> من القيود المصرَّح بها</span><span class="chip cd"><bdi>In development</bdi></span></div>
+        <div class="feat"><span>اقتراحات اختيارية بمساعدة الذكاء الاصطناعي، مستندة إلى الاستكشاف</span><span class="chip ci"><bdi>Implemented</bdi></span></div>
+        <div class="feat"><span><bdi>State-transition testing</bdi></span><span class="chip cp"><bdi>Planned</bdi></span></div>
+      </div>
+    </div>
+    <p class="small" style="margin-top:3.5mm;font-size:8.6pt"><b style="color:var(--ink)">تصنيفات النضج.</b> <b><bdi>Verified</bdi></b>: مبنيّة ومغطاة باختبارات آلية ومُثبتة من البداية إلى النهاية على المنصة العاملة. <b><bdi>Implemented</bdi></b>: مبنيّة ومغطاة باختبارات آلية، والتحقق الشامل قيد الانتظار. <b><bdi>In development</bdi></b>: يجري استكمالها والتحقق منها حاليًا. <b><bdi>Planned</bdi></b>: ضمن خارطة الطريق وغير متاحة بعد.</p>
+  </div>
+  <div class="foot"><span>ديسمبر 2026</span><b>05</b></div>
+</section>
+
+<!-- 6 CAPABILITIES II -->
+<section class="page">
+  <div class="run"><span class="brandmini"><span class="badge"><bdi>QA</bdi></span><bdi>QA Engine</bdi> · ملف المنتج</span><span>القدرات الأساسية · 2 من 3 <span class="en"><bdi>Core capabilities</bdi></span></span></div>
+  <div style="padding-top:4mm">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:4mm">
+      <div><div class="eyebrow">القدرات الأساسية · الإدارة والحوكمة <span class="en"><bdi>Manage and govern</bdi></span></div><h2>أصول اختبار يمكنك الوثوق بها وتدقيقها</h2><div class="h2en no-bdi" style="margin-bottom:0">A test asset you can trust and audit</div></div>
+      <div class="legend"><span class="chip cv"><bdi>Verified</bdi></span><span class="chip ci"><bdi>Implemented</bdi></span><span class="chip cd"><bdi>In development</bdi></span><span class="chip cp"><bdi>Planned</bdi></span></div>
+    </div>
+    <div class="grid g3 capg">
+      <div class="card">
+        <div class="num">04</div><h3 class="no-bdi" style="margin-top:1mm;font-family:'Avenir Next'">Test Case Management</h3><div class="h3ar">إدارة حالات الاختبار</div>
+        <p class="small">حالات يدوية وآلية في مستودع واحد. الإصدارات غير قابلة للتعديل ولكل منها بصمة محتوى، ولكل حالة دورة حياة واضحة من المسودة إلى الجاهزية.</p>
+        <div class="feat"><span>دورة الحياة: <bdi>draft</bdi>، <bdi>pending review</bdi>، <bdi>ready</bdi>، <bdi>rejected</bdi>، <bdi>deprecated</bdi></span><span class="chip cv"><bdi>Verified</bdi></span></div>
+        <div class="feat"><span>إصدارات ثابتة؛ أي تعديل يعيد الحالة إلى المراجعة</span><span class="chip cv"><bdi>Verified</bdi></span></div>
+        <div class="feat"><span>المتطلبات وروابط <bdi>Traceability</bdi> وتقرير التغطية</span><span class="chip cv"><bdi>Verified</bdi></span></div>
+        <div class="feat"><span><bdi>Suites</bdi>، والتصفية حسب التقنية والمصدر والأولوية والحالة</span><span class="chip cv"><bdi>Verified</bdi></span></div>
+        <div class="feat"><span>استيراد المتطلبات واشتقاق متطلبات بصيغة مسودة</span><span class="chip cp"><bdi>Planned</bdi></span></div>
+      </div>
+      <div class="card">
+        <div class="num">05</div><h3 class="no-bdi" style="margin-top:1mm;font-family:'Avenir Next'">Quality Gate</h3><div class="h3ar">بوابة الجودة</div>
+        <p class="small">تفحص كل حالة وفق معيار جودة مكتوب قبل المراجعة: الصياغة المبهمة، والبيانات الناقصة، و <bdi>Traceability</bdi>، واحتمال التكرار، والأمان.</p>
+        <div class="feat"><span>منع الاعتماد ما دامت إحدى النتائج المتوقعة غير معروفة</span><span class="chip cv"><bdi>Verified</bdi></span></div>
+        <div class="feat"><span>فحوص الجاهزية: أسئلة مانعة مفتوحة، و <bdi>scripts</bdi> غير صالحة</span><span class="chip ci"><bdi>Implemented</bdi></span></div>
+        <div class="feat"><span>تقرير جودة من 14 فحصًا يظهر على كل حالة</span><span class="chip ci"><bdi>Implemented</bdi></span></div>
+        <div class="feat"><span>تقرير التكرار والزوائد مع مقارنة التغطية</span><span class="chip ci"><bdi>Implemented</bdi></span></div>
+        <div class="feat"><span>فحص أمان يوقف الاعتماد عند إخفاقه</span><span class="chip cd"><bdi>In development</bdi></span></div>
+      </div>
+      <div class="card">
+        <div class="num">06</div><h3 class="no-bdi" style="margin-top:1mm;font-family:'Avenir Next'">Human Review</h3><div class="h3ar">المراجعة البشرية</div>
+        <p class="small">القرارات المهمة كلها بيد الأشخاص. تطرح المنصة أسئلة منظَّمة، وتسجّل كل إجابة كإصدار جديد، وتنتظر الاعتماد.</p>
+        <div class="feat"><span>اعتماد صريح للحالات حسب الدور: <bdi>Tester</bdi> فما فوق</span><span class="chip cv"><bdi>Verified</bdi></span></div>
+        <div class="feat"><span>اعتماد الخطة وقرار <bdi>QC</bdi> من <bdi>QA Lead</bdi></span><span class="chip cv"><bdi>Verified</bdi></span></div>
+        <div class="feat"><span>أسئلة استيضاح حول النتائج والبيانات والشروط المسبقة والأدوار</span><span class="chip ci"><bdi>Implemented</bdi></span></div>
+        <div class="feat"><span>نطاق الإجابة من الحالة حتى التطبيق كاملًا؛ وإمكانية التأجيل</span><span class="chip ci"><bdi>Implemented</bdi></span></div>
+        <div class="feat"><span>مراجعة جماعية، ومقارنة الإصدارات، ودمج موجَّه</span><span class="chip cp"><bdi>Planned</bdi></span></div>
+      </div>
+    </div>
+    <div class="card mist" style="margin-top:4mm;display:flex;gap:6mm;align-items:center;padding:3.5mm 6mm">
+      <div class="quote" style="flex:1">لا يعتمد <bdi>Quality Gate</bdi> أي حالة ولا يرفضها ولا يعدّلها. الاعتماد بيد شخص فقط.</div>
+      <div class="small" style="flex:0 0 112mm">الأدوار: <bdi>Viewer</bdi> و <bdi>Tester</bdi> و <bdi>QA Lead</bdi> و <bdi>Project Admin</bdi> و <bdi>Organization Admin</bdi>. ويُسجَّل كل قرار في سجل التدقيق مع صاحب القرار ووقته.</div>
+    </div>
+  </div>
+  <div class="foot"><span>ديسمبر 2026</span><b>06</b></div>
+</section>
+
+<!-- 7 CAPABILITIES III -->
+<section class="page">
+  <div class="run"><span class="brandmini"><span class="badge"><bdi>QA</bdi></span><bdi>QA Engine</bdi> · ملف المنتج</span><span>القدرات الأساسية · 3 من 3 <span class="en"><bdi>Core capabilities</bdi></span></span></div>
+  <div style="padding-top:4mm">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:4mm">
+      <div><div class="eyebrow">القدرات الأساسية · التنفيذ والإثبات <span class="en"><bdi>Execute and prove</bdi></span></div><h2>أتمتة مرفقة بالدليل</h2><div class="h2en no-bdi" style="margin-bottom:0">Automation with proof attached</div></div>
+      <div class="legend"><span class="chip cv"><bdi>Verified</bdi></span><span class="chip ci"><bdi>Implemented</bdi></span><span class="chip cd"><bdi>In development</bdi></span><span class="chip cp"><bdi>Planned</bdi></span></div>
+    </div>
+    <div class="grid g3 capg">
+      <div class="card">
+        <div class="num">07</div><h3 class="no-bdi" style="margin-top:1mm;font-family:'Avenir Next'">Execution Planning</h3><div class="h3ar">تخطيط التنفيذ</div>
+        <p class="small">تختار الاختبارات المعتمدة التي تغطي المتطلبات ضمن النطاق بحسب وزن المخاطر، في حدود الوقت و <bdi>Workers</bdi> المتاحة، وتوضح سبب إدراج كل اختبار أو استبعاده.</p>
+        <div class="feat"><span>اختيار أمثل مرجّح بالمخاطر، مع سبب كل اختيار</span><span class="chip cv"><bdi>Verified</bdi></span></div>
+        <div class="feat"><span>جدولة على <bdi>Workers</bdi>، مع إثبات حين تكون الجدولة هي الأقصر</span><span class="chip cv"><bdi>Verified</bdi></span></div>
+        <div class="feat"><span>لقطة خطة ذات بصمة يمكن إعادة تشغيلها والتحقق منها</span><span class="chip cv"><bdi>Verified</bdi></span></div>
+        <div class="feat"><span>اكتشاف الخطط المتقادمة قبل تشغيلها</span><span class="chip cv"><bdi>Verified</bdi></span></div>
+        <div class="feat"><span>تقديرات للمدة مستخلصة من عمليات تشغيل مقيسة</span><span class="chip ci"><bdi>Implemented</bdi></span></div>
+      </div>
+      <div class="card">
+        <div class="num">08</div><h3 class="no-bdi" style="margin-top:1mm;font-family:'Avenir Next'">Autonomous Execution</h3><div class="h3ar">التنفيذ الذاتي</div>
+        <p class="small">تُشغَّل الحالات المعتمدة كـ <bdi>scripts</bdi> بتحققات فعلية على <bdi>Workers</bdi> معزولة، ويقود سير عمل منسَّق كل دورة من النطاق حتى الملخص.</p>
+        <div class="feat"><span>حالات ويب آلية على <bdi>Playwright</bdi> مع <bdi>Chromium</bdi></span><span class="chip cv"><bdi>Verified</bdi></span></div>
+        <div class="feat"><span>اختبار <bdi>REST API</bdi> انطلاقًا من عقد الواجهة</span><span class="chip cv"><bdi>Verified</bdi></span></div>
+        <div class="feat"><span>سير عمل منسَّق: النطاق، الخطة، التشغيل، <bdi>QC</bdi>، الملخص</span><span class="chip cv"><bdi>Verified</bdi></span></div>
+        <div class="feat"><span><bdi>Workers</bdi> متوازية عبر بيئات مختلفة</span><span class="chip cv"><bdi>Verified</bdi></span></div>
+        <div class="feat"><span>عمليات تشغيل تغيّر البيانات؛ تطبيقات الجوال</span><span class="chip cp"><bdi>Planned</bdi></span></div>
+      </div>
+      <div class="card">
+        <div class="num">09</div><h3 class="no-bdi" style="margin-top:1mm;font-family:'Avenir Next'">Evidence and Reporting</h3><div class="h3ar">الأدلة والتقارير</div>
+        <p class="small">تترك كل خطوة آلية دليلًا، وتفحص مراجعة <bdi>Independent QC</bdi> السجل المحفوظ قبل أن يعتمد أي شخص على النتيجة.</p>
+        <div class="feat"><span>لقطة شاشة لكل خطوة؛ و <bdi>DOM</bdi> لكل خطوة لم تنجح</span><span class="chip cv"><bdi>Verified</bdi></span></div>
+        <div class="feat"><span>التنقيح والبصمة ومدة الاحتفاظ؛ وتسجيل كل اطلاع</span><span class="chip cv"><bdi>Verified</bdi></span></div>
+        <div class="feat"><span><bdi>Independent QC</bdi> مع الفصل عن المنفِّذ</span><span class="chip cv"><bdi>Verified</bdi></span></div>
+        <div class="feat"><span>لوحات متابعة، و <bdi>Defects</bdi>، وتقارير تشغيل <bdi>HTML</bdi> و <bdi>Excel</bdi></span><span class="chip cv"><bdi>Verified</bdi></span></div>
+        <div class="feat"><span>تصنيف الإخفاق في 8 فئات وفق قواعد ثابتة</span><span class="chip ci"><bdi>Implemented</bdi></span></div>
+      </div>
+    </div>
+    <p class="small" style="margin-top:3.5mm;font-size:8.8pt">تعمل <bdi>QA Engine</bdi> حاليًا في وضع <b style="color:var(--ink)"><bdi>read-only</bdi></b> الذي يتنقّل ويلاحظ فقط، وفي وضع <b style="color:var(--ink)"><bdi>validation-only</bdi></b> الذي يملأ الحقول لفحص قواعد التحقق في الواجهة ولا يرسل أي نموذج. أما السيناريوهات التي تنشئ البيانات أو تعدّلها أو تحذفها فتُصمَّم وتُراجَع، ولا تُنفَّذ.</p>
+  </div>
+  <div class="foot"><span>ديسمبر 2026</span><b>07</b></div>
+</section>
+
+<!-- 8 HOW IT WORKS -->
+<section class="page">
+  <div class="run"><span class="brandmini"><span class="badge"><bdi>QA</bdi></span><bdi>QA Engine</bdi> · ملف المنتج</span><span>آلية العمل <span class="en"><bdi>How QA Engine works</bdi></span></span></div>
+  <div style="padding-top:4mm">
+    <div class="eyebrow">كيف تعمل <bdi>QA Engine</bdi> <span class="en"><bdi>How QA Engine works</bdi></span></div>
+    <h2>عشر خطوات، وأربع نقاط قرار بشري</h2>
+    <div class="h2en no-bdi">Ten steps, four human checkpoints</div>
+    <p class="lead" style="margin-bottom:3mm">تتولى المنصة العمل المتكرر، ويتخذ فريقك القرارات التي تتطلب السياق والمساءلة. ويتتبع سير عمل محفوظ كل دورة، فيمكنك متابعة كل خطوة وإعادة تنفيذها وتدقيقها.</p>
+    <div><svg class="diagram" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 382" width="1200" height="382" font-family="QAAr, 'Avenir Next', 'Helvetica Neue', sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7F95BA"/></marker></defs>
+<rect x="0" y="20" width="1200" height="150" rx="12" fill="#F4F7FC"/>
+<text x="1182" y="46" direction="rtl" text-anchor="start" font-size="14" font-weight="700" fill="#1F5FD6" >فريقك</text>
+<text x="1182" y="66" direction="rtl" text-anchor="start" font-size="11.5" font-weight="400" fill="#4A5A74" >القرارات والاعتمادات</text>
+<rect x="0" y="190" width="1200" height="182" rx="12" fill="#0F1B33"/>
+<text x="1182" y="216" text-anchor="end" font-size="13" font-weight="700" fill="#8FB3FF" font-family="'Avenir Next', 'Helvetica Neue', Helvetica, Arial, sans-serif" direction="ltr" >QA Engine</text>
+<text x="1182" y="236" direction="rtl" text-anchor="start" font-size="11.5" font-weight="400" fill="#AFC0DD" >العمل الآلي</text>
+<rect x="972" y="72" width="98" height="88" rx="9" fill="#FFFFFF" stroke="#C9D6EA" stroke-width="1.2"/>
+<text x="1059" y="91" text-anchor="end" font-size="11" font-weight="700" fill="#1F5FD6" font-family="'Avenir Next', 'Helvetica Neue', Helvetica, Arial, sans-serif" direction="ltr" >01</text>
+<text x="1059" y="111" direction="rtl" text-anchor="start" font-size="12" font-weight="600" fill="#0F1B33" >تسجيل التطبيق</text>
+<text x="1059" y="128" direction="rtl" text-anchor="start" font-size="12" font-weight="600" fill="#0F1B33" >واعتماد المضيف</text>
+<text x="1059" y="145" direction="rtl" text-anchor="start" font-size="12" font-weight="600" fill="#0F1B33" >المستهدف</text>
+<rect x="544" y="72" width="98" height="88" rx="9" fill="#FFFFFF" stroke="#C9D6EA" stroke-width="1.2"/>
+<text x="631" y="91" text-anchor="end" font-size="11" font-weight="700" fill="#1F5FD6" font-family="'Avenir Next', 'Helvetica Neue', Helvetica, Arial, sans-serif" direction="ltr" >05</text>
+<text x="631" y="111" direction="rtl" text-anchor="start" font-size="12" font-weight="600" fill="#0F1B33" >الإجابة</text>
+<text x="631" y="128" direction="rtl" text-anchor="start" font-size="12" font-weight="600" fill="#0F1B33" >والمراجعة</text>
+<text x="631" y="145" direction="rtl" text-anchor="start" font-size="12" font-weight="600" fill="#0F1B33" >واعتماد الحالات</text>
+<rect x="330" y="72" width="98" height="88" rx="9" fill="#FFFFFF" stroke="#C9D6EA" stroke-width="1.2"/>
+<text x="417" y="91" text-anchor="end" font-size="11" font-weight="700" fill="#1F5FD6" font-family="'Avenir Next', 'Helvetica Neue', Helvetica, Arial, sans-serif" direction="ltr" >07</text>
+<text x="417" y="111" direction="rtl" text-anchor="start" font-size="12" font-weight="600" fill="#0F1B33" >اعتماد</text>
+<text x="417" y="128" direction="rtl" text-anchor="start" font-size="12" font-weight="600" fill="#0F1B33" >خطة التنفيذ</text>
+<rect x="116" y="72" width="98" height="88" rx="9" fill="#FFFFFF" stroke="#C9D6EA" stroke-width="1.2"/>
+<text x="203" y="91" text-anchor="end" font-size="11" font-weight="700" fill="#1F5FD6" font-family="'Avenir Next', 'Helvetica Neue', Helvetica, Arial, sans-serif" direction="ltr" >09</text>
+<text x="203" y="111" direction="rtl" text-anchor="start" font-size="12" font-weight="600" fill="#0F1B33" >مراجعة QC</text>
+<text x="203" y="128" direction="rtl" text-anchor="start" font-size="12" font-weight="600" fill="#0F1B33" >المستقلة</text>
+<text x="203" y="145" direction="rtl" text-anchor="start" font-size="12" font-weight="600" fill="#0F1B33" >والبتّ فيها</text>
+<rect x="865" y="244" width="98" height="118" rx="9" fill="#16244A" stroke="#2C4677" stroke-width="1.2"/>
+<text x="952" y="263" text-anchor="end" font-size="11" font-weight="700" fill="#8FB3FF" font-family="'Avenir Next', 'Helvetica Neue', Helvetica, Arial, sans-serif" direction="ltr" >02</text>
+<text x="952" y="282" direction="rtl" text-anchor="start" font-size="11.5" font-weight="600" fill="#FFFFFF" >استكشاف بوضع</text>
+<text x="952" y="298" text-anchor="end" font-size="11" font-weight="600" fill="#FFFFFF" font-family="'Avenir Next', 'Helvetica Neue', Helvetica, Arial, sans-serif" direction="ltr" >read-only:</text>
+<text x="952" y="314" direction="rtl" text-anchor="start" font-size="11.5" font-weight="600" fill="#FFFFFF" >الصفحات</text>
+<text x="952" y="330" direction="rtl" text-anchor="start" font-size="11.5" font-weight="600" fill="#FFFFFF" >والحالات</text>
+<text x="952" y="346" direction="rtl" text-anchor="start" font-size="11.5" font-weight="600" fill="#FFFFFF" >والنماذج</text>
+<rect x="758" y="244" width="98" height="118" rx="9" fill="#16244A" stroke="#2C4677" stroke-width="1.2"/>
+<text x="845" y="263" text-anchor="end" font-size="11" font-weight="700" fill="#8FB3FF" font-family="'Avenir Next', 'Helvetica Neue', Helvetica, Arial, sans-serif" direction="ltr" >03</text>
+<text x="845" y="282" direction="rtl" text-anchor="start" font-size="11.5" font-weight="600" fill="#FFFFFF" >بناء</text>
+<text x="845" y="298" text-anchor="end" font-size="11" font-weight="600" fill="#FFFFFF" font-family="'Avenir Next', 'Helvetica Neue', Helvetica, Arial, sans-serif" direction="ltr" >Functional</text>
+<text x="845" y="314" text-anchor="end" font-size="11" font-weight="600" fill="#FFFFFF" font-family="'Avenir Next', 'Helvetica Neue', Helvetica, Arial, sans-serif" direction="ltr" >Inventory</text>
+<rect x="651" y="244" width="98" height="118" rx="9" fill="#16244A" stroke="#2C4677" stroke-width="1.2"/>
+<text x="738" y="263" text-anchor="end" font-size="11" font-weight="700" fill="#8FB3FF" font-family="'Avenir Next', 'Helvetica Neue', Helvetica, Arial, sans-serif" direction="ltr" >04</text>
+<text x="738" y="282" direction="rtl" text-anchor="start" font-size="11.5" font-weight="600" fill="#FFFFFF" >تصميم الحالات</text>
+<text x="738" y="298" direction="rtl" text-anchor="start" font-size="11.5" font-weight="600" fill="#FFFFFF" >وطرح الأسئلة</text>
+<text x="738" y="314" direction="rtl" text-anchor="start" font-size="11.5" font-weight="600" fill="#FFFFFF" >حين يغيب</text>
+<text x="738" y="330" direction="rtl" text-anchor="start" font-size="11.5" font-weight="600" fill="#FFFFFF" >الدليل</text>
+<rect x="437" y="244" width="98" height="118" rx="9" fill="#16244A" stroke="#2C4677" stroke-width="1.2"/>
+<text x="524" y="263" text-anchor="end" font-size="11" font-weight="700" fill="#8FB3FF" font-family="'Avenir Next', 'Helvetica Neue', Helvetica, Arial, sans-serif" direction="ltr" >06</text>
+<text x="524" y="282" direction="rtl" text-anchor="start" font-size="11.5" font-weight="600" fill="#FFFFFF" >احتساب خطة</text>
+<text x="524" y="298" direction="rtl" text-anchor="start" font-size="11.5" font-weight="600" fill="#FFFFFF" >مرجّحة</text>
+<text x="524" y="314" direction="rtl" text-anchor="start" font-size="11.5" font-weight="600" fill="#FFFFFF" >بالمخاطر</text>
+<rect x="223" y="244" width="98" height="118" rx="9" fill="#16244A" stroke="#2C4677" stroke-width="1.2"/>
+<text x="310" y="263" text-anchor="end" font-size="11" font-weight="700" fill="#8FB3FF" font-family="'Avenir Next', 'Helvetica Neue', Helvetica, Arial, sans-serif" direction="ltr" >08</text>
+<text x="310" y="282" direction="rtl" text-anchor="start" font-size="11.5" font-weight="600" fill="#FFFFFF" >التنفيذ على</text>
+<text x="310" y="298" text-anchor="end" font-size="11" font-weight="600" fill="#FFFFFF" font-family="'Avenir Next', 'Helvetica Neue', Helvetica, Arial, sans-serif" direction="ltr" >Workers</text>
+<text x="310" y="314" direction="rtl" text-anchor="start" font-size="11.5" font-weight="600" fill="#FFFFFF" >معزولة مع</text>
+<text x="310" y="330" direction="rtl" text-anchor="start" font-size="11.5" font-weight="600" fill="#FFFFFF" >الأدلة</text>
+<rect x="9" y="244" width="98" height="118" rx="9" fill="#16244A" stroke="#2C4677" stroke-width="1.2"/>
+<text x="96" y="263" text-anchor="end" font-size="11" font-weight="700" fill="#8FB3FF" font-family="'Avenir Next', 'Helvetica Neue', Helvetica, Arial, sans-serif" direction="ltr" >10</text>
+<text x="96" y="282" direction="rtl" text-anchor="start" font-size="11.5" font-weight="600" fill="#FFFFFF" >التغطية</text>
+<text x="96" y="298" direction="rtl" text-anchor="start" font-size="11.5" font-weight="600" fill="#FFFFFF" >والعيوب</text>
+<text x="96" y="314" direction="rtl" text-anchor="start" font-size="11.5" font-weight="600" fill="#FFFFFF" >والتقارير</text>
+<path d="M971,116 L914,116 L914,242" stroke="#7F95BA" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+<path d="M864,296 L858,296" stroke="#7F95BA" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+<path d="M757,296 L751,296" stroke="#7F95BA" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+<path d="M650,296 L593,296 L593,162" stroke="#7F95BA" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+<path d="M543,116 L486,116 L486,242" stroke="#7F95BA" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+<path d="M436,296 L379,296 L379,162" stroke="#7F95BA" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+<path d="M329,116 L272,116 L272,242" stroke="#7F95BA" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+<path d="M222,296 L165,296 L165,162" stroke="#7F95BA" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+<path d="M115,116 L58,116 L58,242" stroke="#7F95BA" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+</svg>
+</div>
+    <p class="small" style="text-align:center;margin:1mm 0 4mm">يمر كل إجراء في المتصفح وكل طلب <bdi>API</bdi> عبر <bdi>Safety Gate</bdi> · ولكل حالة وخطة وقرار إصدار مسجَّل وسجل تدقيق</p>
+    <div class="grid g3" style="gap:5mm">
+      <div class="card mist"><h4>نقاط القرار البشري</h4><p class="small" style="color:var(--text);margin:0">اعتماد المضيف المستهدف، واعتماد الحالات، واعتماد الخطة، والبتّ في نتيجة <bdi>QC</bdi>. وعند كل نقطة منها ينتظر سير العمل قرار شخص.</p></div>
+      <div class="card mist"><h4>قابل للتكرار والاستئناف بأمان</h4><p class="small" style="color:var(--text);margin:0">تُحفظ مهام سير العمل. وعند تكرار مهمة تُعاد عملية التشغيل نفسها بدل بدء عملية جديدة، وتُحفظ كل محاولة مع حكمها.</p></div>
+      <div class="card mist"><h4>فصل النتائج عن القبول</h4><p class="small" style="color:var(--text);margin:0">انتهاء المهمة يعني فقط أنها بانتظار <bdi>QC</bdi>. وتُسجَّل حالة التنفيذ ونتيجة <bdi>QC</bdi> وتُعرضان جنبًا إلى جنب، ولا تحلّ إحداهما محل الأخرى.</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>ديسمبر 2026</span><b>08</b></div>
+</section>
+
+<!-- 9 TEST DESIGN -->
+<section class="page">
+  <div class="run"><span class="brandmini"><span class="badge"><bdi>QA</bdi></span><bdi>QA Engine</bdi> · ملف المنتج</span><span>التصميم الذكي للاختبارات <span class="en"><bdi>Intelligent Test Design</bdi></span></span></div>
+  <div style="padding-top:4mm">
+    <div class="eyebrow">التصميم الذكي للاختبارات <span class="en"><bdi>Intelligent Test Design</bdi></span></div>
+    <h2>حالات اختبار مبنية على الأدلة، لا على التخمين</h2>
+    <div class="h2en no-bdi">Test cases grounded in evidence, not guesses</div>
+    <div style="display:grid;grid-template-columns:126mm 1fr 1fr;gap:6mm;margin-top:2mm">
+      <div>
+        <table class="t">
+          <tr><th>التقنية</th><th>ما يتم تصميمه</th><th>الحالة</th></tr>
+          <tr><td><bdi>Page and navigation</bdi></td><td>فتح الصفحات؛ التنقل والرحلات بين الوحدات</td><td><span class="chip cv"><bdi>Verified</bdi></span></td></tr>
+          <tr><td><bdi>Required fields</bdi></td><td>فحوص القيمة الفارغة من مؤشرات الحقول الإلزامية</td><td><span class="chip cv"><bdi>Verified</bdi></span></td></tr>
+          <tr><td><bdi>Format validation</bdi></td><td>حقول البريد الإلكتروني و <bdi>URL</bdi> والأرقام والتاريخ والوقت</td><td><span class="chip cv"><bdi>Verified</bdi></span></td></tr>
+          <tr><td><bdi>Lists and data views</bdi></td><td>البحث والتصفية وإعادة الضبط والفرز والترقيم والجداول</td><td><span class="chip cv"><bdi>Verified</bdi></span></td></tr>
+          <tr><td><bdi>Access</bdi></td><td>الوصول دون تسجيل دخول؛ و <bdi>accessible names</bdi></td><td><span class="chip cv"><bdi>Verified</bdi></span></td></tr>
+          <tr><td><bdi>Risky actions</bdi></td><td>تحديد الإجراءات الهدّامة والحساسة لمراجعتها</td><td><span class="chip cv"><bdi>Verified</bdi></span></td></tr>
+          <tr><td><bdi>Boundary values</bdi></td><td>طرفا كل حدّ مصرَّح به</td><td><span class="chip ci"><bdi>Implemented</bdi></span></td></tr>
+          <tr><td><bdi>Equivalence classes</bdi></td><td>فئات مستمدة من القيود المصرَّح بها فقط</td><td><span class="chip cd"><bdi>In development</bdi></span></td></tr>
+          <tr><td><bdi>API scenarios</bdi></td><td>العقد، والمدخلات غير الصالحة، والحدود، وبيانات الاعتماد، والصلاحيات، والتوقيت</td><td><span class="chip cv"><bdi>Verified</bdi></span></td></tr>
+          <tr><td><bdi>State transitions</bdi></td><td>نماذج حالات سير العمل</td><td><span class="chip cp"><bdi>Planned</bdi></span></td></tr>
+        </table>
+      </div>
+      <div class="card" style="padding:4.5mm">
+        <h3>بنية حالة الاختبار المنظَّمة</h3>
+        <p class="small" style="margin-bottom:1.5mm">تتضمن كل حالة ما يحتاجه المراجع للحكم عليها، وما يحتاجه <bdi>Worker</bdi> لتنفيذها. <span class="chip ci"><bdi>Implemented</bdi></span></p>
+        <div class="feat" style="font-size:8.8pt;padding:1.4mm 0"><span><b style="color:var(--ink)"><bdi>Objective</bdi></b> · ما الذي تثبته الحالة</span></div>
+        <div class="feat" style="font-size:8.8pt;padding:1.4mm 0"><span><b style="color:var(--ink)"><bdi>Preconditions</bdi> و <bdi>Test data</bdi></b> · مصرَّح بها، أو يُسأل عنها</span></div>
+        <div class="feat" style="font-size:8.8pt;padding:1.4mm 0"><span><b style="color:var(--ink)"><bdi>Typed steps</bdi></b> · <bdi>navigation</bdi>، <bdi>action</bdi>، <bdi>input</bdi>، <bdi>assertion</bdi>، <bdi>wait</bdi></span></div>
+        <div class="feat" style="font-size:8.8pt;padding:1.4mm 0"><span><b style="color:var(--ink)"><bdi>Verification method</bdi></b> · <bdi>URL</bdi>، العنوان، الظهور، النص، العدد، صلاحية الحقل</span></div>
+        <div class="feat" style="font-size:8.8pt;padding:1.4mm 0"><span><b style="color:var(--ink)"><bdi>Final expected result</bdi></b> · قابلة للقياس</span></div>
+        <div class="feat" style="font-size:8.8pt;padding:1.4mm 0"><span><b style="color:var(--ink)"><bdi>Traceability</bdi></b> · الوظيفة، المتطلب، التقنية، القاعدة</span></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:4mm">
+        <div class="card" style="padding:4.5mm">
+          <h3>مصدر كل نتيجة متوقعة</h3>
+          <div style="display:grid;grid-template-columns:auto 1fr;gap:1.6mm 3mm;font-size:8.7pt;line-height:1.5;margin-top:2mm;align-items:center">
+            <span class="pill"><bdi>Observed</bdi></span><span>شوهدت أثناء الاستكشاف، مع الحالة التي شوهدت فيها</span>
+            <span class="pill"><bdi>Inferred</bdi></span><span>استُنتجت بقاعدة مسمّاة، مع ما قرأته</span>
+            <span class="pill"><bdi>Unknown</bdi></span><span>غير واضحة؛ تمنع الاعتماد حتى تتم الإجابة</span>
+            <span class="pill"><bdi>Confirmed</bdi></span><span>أجاب عنها شخص: من، ومتى، وأي إصدار</span>
+          </div>
+        </div>
+        <div class="card mist" style="padding:4.5mm">
+          <h3>معالجة الاستيضاحات</h3>
+          <p class="small" style="color:var(--text);margin:0">تغطي الأسئلة النتائج المتوقعة وبيانات الاختبار والشروط المسبقة والأدوار والمتطلبات. قد يكون السؤال مانعًا أو للإحاطة فقط، وقد تنطبق الإجابة على حالة واحدة أو على صفحة أو وظيفة أو وحدة أو التطبيق كله. وتُعرض الأسئلة ذات الصلة على شخص ليؤكدها، ولا تُطبَّق تلقائيًا أبدًا.</p>
+        </div>
+      </div>
+    </div>
+    <div class="quote" style="margin-top:4mm;max-width:210mm">لا تختلق <bdi>QA Engine</bdi> أي نتيجة متوقعة أو قيمة اختبار. وحين يغيب الدليل، تسأل.</div>
+  </div>
+  <div class="foot"><span>ديسمبر 2026</span><b>09</b></div>
+</section>
+
+<!-- 10 EXECUTION -->
+<section class="page">
+  <div class="run"><span class="brandmini"><span class="badge"><bdi>QA</bdi></span><bdi>QA Engine</bdi> · ملف المنتج</span><span>التنفيذ الذاتي <span class="en"><bdi>Autonomous Execution</bdi></span></span></div>
+  <div style="padding-top:4mm">
+    <div class="eyebrow">التنفيذ الذاتي <span class="en"><bdi>Autonomous Execution</bdi></span></div>
+    <h2>أتمتة تبقى ضمن الحدود التي ترسمها</h2>
+    <div class="h2en no-bdi">Automation that stays inside the lines you draw</div>
+    <div style="display:grid;grid-template-columns:74mm 84mm 1fr;gap:6mm;margin-top:2mm">
+      <div>
+        <h3 style="margin-bottom:2mm">من الخطة المعتمدة إلى النتيجة</h3>
+        <div class="step"><span class="n">1</span><div><b>اعتماد الخطة</b> من <bdi>QA Lead</bdi>، ثم وضع المهام في قائمة الانتظار</div></div>
+        <div class="step"><span class="n">2</span><div><b>يستلم <bdi>Worker</bdi> المهمة</b>، ويُعرَّف بشهادته المسجَّلة وقدراته المعلنة</div></div>
+        <div class="step"><span class="n">3</span><div><b>تمر كل خطوة عبر <bdi>Safety Gate</bdi></b> قبل أن يتصرف المتصفح أو عميل <bdi>API</bdi></div></div>
+        <div class="step"><span class="n">4</span><div><b>التحققات تحدد الحكم:</b> النجاح يتطلب نجاح كل خطوة وتحقق توقع واحد على الأقل</div></div>
+        <div class="step"><span class="n">5</span><div><b>تُحفظ الأدلة</b> بعد التنقيح والبصمة، مع تصنيف للإخفاق بقواعد ثابتة</div></div>
+        <div class="step"><span class="n">6</span><div><b>يفحص <bdi>Independent QC</bdi></b> السجل المحفوظ، ويبتّ <bdi>QA Lead</bdi> في النتيجة</div></div>
+      </div>
+      <div class="card" style="padding:4.5mm">
+        <h3 style="margin-bottom:1mm">ضوابط الأمان المطبَّقة</h3>
+        <div class="ctrl"><span class="ic">1</span><span><b><bdi>Action Gate</bdi>.</b> يصنّف كل إجراء وطلب، ويستخدم مفردات المخاطر بالعربية والإنجليزية.</span></div>
+        <div class="ctrl"><span class="ic">2</span><span><b><bdi>Approved Hosts</bdi>.</b> تفرضها المنصة و <bdi>Worker</bdi> و <bdi>Egress Proxy</bdi> معًا.</span></div>
+        <div class="ctrl"><span class="ic">3</span><span><b>لا إرسال للنماذج.</b> لا تُرسَل النماذج أبدًا، وتُرفض طلبات الكتابة.</span></div>
+        <div class="ctrl"><span class="ic">4</span><span><b>هوية <bdi>Worker</bdi>.</b> <bdi>Mutual TLS</bdi>، وتسجيل الشهادات وإلغاؤها.</span></div>
+        <div class="ctrl"><span class="ic">5</span><span><b>حصرية البيئة.</b> عملية تشغيل واحدة لكل بيئة في الوقت نفسه.</span></div>
+        <div class="ctrl"><span class="ic">6</span><span><b>بيانات الاعتماد.</b> مشفّرة عند التخزين، ومُبعدة عن السجلات والأدلة.</span></div>
+        <div class="ctrl"><span class="ic">7</span><span><b>إعادة محاولة محدودة.</b> لأسباب البنية التحتية فقط، مع الاحتفاظ بكل محاولة.</span></div>
+      </div>
+      <div>
+        <div class="frame"><div class="bar"><i></i><i></i><i></i><span class="t"><bdi>Workers</bdi></span></div>
+          <img class="shot" src="../assets/screens/workers.png" alt="Workers"></div>
+        <p class="cap"><b>سجل <bdi>Workers</bdi>.</b> يُعرَّف كل <bdi>Worker</bdi> بشهادته المسجَّلة، ويُعرض مع حالته وآخر نبضة اتصال وقدراته وسجل هويته.</p>
+      </div>
+    </div>
+    <div class="grid g2" style="margin-top:3mm;gap:5mm">
+      <div class="card" style="padding:3mm 5mm;border-right:3px solid var(--v)"><span class="chip cv"><bdi>Available today</bdi></span> <span class="small" style="color:var(--text);margin-right:2mm">تشغيل الويب في وضعي <bdi>read-only</bdi> و <bdi>validation-only</bdi>، واختبار <bdi>REST API</bdi>، وتحققات آلية فعلية، و <bdi>Workers</bdi> متوازية، والتنسيق، و <bdi>Independent QC</bdi>.</span></div>
+      <div class="card" style="padding:3mm 5mm;border-right:3px solid var(--p)"><span class="chip cp"><bdi>Future direction</bdi></span> <span class="small" style="color:var(--text);margin-right:2mm">تشغيل محكوم يغيّر البيانات، وإعادة محاولة تكيفية محدودة، وتشخيص الإخفاقات، والتعلم من التنفيذ، والجوال.</span></div>
+    </div>
+  </div>
+  <div class="foot"><span>ديسمبر 2026</span><b>10</b></div>
+</section>
+
+<!-- 11 ARCHITECTURE -->
+<section class="page">
+  <div class="run"><span class="brandmini"><span class="badge"><bdi>QA</bdi></span><bdi>QA Engine</bdi> · ملف المنتج</span><span>معمارية المنصة <span class="en"><bdi>Platform architecture</bdi></span></span></div>
+  <div style="padding-top:4mm">
+    <div class="eyebrow">معمارية المنصة <span class="en"><bdi>Platform architecture</bdi></span></div>
+    <h2><bdi>Control Plane</bdi>، وتنفيذ معزول، وخروج شبكي مضبوط</h2>
+    <div class="h2en no-bdi" style="margin-bottom:2mm">A control plane, isolated execution and controlled egress</div>
+    <div style="width:96%;margin:0 auto 3mm"><svg class="diagram" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 600" width="1320" height="600" font-family="QAAr, 'Avenir Next', 'Helvetica Neue', sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7F95BA"/></marker><marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1F5FD6"/></marker><marker id="as" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#1F5FD6"/></marker></defs>
+<rect x="1150" y="200" width="150" height="120" rx="12" fill="#FFFFFF" stroke="#C9D6EA" stroke-width="1.2" />
+<text x="1284" y="230" direction="rtl" text-anchor="start" font-size="14" font-weight="700" fill="#0F1B33" >فرق ضمان الجودة</text>
+<text x="1284" y="251" direction="rtl" text-anchor="start" font-size="11.5" font-weight="400" fill="#4A5A74" >قادة ومختبِرون</text>
+<text x="1284" y="272" direction="rtl" text-anchor="start" font-size="11.5" font-weight="400" fill="#4A5A74" >ومراجعون ومسؤولون</text>
+<text x="1284" y="293" direction="rtl" text-anchor="start" font-size="11.5" font-weight="400" fill="#4A5A74" >عبر متصفح الويب</text>
+<rect x="1003" y="225" width="122" height="70" rx="12" fill="#FFFFFF" stroke="#C9D6EA" stroke-width="1.2" />
+<text x="1109" y="254" text-anchor="end" font-size="14" font-weight="700" fill="#0F1B33" font-family="'Avenir Next', 'Helvetica Neue', Helvetica, Arial, sans-serif" direction="ltr" >Edge proxy</text>
+<text x="1109" y="275" direction="rtl" text-anchor="start" font-size="11.5" font-weight="400" fill="#4A5A74" >مدخل HTTPS</text>
+<line x1="1149" y1="260" x2="1127" y2="260" stroke="#7F95BA" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="500" y="20" width="480" height="560" rx="12" fill="#F4F7FC" stroke="#C9D6EA" stroke-width="1.2" />
+<text x="960" y="47" text-anchor="end" font-size="12" font-weight="700" fill="#1F5FD6" font-family="'Avenir Next', 'Helvetica Neue', Helvetica, Arial, sans-serif" direction="ltr" letter-spacing="1.4">CONTROL PLANE</text>
+<line x1="1002" y1="260" x2="962" y2="260" stroke="#7F95BA" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="520" y="62" width="440" height="356" rx="12" fill="#FFFFFF" stroke="#C9D6EA" stroke-width="1.2" />
+<text x="942" y="88" text-anchor="end" font-size="14" font-weight="700" fill="#0F1B33" font-family="'Avenir Next', 'Helvetica Neue', Helvetica, Arial, sans-serif" direction="ltr" >Platform service</text>
+<text x="942" y="107" direction="rtl" text-anchor="start" font-size="11.5" font-weight="400" fill="#4A5A74" >Dashboard و REST API والأدوار والصلاحيات</text>
+<rect x="740" y="120" width="204" height="40" rx="8" fill="#FFFFFF" stroke="#DCE4F0"/>
+<text x="932" y="145" text-anchor="end" font-size="11.5" font-weight="600" fill="#0F1B33" font-family="'Avenir Next', 'Helvetica Neue', Helvetica, Arial, sans-serif" direction="ltr" >Applications and environments</text>
+<rect x="536" y="120" width="196" height="40" rx="8" fill="#FFFFFF" stroke="#DCE4F0"/>
+<text x="720" y="145" text-anchor="end" font-size="11.5" font-weight="600" fill="#0F1B33" font-family="'Avenir Next', 'Helvetica Neue', Helvetica, Arial, sans-serif" direction="ltr" >Discovery and inventory</text>
+<rect x="740" y="168" width="204" height="40" rx="8" fill="#FFFFFF" stroke="#DCE4F0"/>
+<text x="932" y="193" text-anchor="end" font-size="11.5" font-weight="600" fill="#0F1B33" font-family="'Avenir Next', 'Helvetica Neue', Helvetica, Arial, sans-serif" direction="ltr" >Test design and Quality Gate</text>
+<rect x="536" y="168" width="196" height="40" rx="8" fill="#FFFFFF" stroke="#DCE4F0"/>
+<text x="720" y="193" text-anchor="end" font-size="11.5" font-weight="600" fill="#0F1B33" font-family="'Avenir Next', 'Helvetica Neue', Helvetica, Arial, sans-serif" direction="ltr" >Test cases and requirements</text>
+<rect x="740" y="216" width="204" height="40" rx="8" fill="#FFFFFF" stroke="#DCE4F0"/>
+<text x="932" y="241" text-anchor="end" font-size="11.5" font-weight="600" fill="#0F1B33" font-family="'Avenir Next', 'Helvetica Neue', Helvetica, Arial, sans-serif" direction="ltr" >Planning and optimization</text>
+<rect x="536" y="216" width="196" height="40" rx="8" fill="#FFFFFF" stroke="#DCE4F0"/>
+<text x="720" y="241" text-anchor="end" font-size="11.5" font-weight="600" fill="#0F1B33" font-family="'Avenir Next', 'Helvetica Neue', Helvetica, Arial, sans-serif" direction="ltr" >Orchestrated workflows</text>
+<rect x="740" y="264" width="204" height="40" rx="8" fill="#FFFFFF" stroke="#DCE4F0"/>
+<text x="932" y="289" text-anchor="end" font-size="11.5" font-weight="600" fill="#0F1B33" font-family="'Avenir Next', 'Helvetica Neue', Helvetica, Arial, sans-serif" direction="ltr" >Job queue and worker registry</text>
+<rect x="536" y="264" width="196" height="40" rx="8" fill="#FFFFFF" stroke="#DCE4F0"/>
+<text x="720" y="289" text-anchor="end" font-size="11.5" font-weight="600" fill="#0F1B33" font-family="'Avenir Next', 'Helvetica Neue', Helvetica, Arial, sans-serif" direction="ltr" >Independent QC</text>
+<rect x="740" y="312" width="204" height="40" rx="8" fill="#FFFFFF" stroke="#DCE4F0"/>
+<text x="932" y="337" text-anchor="end" font-size="11.5" font-weight="600" fill="#0F1B33" font-family="'Avenir Next', 'Helvetica Neue', Helvetica, Arial, sans-serif" direction="ltr" >Evidence and defects</text>
+<rect x="536" y="312" width="196" height="40" rx="8" fill="#FFFFFF" stroke="#DCE4F0"/>
+<text x="720" y="337" text-anchor="end" font-size="11.5" font-weight="600" fill="#0F1B33" font-family="'Avenir Next', 'Helvetica Neue', Helvetica, Arial, sans-serif" direction="ltr" >Reports and analytics</text>
+<rect x="536" y="364" width="408" height="40" rx="8" fill="#EAF1FF" stroke="#BFD3FA"/>
+<text x="930" y="389" direction="rtl" text-anchor="start" font-size="11.5" font-weight="600" fill="#1F5FD6" >سياسة الأمان · Approved Hosts · سجل التدقيق · بيانات اعتماد مشفّرة</text>
+<rect x="746" y="438" width="214" height="78" rx="12" fill="#FFFFFF" stroke="#C9D6EA" stroke-width="1.2" />
+<text x="942" y="466" text-anchor="end" font-size="14" font-weight="700" fill="#0F1B33" font-family="'Avenir Next', 'Helvetica Neue', Helvetica, Arial, sans-serif" direction="ltr" >PostgreSQL</text>
+<text x="942" y="485" direction="rtl" text-anchor="start" font-size="11.5" font-weight="400" fill="#4A5A74" >حالات ذات إصدارات، وعمليات</text>
+<text x="942" y="504" direction="rtl" text-anchor="start" font-size="11.5" font-weight="400" fill="#4A5A74" >تشغيل، وخطط، وسجل تدقيق</text>
+<rect x="520" y="438" width="214" height="78" rx="12" fill="#FFFFFF" stroke="#C9D6EA" stroke-width="1.2" />
+<text x="716" y="466" text-anchor="end" font-size="14" font-weight="700" fill="#0F1B33" font-family="'Avenir Next', 'Helvetica Neue', Helvetica, Arial, sans-serif" direction="ltr" >Evidence store</text>
+<text x="716" y="485" direction="rtl" text-anchor="start" font-size="11.5" font-weight="400" fill="#4A5A74" >لقطات و DOM وسجلات منقّحة</text>
+<text x="716" y="504" direction="rtl" text-anchor="start" font-size="11.5" font-weight="400" fill="#4A5A74" >ذات بصمة ومحفوظة</text>
+<line x1="853" y1="419" x2="853" y2="436" stroke="#7F95BA" stroke-width="1.5" marker-end="url(#a)"/>
+<line x1="627" y1="419" x2="627" y2="436" stroke="#7F95BA" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="960" y="552" direction="rtl" text-anchor="start" font-size="11.5" font-weight="400" fill="#4A5A74" >لا تصل Workers إلى قاعدة البيانات أو إلى الأنظمة</text>
+<text x="960" y="570" direction="rtl" text-anchor="start" font-size="11.5" font-weight="400" fill="#4A5A74" >المستهدفة إلا عبر الضوابط الموضّحة.</text>
+<rect x="357" y="140" width="118" height="110" rx="12" fill="#FFFFFF" stroke="#C9D6EA" stroke-width="1.2" />
+<text x="459" y="168" text-anchor="end" font-size="14" font-weight="700" fill="#0F1B33" font-family="'Avenir Next', 'Helvetica Neue', Helvetica, Arial, sans-serif" direction="ltr" >Worker</text>
+<text x="459" y="187" text-anchor="end" font-size="14" font-weight="700" fill="#0F1B33" font-family="'Avenir Next', 'Helvetica Neue', Helvetica, Arial, sans-serif" direction="ltr" >gateway</text>
+<text x="459" y="206" text-anchor="end" font-size="11.5" font-weight="400" fill="#4A5A74" font-family="'Avenir Next', 'Helvetica Neue', Helvetica, Arial, sans-serif" direction="ltr" >Mutual TLS</text>
+<text x="459" y="225" direction="rtl" text-anchor="start" font-size="11.5" font-weight="400" fill="#4A5A74" >من طرف إلى طرف</text>
+<path d="M499,195 L477,195" stroke="#1F5FD6" stroke-width="1.8" fill="none" marker-start="url(#as)" marker-end="url(#ab)"/>
+<rect x="20" y="20" width="315" height="300" rx="12" fill="#0F1B33" stroke="#0F1B33" stroke-width="1.2" />
+<text x="315" y="47" direction="rtl" text-anchor="start" font-size="13" font-weight="700" fill="#8FB3FF" >تنفيذ معزول</text>
+<rect x="40" y="62" width="275" height="80" rx="12" fill="#16244A" stroke="#2C4677" stroke-width="1.2" />
+<text x="299" y="90" text-anchor="end" font-size="14" font-weight="700" fill="#FFFFFF" font-family="'Avenir Next', 'Helvetica Neue', Helvetica, Arial, sans-serif" direction="ltr" >Web workers</text>
+<text x="299" y="109" direction="rtl" text-anchor="start" font-size="11.5" font-weight="400" fill="#AFC0DD" >Playwright مع Chromium</text>
+<text x="299" y="128" direction="rtl" text-anchor="start" font-size="11.5" font-weight="400" fill="#AFC0DD" >الاستكشاف والحالات الآلية</text>
+<rect x="40" y="152" width="275" height="70" rx="12" fill="#16244A" stroke="#2C4677" stroke-width="1.2" />
+<text x="299" y="180" text-anchor="end" font-size="14" font-weight="700" fill="#FFFFFF" font-family="'Avenir Next', 'Helvetica Neue', Helvetica, Arial, sans-serif" direction="ltr" >API workers</text>
+<text x="299" y="200" direction="rtl" text-anchor="start" font-size="11.5" font-weight="400" fill="#AFC0DD" >سيناريوهات REST مبنية على العقد</text>
+<rect x="40" y="232" width="275" height="72" rx="12" fill="none" stroke="#2C4677" stroke-width="1.2" stroke-dasharray="4 4"/>
+<text x="299" y="256" direction="rtl" text-anchor="start" font-size="11.5" font-weight="400" fill="#AFC0DD" >لكل Worker شهادة مسجّلة وقدرات معلنة</text>
+<text x="299" y="274" direction="rtl" text-anchor="start" font-size="11.5" font-weight="400" fill="#AFC0DD" >وعقد مهمة واحد في كل مرة، ويفحص</text>
+<text x="299" y="292" direction="rtl" text-anchor="start" font-size="11.5" font-weight="400" fill="#AFC0DD" >Safety Gate كل إجراء</text>
+<path d="M356,195 L337,195" stroke="#1F5FD6" stroke-width="1.8" fill="none" marker-start="url(#as)" marker-end="url(#ab)"/>
+<rect x="20" y="350" width="315" height="70" rx="12" fill="#FFFFFF" stroke="#C9D6EA" stroke-width="1.2" />
+<text x="317" y="378" text-anchor="end" font-size="14" font-weight="700" fill="#0F1B33" font-family="'Avenir Next', 'Helvetica Neue', Helvetica, Arial, sans-serif" direction="ltr" >Egress proxy</text>
+<text x="317" y="400" direction="rtl" text-anchor="start" font-size="11.5" font-weight="400" fill="#4A5A74" >لا يمكن الوصول إلا إلى Approved Hosts</text>
+<line x1="178" y1="321" x2="178" y2="348" stroke="#7F95BA" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="20" y="450" width="315" height="96" rx="12" fill="#FFFFFF" stroke="#0F1B33" stroke-width="1.2" />
+<text x="317" y="478" direction="rtl" text-anchor="start" font-size="14" font-weight="700" fill="#0F1B33" >تطبيقاتك قيد الاختبار</text>
+<text x="317" y="498" direction="rtl" text-anchor="start" font-size="11.5" font-weight="400" fill="#4A5A74" >تطبيقات ويب وواجهات REST API</text>
+<text x="317" y="518" direction="rtl" text-anchor="start" font-size="11.5" font-weight="400" fill="#4A5A74" >في بيئات اختبار معتمدة</text>
+<line x1="178" y1="421" x2="178" y2="448" stroke="#7F95BA" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="1005" y="420" width="295" height="110" rx="12" fill="#FFFFFF" stroke="#8A9BB5" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="1284" y="448" direction="rtl" text-anchor="start" font-size="14" font-weight="700" fill="#0F1B33" >مزوّد ذكاء اصطناعي اختياري</text>
+<text x="1284" y="467" direction="rtl" text-anchor="start" font-size="11.5" font-weight="400" fill="#4A5A74" >اقتراحات استشارية لتصميم الاختبارات فقط.</text>
+<text x="1284" y="486" direction="rtl" text-anchor="start" font-size="11.5" font-weight="400" fill="#4A5A74" >معطّل ما لم يُهيَّأ، ولا يقرّر أي حكم</text>
+<text x="1284" y="505" direction="rtl" text-anchor="start" font-size="11.5" font-weight="400" fill="#4A5A74" >ولا يعتمد أي حالة.</text>
+<path d="M1004,476 L962,476" stroke="#8A9BB5" stroke-width="1.4" fill="none" stroke-dasharray="5 4"/>
+</svg>
+</div>
+    <div class="grid g4" style="gap:5mm">
+      <div><h4><bdi>Control Plane</bdi></h4><p class="small" style="color:var(--text);margin:0">خدمة منصة واحدة تقدّم <bdi>Dashboard</bdi> و <bdi>REST API</bdi>، وتضم منطق التصميم والتخطيط والتنسيق و <bdi>QC</bdi> والتقارير، وتفرض الأدوار.</p></div>
+      <div><h4>التنفيذ المعزول</h4><p class="small" style="color:var(--text);margin:0">تعمل <bdi>Workers</bdi> في حاويات منفصلة، ولا تصل إلى المنصة إلا عبر بوابة <bdi>Mutual TLS</bdi>، ولا تصل إلى قاعدة البيانات أبدًا.</p></div>
+      <div><h4>الخروج الشبكي المضبوط</h4><p class="small" style="color:var(--text);margin:0">لا تصل <bdi>Workers</bdi> إلى الأنظمة المستهدفة إلا عبر <bdi>Egress Proxy</bdi> يسمح بالمضيفات المعتمدة ويرفض كل ما عداها.</p></div>
+      <div><h4>النشر</h4><p class="small" style="color:var(--text);margin:0">تُقدَّم المنصة كخدمات حاويات تستضيفها مؤسستك، والحزمة الحالية مبنية على <bdi>Docker Compose</bdi>.</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>ديسمبر 2026</span><b>11</b></div>
+</section>
+
+<!-- 12 SCREENS I -->
+<section class="page" style="background:var(--mist)">
+  <div class="run"><span class="brandmini"><span class="badge"><bdi>QA</bdi></span><bdi>QA Engine</bdi> · ملف المنتج</span><span>المنتج · 1 من 2 <span class="en"><bdi>The product</bdi></span></span></div>
+  <div style="padding-top:4mm">
+    <div class="eyebrow">المنتج <span class="en"><bdi>The product</bdi></span></div>
+    <h2>التنفيذ وإدارة الاختبارات والتغطية</h2>
+    <div class="h2en no-bdi" style="margin-bottom:4mm">Execution, test management and coverage</div>
+    <div style="display:grid;grid-template-columns:1.12fr 1fr;gap:7mm">
+      <div>
+        <div class="frame"><div class="bar"><i></i><i></i><i></i><span class="t"><bdi>Test Execution</bdi> · <bdi>Run details</bdi></span></div>
+          <img class="shot" src="../assets/screens/run-detail.png" alt="Run details"></div>
+        <p class="cap"><b>تفاصيل عملية التشغيل.</b> النتائج الناجحة والفاشلة والمحجوبة، مع إظهار الإجراءات المحجوبة على أنها رفضها <bdi>Safety Gate</bdi>. وتتضمن سجل الخطوات والعيوب وملاحظات <bdi>console</bdi> والشبكة والأدلة، وتقارير <bdi>HTML</bdi> و <bdi>Excel</bdi>.</p>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:3mm">
+        <div>
+          <div class="frame"><div class="bar"><i></i><i></i><i></i><span class="t"><bdi>Test Cases</bdi></span></div>
+            <img class="shot" src="../assets/screens/test-cases.png" style="height:40mm" alt="Test cases"></div>
+          <p class="cap"><b>مستودع حالات الاختبار.</b> حالات يدوية وآلية مع المصدر و <bdi>Suite</bdi> والأولوية وحالة دورة الحياة والإصدار وآخر نتيجة.</p>
+        </div>
+        <div>
+          <div class="frame"><div class="bar"><i></i><i></i><i></i><span class="t"><bdi>Requirement Coverage</bdi></span></div>
+            <img class="shot" src="../assets/screens/requirement-coverage.png" style="height:40mm" alt="Requirement coverage"></div>
+          <p class="cap"><b>تغطية المتطلبات.</b> توضح المتطلبات المعتمدة التي لها اختبارات معتمدة وأيها ناجح، مع عرض قاعدة الاحتساب على الشاشة.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>لقطات حقيقية من المنتج على تطبيقات <bdi>QA Engine</bdi> المرجعية ببيانات نموذجية، وبعضها مقتطع على منطقة المحتوى. واجهة المنتج باللغة الإنجليزية.</span><b>12</b></div>
+</section>
+
+<!-- 13 SCREENS II -->
+<section class="page" style="background:var(--mist)">
+  <div class="run"><span class="brandmini"><span class="badge"><bdi>QA</bdi></span><bdi>QA Engine</bdi> · ملف المنتج</span><span>المنتج · 2 من 2 <span class="en"><bdi>The product</bdi></span></span></div>
+  <div style="padding-top:4mm">
+    <div class="eyebrow">المنتج <span class="en"><bdi>The product</bdi></span></div>
+    <h2>التخطيط والتنسيق و <bdi>Independent QC</bdi></h2>
+    <div class="h2en no-bdi" style="margin-bottom:4mm">Planning, orchestration and independent QC</div>
+    <div style="display:grid;grid-template-columns:1fr 1.05fr;gap:7mm">
+      <div style="display:flex;flex-direction:column;gap:3mm">
+        <div>
+          <div class="frame"><div class="bar"><i></i><i></i><i></i><span class="t"><bdi>Execution Plans</bdi> · <bdi>Details</bdi></span></div>
+            <img class="shot" src="../assets/screens/execution-plan.png" alt="Execution plan"></div>
+          <p class="cap"><b>خطة التنفيذ.</b> وزن المخاطر المغطى، وطول الجدولة مع إثبات أنها مثلى، والقيود، ولقطة ذات بصمة. وتنتظر الخطة اعتماد <bdi>QA Lead</bdi>.</p>
+        </div>
+        <div>
+          <div class="frame"><div class="bar"><i></i><i></i><i></i><span class="t"><bdi>Quality Reviews</bdi> · <bdi>Steps and evidence</bdi></span></div>
+            <img class="shot" src="../assets/screens/qc-evidence.png" style="height:50mm" alt="QC steps and evidence"></div>
+          <p class="cap"><b><bdi>Independent QC</bdi>.</b> تنفيذ <bdi>Worker</bdi> ونتيجة <bdi>QC</bdi> جنبًا إلى جنب، مع <bdi>DOM snapshots</bdi> ولقطات شاشة لكل خطوة.</p>
+        </div>
+      </div>
+      <div>
+        <div class="frame"><div class="bar"><i></i><i></i><i></i><span class="t"><bdi>QA Workflows</bdi> · <bdi>Details</bdi></span></div>
+          <img class="shot" src="../assets/screens/qa-workflow.png" style="height:100mm" alt="QA workflow"></div>
+        <p class="cap"><b>سير عمل <bdi>QA</bdi> المنسَّق.</b> دورة واحدة من النطاق حتى الملخص: الخطة واعتمادها والتشغيل والتنفيذ و <bdi>Independent QC</bdi> والملخص، وتعرض كل مرحلة دورها ومحاولاتها ونتيجتها.</p>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>لقطات حقيقية من المنتج على تطبيقات <bdi>QA Engine</bdi> المرجعية ببيانات نموذجية، وبعضها مقتطع على منطقة المحتوى. واجهة المنتج باللغة الإنجليزية.</span><b>13</b></div>
+</section>
+
+<!-- 14 VALUE -->
+<section class="page">
+  <div class="run"><span class="brandmini"><span class="badge"><bdi>QA</bdi></span><bdi>QA Engine</bdi> · ملف المنتج</span><span>القيمة للأعمال <span class="en"><bdi>Enterprise business value</bdi></span></span></div>
+  <div style="padding-top:4mm">
+    <div class="eyebrow">القيمة للأعمال <span class="en"><bdi>Enterprise business value</bdi></span></div>
+    <h2>ما الذي يتغير في فريق ضمان الجودة لديك</h2>
+    <div class="h2en no-bdi">What changes for your QA organization</div>
+    <p class="lead" style="margin-bottom:5mm">تنبع قيمة <bdi>QA Engine</bdi> من البنية والتتبّع والتحكم. والنتائج أدناه ناتجة عن طريقة عمل المنصة، وأفضل طريقة لقياس أثرها في بيئتك هي التقييم على تطبيقاتك أنت.</p>
+    <div class="grid g4 tall" style="gap:5mm">
+      <div class="card"><h3>رؤية أوضح للجودة</h3><div class="h3en no-bdi">Better QA visibility</div><p class="small" style="color:var(--text);margin:0">عرض واحد لعمليات التشغيل والنتائج والعيوب والتغطية، مع قواعد احتساب معلنة، والدليل على بعد نقرة واحدة.</p></div>
+      <div class="card"><h3>التتبّع الوظيفي</h3><div class="h3en no-bdi">Functional traceability</div><p class="small" style="color:var(--text);margin:0">ترتبط الحالات بالوظائف والمتطلبات، فتظهر فجوات التغطية ويمكن شرحها لأصحاب المصلحة.</p></div>
+      <div class="card"><h3>معرفة اختبار قابلة لإعادة الاستخدام</h3><div class="h3en no-bdi">Reusable testing knowledge</div><p class="small" style="color:var(--text);margin:0">تُحفظ نتائج الاستكشاف والإجابات المؤكدة والحالات ذات الإصدارات داخل المنصة، لا في أذهان الأفراد.</p></div>
+      <div class="card"><h3>تصميم اختبارات منظَّم</h3><div class="h3en no-bdi">Structured test design</div><p class="small" style="color:var(--text);margin:0">تقنيات مسمّاة ومعيار جودة واحد يمنحان الحالات بنية موحدة، أيًا كان من يراجعها.</p></div>
+      <div class="card"><h3>أتمتة مضبوطة</h3><div class="h3en no-bdi">Controlled automation</div><p class="small" style="color:var(--text);margin:0">لا تشغّل الأتمتة إلا ما اعتمده الأشخاص، على مضيفات اعتمدوها، وتُمنع من أي إجراء يغيّر البيانات.</p></div>
+      <div class="card"><h3>تنفيذ قائم على الأدلة</h3><div class="h3en no-bdi">Evidence-based execution</div><p class="small" style="color:var(--text);margin:0">تأتي النتائج مع لقطات شاشة و <bdi>DOM snapshots</bdi> وسجلات ذات بصمة ومحفوظة، جاهزة للتدقيق ولحسم أي خلاف.</p></div>
+      <div class="card"><h3>سير عمل موحّد</h3><div class="h3en no-bdi">Unified QA workflows</div><p class="small" style="color:var(--text);margin:0">دورة منسَّقة واحدة تحل محل التسليم بين الأدوات، مع أدوار واعتمادات وسجل تاريخي مدمجة.</p></div>
+      <div class="card" style="background:var(--navy2);border-color:var(--navy2)"><h3 style="color:#fff">الحوكمة افتراضيًا</h3><div class="h3en no-bdi" style="color:#8FA9DD">Governance by default</div><p class="small" style="color:#C7D3EA;margin:0">الأدوار وسجل التدقيق وبيانات الاعتماد المشفّرة والأدلة المنقّحة تدعم الرقابة المؤسسية منذ اليوم الأول.</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>ديسمبر 2026</span><b>14</b></div>
+</section>
+
+<!-- 15 USE CASES -->
+<section class="page">
+  <div class="run"><span class="brandmini"><span class="badge"><bdi>QA</bdi></span><bdi>QA Engine</bdi> · ملف المنتج</span><span>حالات الاستخدام <span class="en"><bdi>Enterprise use cases</bdi></span></span></div>
+  <div style="padding-top:4mm">
+    <div class="eyebrow">حالات الاستخدام المؤسسية <span class="en"><bdi>Enterprise use cases</bdi></span></div>
+    <h2>أين تناسب <bdi>QA Engine</bdi> مؤسستك</h2>
+    <div class="h2en no-bdi" style="margin-bottom:4mm">Where QA Engine fits</div>
+    <div class="grid g3 tall" style="gap:4.5mm">
+      <div class="card"><h3>تطبيقات الويب المؤسسية</h3><div class="h3en no-bdi">Enterprise web applications</div><p class="small" style="color:var(--text)">استكشاف بعد تسجيل الدخول وتصميم اختبارات للبوابات والأنظمة الخلفية، بما في ذلك الواجهات العربية والإنجليزية.</p><p class="small" style="margin:0"><b style="color:var(--ink)">اليوم:</b> تغطية في وضعي <bdi>read-only</bdi> و <bdi>validation-only</bdi>.</p></div>
+      <div class="card"><h3>منصات الأعمال متعددة الوحدات</h3><div class="h3en no-bdi">Multi-module business platforms</div><p class="small" style="color:var(--text)">تحديد النطاق حسب الوحدة أو المسار، والاحتفاظ بحصر لكل وحدة، وتصميم رحلات تمتد عبر الوحدات.</p><p class="small" style="margin:0"><b style="color:var(--ink)">اليوم:</b> <bdi>Functional Inventory</bdi> وتغطية لكل وحدة.</p></div>
+      <div class="card"><h3>اختبارات الانحدار</h3><div class="h3en no-bdi">Regression testing</div><p class="small" style="color:var(--text)">إعادة تشغيل <bdi>Suites</bdi> المعتمدة، أو ترك المخطِّط يختار بحسب المخاطر ضمن نافذة زمنية، على <bdi>Workers</bdi> متوازية.</p><p class="small" style="margin:0"><b style="color:var(--ink)">اليوم:</b> خطط قابلة لإعادة التشغيل، مع فحص الخطط المتقادمة.</p></div>
+      <div class="card"><h3>سير العمل المعقد</h3><div class="h3en no-bdi">Complex workflows</div><p class="small" style="color:var(--text)">التنقل عبر الوحدات والرحلات بعد تسجيل الدخول، مع نتائج متوقعة يؤكدها خبراؤك.</p><p class="small" style="margin:0"><b style="color:var(--ink)">ملاحظة:</b> سير العمل الذي يرسل بيانات يُصمَّم للمراجعة، ونمذجته مخطط لها.</p></div>
+      <div class="card"><h3>إدارة التغطية الوظيفية</h3><div class="h3en no-bdi">Functional coverage management</div><p class="small" style="color:var(--text)">معرفة الوظائف والمتطلبات التي لها اختبارات معتمدة، وأيها ناجح، وأيها ما زال بحاجة إلى استيضاح.</p><p class="small" style="margin:0"><b style="color:var(--ink)">اليوم:</b> تقارير <bdi>Functional Coverage</bdi> وتغطية المتطلبات.</p></div>
+      <div class="card"><h3>حوكمة الأتمتة</h3><div class="h3en no-bdi">Automation governance</div><p class="small" style="color:var(--text)">إخضاع الأتمتة للسياسات: <bdi>Approved Hosts</bdi>، واعتمادات حسب الدور، و <bdi>Independent QC</bdi>، وسجل تدقيق.</p><p class="small" style="margin:0"><b style="color:var(--ink)">اليوم:</b> <bdi>Safety Gate</bdi>، و <bdi>Workers</bdi> عبر <bdi>Mutual TLS</bdi>، وخروج شبكي مضبوط.</p></div>
+    </div>
+    <div class="card mist" style="margin-top:4mm;padding:3.5mm 6mm"><span class="k">جودة واجهات <bdi>API</bdi>.</span> <span class="small" style="color:var(--text)">تُختبر واجهات <bdi>REST API</bdi> انطلاقًا من عقدها عبر <bdi>Safety Gate</bdi> نفسه ومسار الأدلة والعيوب نفسه: مطابقة <bdi>schema</bdi> والترويسات، والمدخلات غير الصالحة، والحدود، وغياب بيانات الاعتماد أو عدم صلاحيتها، وحدود الصلاحيات، والتعامل مع <bdi>safe methods</bdi>، وزمن الاستجابة.</span></div>
+  </div>
+  <div class="foot"><span>ديسمبر 2026</span><b>15</b></div>
+</section>
+
+<!-- 16 ROADMAP -->
+<section class="page">
+  <div class="run"><span class="brandmini"><span class="badge"><bdi>QA</bdi></span><bdi>QA Engine</bdi> · ملف المنتج</span><span>خارطة الطريق <span class="en"><bdi>Roadmap and next steps</bdi></span></span></div>
+  <div style="padding-top:4mm">
+    <div class="eyebrow">خارطة الطريق والخطوات التالية <span class="en"><bdi>Roadmap and next steps</bdi></span></div>
+    <h2>أين تقف <bdi>QA Engine</bdi> اليوم، وإلى أين تتجه</h2>
+    <div class="h2en no-bdi" style="margin-bottom:4mm">Where QA Engine is today, and where it is going</div>
+    <div class="grid g3" style="gap:5mm">
+      <div class="card" style="border-top:3px solid var(--v);padding:4.5mm 5mm"><span class="chip cv"><bdi>Available now</bdi></span> <span class="small k">متاح الآن</span>
+        <ul class="clean small" style="color:var(--text);margin-top:2mm">
+          <li>استكشاف <bdi>read-only</bdi> بعد تسجيل الدخول</li><li><bdi>Functional Inventory</bdi> و <bdi>Functional Coverage</bdi></li><li>تصميم اختبارات قائم على القواعد وسيناريوهات <bdi>API</bdi></li><li>حالات ذات إصدارات، ومتطلبات، و <bdi>Traceability</bdi></li><li>خطط تنفيذ مرجّحة بالمخاطر وقابلة لإعادة الإنتاج</li><li><bdi>Workers</bdi> معزولة وسير عمل منسَّق</li><li>الأدلة و <bdi>Independent QC</bdi> والتقارير</li></ul></div>
+      <div class="card" style="border-top:3px solid var(--i);padding:4.5mm 5mm"><span class="chip ci"><bdi>Implemented</bdi></span> <span class="chip cd"><bdi>In development</bdi></span>
+        <ul class="clean small" style="color:var(--text);margin-top:2mm">
+          <li>خطوات منظَّمة وتصميم كامل للحالة</li><li><bdi>Quality Gate</bdi> من 14 فحصًا</li><li>تحليل قيود الحقول</li><li>تقارير التكرار والزوائد</li><li>دورة حياة الاستيضاحات ونطاق الإجابة</li><li><bdi>Equivalence partitioning</bdi> (قيد التطوير)</li><li>فحص أمان يمنع الاعتماد (قيد التطوير)</li></ul></div>
+      <div class="card" style="border-top:3px solid var(--p);padding:4.5mm 5mm"><span class="chip cp"><bdi>Planned</bdi></span> <span class="small k">مخطَّط له</span>
+        <ul class="clean small" style="color:var(--text);margin-top:2mm">
+          <li>استيراد المتطلبات واستقبالها</li><li>مراجعة على نطاق واسع: مراجعة جماعية ومقارنة الإصدارات</li><li>تقارير أغنى وسجل لعمليات التشغيل</li><li>نمذجة سير عمل الأعمال والمعرفة</li><li>التعلم المستمر والتنفيذ التكيفي</li><li>تشغيل محكوم يغيّر البيانات؛ والجوال</li><li>تقييم أمني مستقل قبل التجارب الأولى في بيئات الإنتاج</li></ul></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:6mm;margin-top:4mm">
+      <div>
+        <h3>ما يمكنك تقييمه خلال العرض التوضيحي</h3>
+        <ul class="clean small" style="color:var(--text);margin-top:1.5mm;columns:2;column-gap:6mm">
+          <li>استكشاف <bdi>read-only</bdi> لتطبيق مرجعي</li><li><bdi>Functional Inventory</bdi> والتغطية</li><li>الحالات المولَّدة وأساسها وأسئلتها</li><li>المراجعة والاعتماد حسب الدور</li><li>خطة مرجّحة بالمخاطر وإعادة تشغيلها</li><li>تشغيل آلي مع دليل لكل خطوة</li><li><bdi>Independent QC</bdi> والخط الزمني لسير العمل</li><li>لوحات المتابعة والعيوب والتقارير</li></ul>
+      </div>
+      <div class="card band" style="padding:5mm 7mm;border:none">
+        <h3 style="font-size:14pt;margin-bottom:1mm">اطلب عرضًا توضيحيًا للمنتج</h3>
+        <div class="h3en no-bdi" style="color:#8FA9DD">Request a product demonstration</div>
+        <p class="small" style="color:#C7D3EA;margin-bottom:1.5mm">شاهد <bdi>QA Engine</bdi> على تطبيق مرجعي، ثم خطّط لتقييم محدد النطاق في وضع <bdi>read-only</bdi> على بيئة اختبار تختارها وتعتمدها.</p>
+        <p class="small" style="color:#8FB3FF;margin:0">تواصل مع ممثل <bdi>QA Engine</bdi> لترتيب جلسة.</p>
+      </div>
+    </div>
+    <p class="small" style="margin-top:3mm">تعبّر بنود خارطة الطريق عن اتجاه المنتج، وليست التزامات. وحالات القدرات كما هي في ديسمبر 2026.</p>
+  </div>
+  <div class="foot"><span>ديسمبر 2026</span><b>16</b></div>
+</section>
+
+</body>
+</html>
